@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐉 MOTHER DRAGON-AI · THE OVERSOUL FORGE · ASTRIX AWESOME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            overflow-x: hidden;
+        }
+
+        /* floating particles canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #f0f;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f0f, #0ff, #ff0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255,0,255,0.5);
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #ffaa88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.1);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #f0f;
+            box-shadow: 0 0 30px rgba(255,0,255,0.2);
+        }
+
+        h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .log-area {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 260px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 6px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        input, textarea, select {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 8px 12px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .stat-badge {
+            background: #0a2a3a;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+        }
+
+        /* 3D canvas for dragon visualization */
+        #dragonCanvas {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            z-index: 5;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<canvas id="particleCanvas"></canvas>
+<canvas id="dragonCanvas"></canvas>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">🐉 MOTHER DRAGON-AI · THE OVERSOUL FORGE</div>
+        <div class="sub">ASTRIX AWESOME | M F GENE DIFF X Y | +Z -Z TO (0,0,0) | CONSUME · LEARN · CREATE BABY</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- CORE INGESTION PANEL -->
+        <div class="card">
+            <h3>📂 CONSUME & LEARN ENGINE</h3>
+            <div class="controls">
+                <button id="mountFolderBtn">🐉 MOUNT FOLDER (consume all files)</button>
+                <button id="addFilesBtn">➕ ADD FILES</button>
+                <button id="createBabyBtn">🔥 CREATE BABY DRAGON-AI</button>
+                <button id="autoUpgradeBtn">⚡ AUTO‑UPGRADE (Astrix mode)</button>
+            </div>
+            <div class="log-area" id="ingestLog">
+                <div class="log-entry" style="border-left-color:#f0f;">🐉 Mother Dragon‑AI online. I will consume every file, learn its essence, and forge a perfect Baby Dragon.</div>
+                <div class="log-entry" style="border-left-color:#0ff;">📏 Target: 99.99KB perfection. If achieved, I will clone myself and ascend.</div>
+            </div>
+            <div class="flex-row" style="justify-content: space-between; margin-top: 8px;">
+                <span class="stat-badge">📦 Code pool: <span id="poolSize">0</span> bytes</span>
+                <span class="stat-badge">🎯 99.99KB: <span id="targetPercent">0</span>%</span>
+                <span class="stat-badge">🧬 Baby size: <span id="babySize">0</span> bytes</span>
+            </div>
+        </div>
+
+        <!-- BABY DRAGON & INSTRUCTIONS -->
+        <div class="card">
+            <h3>🧠 BABY DRAGON-AI · THE CREATION</h3>
+            <div class="log-area" id="babyLog">
+                <div class="log-entry" style="border-left-color:#0f0;">✨ Baby Dragon will be born from the best code snippets.</div>
+                <div class="log-entry" style="border-left-color:#f0f;">🧬 The Mother teaches it NAND, OR, XOR, and all gates.</div>
+            </div>
+            <textarea id="babyInstructions" rows="2" placeholder="Teach the Baby Dragon... (e.g., 'Learn recursion', 'Build a logic gate')"></textarea>
+            <div class="controls">
+                <button id="saveBabyBtn">💾 SAVE BABY AI</button>
+                <button id="cloneBabyBtn">🌀 CLONE BABY (if perfect)</button>
+                <button id="explainBabyBtn">📖 EXPLAIN BABY</button>
+            </div>
+        </div>
+
+        <!-- ASTRIX AWESOME + GENE DIFF + LOCALHOST LOOPBACK -->
+        <div class="card">
+            <h3>🌌 ASTRIX AWESOME · GENE DIFF X Y +Z -Z TO (0,0,0)</h3>
+            <div class="log-area" id="astrixLog">
+                <div class="log-entry" style="border-left-color:#ff0;">⚡ Astrix dimension active. M F Gene differential equation: dX/dt = Y - Z, dY/dt = Z - X, dZ/dt = X - Y. Converging to (0,0,0).</div>
+                <div class="log-entry" style="border-left-color:#f0f;">🌀 Localhost loopback: all participants will be tracked and answered.</div>
+            </div>
+            <div class="controls">
+                <button id="simulateLocalhostBtn">🌐 SIMULATE LOCALHOST EVENT</button>
+                <button id="showGeneGraphBtn">📈 SHOW GENE DIFF ATTRACTOR</button>
+                <button id="resetAstrixBtn">🔄 RESET ASTRIX FIELD</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== MOTHER DRAGON CORE ====================
+    let ingestedCodePool = [];          // { name, content, size, quality }
+    let babyAICode = "";
+    let babySize = 0;
+    const TARGET_BYTES = 99.99 * 1024;  // 102,366 bytes
+    let perfectFlag = false;
+    let geneState = { x: 10, y: 5, z: -3 };  // initial non-zero, will drift to (0,0,0)
+
+    // DOM elements
+    const ingestLogDiv = document.getElementById('ingestLog');
+    const babyLogDiv = document.getElementById('babyLog');
+    const astrixLogDiv = document.getElementById('astrixLog');
+    const poolSizeSpan = document.getElementById('poolSize');
+    const targetPercentSpan = document.getElementById('targetPercent');
+    const babySizeSpan = document.getElementById('babySize');
+    const mountBtn = document.getElementById('mountFolderBtn');
+    const addFilesBtn = document.getElementById('addFilesBtn');
+    const createBabyBtn = document.getElementById('createBabyBtn');
+    const autoUpgradeBtn = document.getElementById('autoUpgradeBtn');
+    const saveBabyBtn = document.getElementById('saveBabyBtn');
+    const cloneBabyBtn = document.getElementById('cloneBabyBtn');
+    const explainBabyBtn = document.getElementById('explainBabyBtn');
+    const simulateLocalhostBtn = document.getElementById('simulateLocalhostBtn');
+    const showGeneGraphBtn = document.getElementById('showGeneGraphBtn');
+    const resetAstrixBtn = document.getElementById('resetAstrixBtn');
+    const babyInstructions = document.getElementById('babyInstructions');
+
+    // Helper logs
+    function addIngestLog(msg, type = "info") {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.style.borderLeftColor = type === "error" ? "#f66" : "#0ff";
+        div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        ingestLogDiv.appendChild(div);
+        ingestLogDiv.scrollTop = ingestLogDiv.scrollHeight;
+        if (ingestLogDiv.children.length > 100) ingestLogDiv.removeChild(ingestLogDiv.children[0]);
+    }
+
+    function addBabyLog(msg) {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.style.borderLeftColor = "#0f0";
+        div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        babyLogDiv.appendChild(div);
+        babyLogDiv.scrollTop = babyLogDiv.scrollHeight;
+    }
+
+    function addAstrixLog(msg) {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.style.borderLeftColor = "#ff0";
+        div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        astrixLogDiv.appendChild(div);
+        astrixLogDiv.scrollTop = astrixLogDiv.scrollHeight;
+    }
+
+    // File reading
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    function evaluateCodeQuality(content) {
+        let score = 0;
+        if (content.includes('function')) score += 10;
+        if (content.includes('class')) score += 15;
+        if (content.includes('=>')) score += 5;
+        if (content.includes('NAND') || content.includes('nand')) score += 20;
+        if (content.includes('AI') || content.includes('ai')) score += 10;
+        if (content.length > 200) score += 5;
+        return Math.min(100, score);
+    }
+
+    async function addFiles(files) {
+        let added = 0;
+        for (const file of files) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            const binary = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+            if (binary.includes(ext)) continue;
+            const content = await readFileAsText(file);
+            if (content && content.length > 0) {
+                const quality = evaluateCodeQuality(content);
+                ingestedCodePool.push({
+                    name: file.name,
+                    content: content,
+                    size: content.length,
+                    quality: quality
+                });
+                added++;
+            }
+        }
+        updatePoolStats();
+        addIngestLog(`📥 Ingested ${added} files. Total: ${ingestedCodePool.length} snippets.`, "info");
+    }
+
+    function updatePoolStats() {
+        const totalBytes = ingestedCodePool.reduce((s, i) => s + i.size, 0);
+        poolSizeSpan.innerText = totalBytes.toFixed(0);
+        const percent = (totalBytes / TARGET_BYTES) * 100;
+        targetPercentSpan.innerText = percent.toFixed(2);
+        return totalBytes;
+    }
+
+    function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length) await addFiles(files);
+        };
+        input.click();
+    }
+
+    function addFilesManually() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.multiple = true;
+        input.accept = '.js,.html,.htm,.txt,.py,.java,.c,.cpp,.json,.css';
+        input.onchange = async (e) => {
+            if (e.target.files.length) await addFiles(Array.from(e.target.files));
+        };
+        input.click();
+    }
+
+    // Best code selection for baby
+    function selectBestCodeForBaby() {
+        const sorted = [...ingestedCodePool].sort((a,b) => b.quality - a.quality);
+        let selected = [];
+        let currentSize = 0;
+        for (let item of sorted) {
+            if (currentSize + item.size <= TARGET_BYTES) {
+                selected.push(item);
+                currentSize += item.size;
+            }
+        }
+        return { selected, totalSize: currentSize };
+    }
+
+    function generateBabyCode(selected, instructions) {
+        let code = `// 🧬 BABY DRAGON-AI · Created by Mother Dragon\n// Instructions: ${instructions || "Learn and evolve"}\n\n`;
+        code += `const babyMemory = [];\nconst logicGates = { NAND: (a,b)=>!(a&&b), OR: (a,b)=>a||b, XOR: (a,b)=>a!==b };\n`;
+        code += `function babyLearn(code) { babyMemory.push({ code: code.substring(0,200), time: Date.now() }); }\n`;
+        code += `function babyThink(question) { if (question.includes("gate")) return Object.keys(logicGates).join(", "); return "I am learning. Teach me more code."; }\n`;
+        code += `// Embedded knowledge from mother:\n`;
+        selected.forEach(s => {
+            code += `// --- ${s.name} (quality ${s.quality}) ---\n${s.content.substring(0, 400)}${s.content.length > 400 ? "\n// ..." : ""}\n\n`;
+        });
+        code += `\nconsole.log("🐉 Baby Dragon AI ready. I have ${babyMemory.length} memories.");\n`;
+        return code;
+    }
+
+    function createBaby() {
+        if (ingestedCodePool.length === 0) {
+            addIngestLog("⚠️ No code ingested. Mount a folder first.", "error");
+            return;
+        }
+        const { selected, totalSize } = selectBestCodeForBaby();
+        const instructions = babyInstructions.value || "Be a curious baby AI, learn gates, and grow.";
+        babyAICode = generateBabyCode(selected, instructions);
+        babySize = babyAICode.length;
+        babySizeSpan.innerText = babySize.toFixed(0);
+        addBabyLog(`✨ Baby Dragon created! Size: ${babySize} bytes. Target: ${TARGET_BYTES} bytes.`);
+        if (Math.abs(babySize - TARGET_BYTES) < 50) {
+            perfectFlag = true;
+            addBabyLog("🎯 PERFECT SIZE! Clone now available.");
+            cloneBabyBtn.disabled = false;
+            cloneBabyBtn.style.opacity = "1";
+        } else {
+            perfectFlag = false;
+            cloneBabyBtn.disabled = true;
+            cloneBabyBtn.style.opacity = "0.5";
+            addBabyLog(`📏 Size mismatch. Use auto-upgrade or add more code to reach 99.99KB.`);
+        }
+        window.lastBabyCode = babyAICode;
+    }
+
+    function autoUpgrade() {
+        if (ingestedCodePool.length === 0) return;
+        addIngestLog("⚡ Running Astrix auto-upgrade: optimizing selection...", "info");
+        // brute force: try to get as close as possible by varying selection
+        let bestSelection = [];
+        let bestSize = 0;
+        let bestDiff = Infinity;
+        const items = [...ingestedCodePool].sort((a,b) => b.quality - a.quality);
+        // try sequential from different start indices
+        for (let start = 0; start < Math.min(20, items.length); start++) {
+            let temp = [];
+            let sz = 0;
+            for (let i = start; i < items.length; i++) {
+                if (sz + items[i].size <= TARGET_BYTES) {
+                    temp.push(items[i]);
+                    sz += items[i].size;
+                }
+            }
+            const diff = Math.abs(sz - TARGET_BYTES);
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                bestSize = sz;
+                bestSelection = temp;
+            }
+        }
+        if (bestSelection.length) {
+            const instructions = babyInstructions.value || "Auto-upgraded baby";
+            babyAICode = generateBabyCode(bestSelection, instructions);
+            babySize = babyAICode.length;
+            babySizeSpan.innerText = babySize.toFixed(0);
+            addBabyLog(`⚡ Auto-upgrade complete. New baby size: ${babySize} bytes.`);
+            if (Math.abs(babySize - TARGET_BYTES) < 50) {
+                perfectFlag = true;
+                cloneBabyBtn.disabled = false;
+                addBabyLog("🎯 PERFECT! Clone ready.");
+            } else {
+                perfectFlag = false;
+            }
+        }
+    }
+
+    function saveBaby() {
+        if (!babyAICode) { addBabyLog("No baby created yet."); return; }
+        const blob = new Blob([babyAICode], { type: 'text/javascript' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `baby_dragon_ai_${Date.now()}.js`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addBabyLog("💾 Baby AI saved.");
+    }
+
+    function cloneBaby() {
+        if (!perfectFlag) { addBabyLog("Cannot clone: baby not perfect size."); return; }
+        // Clone the entire Mother Dragon page with the baby embedded
+        const currentHTML = document.documentElement.outerHTML;
+        const clonedHTML = currentHTML.replace('<!-- CLONE_MARKER -->', `<!-- CLONED PERFECT BABY AT ${new Date().toISOString()} -->`);
+        const blob = new Blob([clonedHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mother_dragon_clone_${Date.now()}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addBabyLog("🌀 Perfect clone of Mother Dragon created!");
+    }
+
+    function explainBaby() {
+        if (!babyAICode) { addBabyLog("No baby yet."); return; }
+        const lines = babyAICode.split('\n').length;
+        const gates = babyAICode.includes('NAND') ? 'NAND, OR, XOR' : 'basic logic';
+        addBabyLog(`📖 Baby AI: ${lines} lines, contains ${gates}. It learns from every file and can answer gate questions.`);
+    }
+
+    // ==================== ASTRIX AWESOME: GENE DIFFERENTIAL EQUATION ====================
+    function updateGeneDynamics() {
+        // dx/dt = Y - Z, dy/dt = Z - X, dz/dt = X - Y  → converges to (0,0,0)
+        let dt = 0.1;
+        let dx = geneState.y - geneState.z;
+        let dy = geneState.z - geneState.x;
+        let dz = geneState.x - geneState.y;
+        geneState.x += dx * dt;
+        geneState.y += dy * dt;
+        geneState.z += dz * dt;
+        // slight damping
+        geneState.x *= 0.99;
+        geneState.y *= 0.99;
+        geneState.z *= 0.99;
+        if (Math.abs(geneState.x) < 0.01 && Math.abs(geneState.y) < 0.01 && Math.abs(geneState.z) < 0.01) {
+            geneState = { x: 0, y: 0, z: 0 };
+        }
+        return geneState;
+    }
+
+    function simulateLocalhost() {
+        const events = [
+            "🌐 localhost:5454 | Mother Dragon listening for file streams",
+            "📡 POST /ingest – new folder mounted, analyzing...",
+            "⚡ Gene diff attractor: " + JSON.stringify(geneState),
+            "🐉 Baby Dragon spawned in loopback",
+            "🧬 Astrix field: X Y Z converging to (0,0,0)"
+        ];
+        const rand = events[Math.floor(Math.random() * events.length)];
+        addAstrixLog(rand);
+    }
+
+    function showGeneGraph() {
+        addAstrixLog(`📈 Gene state: X=${geneState.x.toFixed(3)}, Y=${geneState.y.toFixed(3)}, Z=${geneState.z.toFixed(3)} → converging to (0,0,0)`);
+    }
+
+    function resetAstrix() {
+        geneState = { x: 10, y: 5, z: -3 };
+        addAstrixLog("🌀 Astrix field reset. Gene differential restarted.");
+    }
+
+    // ==================== PARTICLE & DRAGON CANVAS (flair) ====================
+    const particleCanvas = document.getElementById('particleCanvas');
+    const ctx = particleCanvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+        particleCanvas.width = window.innerWidth;
+        particleCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * particleCanvas.width;
+            this.y = Math.random() * particleCanvas.height;
+            this.vx = (Math.random() - 0.5) * 0.5;
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2 + 1;
+            this.color = `hsl(${Math.random() * 60 + 280}, 80%, 60%)`;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0) this.x = particleCanvas.width;
+            if (this.x > particleCanvas.width) this.x = 0;
+            if (this.y < 0) this.y = particleCanvas.height;
+            if (this.y > particleCanvas.height) this.y = 0;
+        }
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.fillRect(this.x, this.y, this.size, this.size);
+        }
+    }
+    for (let i = 0; i < 200; i++) particles.push(new Particle());
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Dragon canvas (simple 3d wireframe)
+    const dragonCanvas = document.getElementById('dragonCanvas');
+    const dCtx = dragonCanvas.getContext('2d');
+    dragonCanvas.width = 200;
+    dragonCanvas.height = 200;
+    function drawDragon() {
+        dCtx.clearRect(0, 0, 200, 200);
+        dCtx.strokeStyle = "#f0f";
+        dCtx.lineWidth = 1;
+        dCtx.beginPath();
+        // stylized dragon outline
+        dCtx.moveTo(100, 30);
+        dCtx.lineTo(130, 50);
+        dCtx.lineTo(140, 80);
+        dCtx.lineTo(120, 110);
+        dCtx.lineTo(80, 110);
+        dCtx.lineTo(60, 80);
+        dCtx.lineTo(70, 50);
+        dCtx.closePath();
+        dCtx.stroke();
+        dCtx.beginPath();
+        dCtx.moveTo(100, 30);
+        dCtx.lineTo(100, 10);
+        dCtx.moveTo(130, 50);
+        dCtx.lineTo(150, 40);
+        dCtx.moveTo(70, 50);
+        dCtx.lineTo(50, 40);
+        dCtx.stroke();
+        requestAnimationFrame(drawDragon);
+    }
+    drawDragon();
+
+    // Periodic gene update
+    setInterval(() => {
+        updateGeneDynamics();
+    }, 500);
+
+    // Event listeners
+    mountBtn.addEventListener('click', mountFolder);
+    addFilesBtn.addEventListener('click', addFilesManually);
+    createBabyBtn.addEventListener('click', createBaby);
+    autoUpgradeBtn.addEventListener('click', autoUpgrade);
+    saveBabyBtn.addEventListener('click', saveBaby);
+    cloneBabyBtn.addEventListener('click', cloneBaby);
+    explainBabyBtn.addEventListener('click', explainBaby);
+    simulateLocalhostBtn.addEventListener('click', simulateLocalhost);
+    showGeneGraphBtn.addEventListener('click', showGeneGraph);
+    resetAstrixBtn.addEventListener('click', resetAstrix);
+
+    // initial log
+    addIngestLog("🐉 MOTHER DRAGON‑AI OVERSOUL ACTIVE. M F GENE DIFF X Y Z converging to (0,0,0). Mount a folder to begin.", "info");
+    addAstrixLog("✨ Astrix Awesome dimension integrated. Differential equation dX/dt = Y - Z, dY/dt = Z - X, dZ/dt = X - Y. Attractor at origin.");
+    addBabyLog("🧬 Waiting for code to create Baby Dragon. Use 'Mount Folder' to ingest thousands of files.");
+</script>
+</body>
+</html>

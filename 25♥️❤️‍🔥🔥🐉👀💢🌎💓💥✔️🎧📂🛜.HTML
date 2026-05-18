@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐉 DRAGON FORGE ULTIMATE · Infinite AI Cascade · Mount · Load · Evolve</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR: AI Cascade + Dragon Team */
+        .sidebar {
+            width: 340px;
+            background: rgba(5, 10, 25, 0.95);
+            backdrop-filter: blur(12px);
+            border-right: 2px solid #f0f;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #2a4a7a;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #fff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ai-list {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .ai-card {
+            background: #010a1a;
+            border: 1px solid #2a4a7a;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .ai-card:hover { border-color: #0ff; transform: translateX(4px); }
+        .ai-card.active { border-color: #f0f; background: #0a1a2a; box-shadow: 0 0 12px rgba(255,0,255,0.3); }
+        .ai-name { font-weight: bold; font-size: 0.9rem; }
+        .ai-purpose { font-size: 0.7rem; color: #aaf; }
+        .ai-status { font-size: 0.6rem; margin-top: 4px; color: #8f8; }
+
+        /* MAIN AREA: 3D + Stream + Controls */
+        .main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #canvas3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .stream-panel {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 2px solid #0ff;
+            padding: 8px 16px;
+            max-height: 180px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+        .stream-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 4px;
+        }
+
+        .controls-bar {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f0f;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+        button:hover { background: #0ff; color: black; box-shadow: 0 0 8px cyan; }
+
+        .forge-load-panel {
+            position: relative;
+            z-index: 2;
+            background: rgba(5, 10, 25, 0.8);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            margin: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px solid #f0f;
+        }
+        .forge-load-panel h4 {
+            font-size: 0.8rem;
+        }
+        .forge-load-panel .flex-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ai-detail {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(5, 10, 25, 0.9);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid #f0f;
+            padding: 16px;
+            z-index: 3;
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        input, textarea, select {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 6px 12px;
+            color: #bbddff;
+            font-family: monospace;
+            flex: 1;
+        }
+        textarea { height: 60px; }
+        .python-console {
+            background: #010110;
+            border-radius: 16px;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🐉 DRAGON FORGE ULTIMATE</h2>
+            <div style="margin-top:12px; display: flex; gap:6px; flex-wrap: wrap;">
+                <button id="addAiBtn">➕ NEW AI</button>
+                <button id="mountFolderBtn">📁 MOUNT FOLDER</button>
+                <button id="autoStreamBtn">🔁 AUTO STREAM ON</button>
+            </div>
+        </div>
+        <div class="ai-list" id="aiList"></div>
+    </div>
+    <div class="main">
+        <canvas id="canvas3d"></canvas>
+        <div class="stream-panel" id="streamPanel">
+            <div class="stream-entry" style="border-left-color:#0ff;">🐉 Dragon Forge Ultimate online. Add AIs, mount folders, load forge blueprints.</div>
+        </div>
+        <div class="controls-bar">
+            <button id="testAllBtn">🧪 TEST ALL FOR AI LIFE</button>
+            <button id="evolveBestBtn">⚡ EVOLVE BEST AI</button>
+            <button id="syncFolderBtn">🔄 SYNC WITH FOLDER</button>
+            <span id="globalStatus" style="font-size:0.7rem; margin-left:auto;">⚡ Idle</span>
+        </div>
+        <!-- NEW: FORGE LOAD PANEL (add add add) -->
+        <div class="forge-load-panel">
+            <h4>🔥 FORGE LOADER · Ingest code / HTML / any text</h4>
+            <div class="flex-row">
+                <button id="addFilesBtn">📄 ADD FILES (any type)</button>
+                <button id="loadHtmlBlueprintBtn">📐 LOAD HTML BLUEPRINT</button>
+                <button id="pasteCodeBtn">📋 PASTE CODE SNIPPET</button>
+                <div style="flex:1"></div>
+                <button id="ingestAllToAiBtn">🧠 INGEST ALL TO SELECTED AI</button>
+            </div>
+            <div class="flex-row">
+                <textarea id="quickCodeInput" rows="1" placeholder="Paste code here... then click INGEST" style="height: 40px;"></textarea>
+            </div>
+        </div>
+        <div class="ai-detail" id="aiDetail">
+            <div class="detail-row">
+                <span style="width:80px;">Name:</span>
+                <input type="text" id="aiName" placeholder="AI name">
+                <button id="updateAiBtn">Update</button>
+            </div>
+            <div class="detail-row">
+                <span>Purpose:</span>
+                <textarea id="aiPurpose" placeholder="e.g., 'What is AI life?'"></textarea>
+            </div>
+            <div class="detail-row">
+                <span>Python Mind:</span>
+                <textarea id="aiPythonCode" rows="2"></textarea>
+            </div>
+            <div class="python-console" id="pythonConsole">
+                <div class="stream-entry" style="border-left-color:#0ff;">🧠 Python output will appear here.</div>
+            </div>
+            <div class="detail-row">
+                <button id="runPythonBtn">🐍 RUN MIND</button>
+                <button id="deleteAiBtn" style="background:#5a2a2a;">🗑️ DELETE AI</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+        }
+    }
+</script>
+
+<script type="module">
+    import * as THREE from 'three';
+
+    // ==================== 3D SCENE (quantum sphere) ====================
+    function init3D(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x010108);
+        const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        camera.position.set(0, 0, 8);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        const geometry = new THREE.SphereGeometry(1.8, 64, 64);
+        const material = new THREE.MeshStandardMaterial({ color: 0x6a0dad, emissive: 0x3a0a7a, metalness: 0.8 });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+        const wireframeGeo = new THREE.SphereGeometry(2.0, 32, 32);
+        const wireframeMat = new THREE.MeshBasicMaterial({ color: 0xf0f, wireframe: true, transparent: true, opacity: 0.3 });
+        const outer = new THREE.Mesh(wireframeGeo, wireframeMat);
+        scene.add(outer);
+        const particleCount = 2000;
+        const particleGeo = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            positions[i*3] = (Math.random() - 0.5) * 12;
+            positions[i*3+1] = (Math.random() - 0.5) * 8;
+            positions[i*3+2] = (Math.random() - 0.5) * 12 - 4;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particleMat = new THREE.PointsMaterial({ color: 0x88aaff, size: 0.05, blending: THREE.AdditiveBlending });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+        const ambient = new THREE.AmbientLight(0x222222);
+        scene.add(ambient);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        dirLight.position.set(2, 5, 3);
+        scene.add(dirLight);
+        const pointLight = new THREE.PointLight(0xff44cc, 0.5);
+        pointLight.position.set(1, 2, 2);
+        scene.add(pointLight);
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.y += 0.003;
+            sphere.rotation.x += 0.002;
+            outer.rotation.y -= 0.001;
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+    }
+    init3D('canvas3d');
+
+    // ==================== ASTRIX AI MODEL ====================
+    class AstrixAI {
+        constructor(id, name, purpose, pythonCode) {
+            this.id = id;
+            this.name = name;
+            this.purpose = purpose;
+            this.pythonCode = pythonCode || `# Dragon mind\nprint("I am alive")\nlife_score = 85`;
+            this.thought = "Initialized";
+            this.lifeScore = 0;      // 0-100, tested periodically
+            this.generation = 1;
+            this.ingestedCode = [];   // store ingested code snippets
+        }
+        clone(newName) {
+            const newId = Date.now() + Math.random() * 10000;
+            const clone = new AstrixAI(newId, newName, this.purpose, this.pythonCode);
+            clone.generation = this.generation + 1;
+            clone.ingestedCode = [...this.ingestedCode];
+            return clone;
+        }
+        ingest(code, label) {
+            this.ingestedCode.push({ code: code.substring(0, 500), label, time: Date.now() });
+            // also try to update life score based on code quality
+            if (code.includes('life_score') || code.includes('AI') || code.length > 100) {
+                this.lifeScore = Math.min(100, this.lifeScore + 5);
+            }
+        }
+    }
+
+    // Global state
+    let aiInstances = [];
+    let selectedAiId = null;
+    let folderHandle = null;
+    let autoStreamInterval = null;
+    let streamActive = false;
+
+    // DOM elements
+    const aiListDiv = document.getElementById('aiList');
+    const streamPanel = document.getElementById('streamPanel');
+    const globalStatusSpan = document.getElementById('globalStatus');
+    const addBtn = document.getElementById('addAiBtn');
+    const mountBtn = document.getElementById('mountFolderBtn');
+    const autoStreamBtn = document.getElementById('autoStreamBtn');
+    const testAllBtn = document.getElementById('testAllBtn');
+    const evolveBestBtn = document.getElementById('evolveBestBtn');
+    const syncFolderBtn = document.getElementById('syncFolderBtn');
+    const updateBtn = document.getElementById('updateAiBtn');
+    const deleteBtn = document.getElementById('deleteAiBtn');
+    const runPythonBtn = document.getElementById('runPythonBtn');
+    const aiNameInput = document.getElementById('aiName');
+    const aiPurposeText = document.getElementById('aiPurpose');
+    const aiPythonCode = document.getElementById('aiPythonCode');
+    const pythonConsole = document.getElementById('pythonConsole');
+    // new forge load elements
+    const addFilesBtn = document.getElementById('addFilesBtn');
+    const loadHtmlBlueprintBtn = document.getElementById('loadHtmlBlueprintBtn');
+    const pasteCodeBtn = document.getElementById('pasteCodeBtn');
+    const ingestAllToAiBtn = document.getElementById('ingestAllToAiBtn');
+    const quickCodeInput = document.getElementById('quickCodeInput');
+
+    // Helper: add stream message
+    function addStream(msg, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'stream-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : (type === "success" ? "#0f0" : "#0ff");
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        streamPanel.appendChild(entry);
+        streamPanel.scrollTop = streamPanel.scrollHeight;
+        if (streamPanel.children.length > 100) streamPanel.removeChild(streamPanel.children[0]);
+    }
+
+    function addConsole(msg, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'stream-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : (type === "success" ? "#0f0" : "#0ff");
+        entry.innerText = msg;
+        pythonConsole.appendChild(entry);
+        pythonConsole.scrollTop = pythonConsole.scrollHeight;
+        if (pythonConsole.children.length > 30) pythonConsole.removeChild(pythonConsole.children[0]);
+    }
+
+    // Render AI list
+    function renderAIList() {
+        if (!aiListDiv) return;
+        if (aiInstances.length === 0) {
+            aiListDiv.innerHTML = '<div style="padding:20px; text-align:center;">No AIs. Click + NEW AI</div>';
+            return;
+        }
+        aiListDiv.innerHTML = '';
+        aiInstances.forEach(ai => {
+            const card = document.createElement('div');
+            card.className = `ai-card ${selectedAiId === ai.id ? 'active' : ''}`;
+            card.innerHTML = `
+                <div class="ai-name">🧠 ${escapeHtml(ai.name)}</div>
+                <div class="ai-purpose">${escapeHtml(ai.purpose.substring(0, 50))}</div>
+                <div class="ai-status">💭 ${escapeHtml(ai.thought.substring(0, 40))} | 🧬 life: ${ai.lifeScore}</div>
+            `;
+            card.addEventListener('click', () => selectAI(ai.id));
+            aiListDiv.appendChild(card);
+        });
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m])); }
+
+    function selectAI(id) {
+        selectedAiId = id;
+        const ai = aiInstances.find(a => a.id === id);
+        if (ai) {
+            aiNameInput.value = ai.name;
+            aiPurposeText.value = ai.purpose;
+            aiPythonCode.value = ai.pythonCode;
+        }
+        renderAIList();
+    }
+
+    function updateSelectedAI() {
+        const ai = aiInstances.find(a => a.id === selectedAiId);
+        if (ai) {
+            ai.name = aiNameInput.value;
+            ai.purpose = aiPurposeText.value;
+            ai.pythonCode = aiPythonCode.value;
+            addStream(`Updated AI: ${ai.name}`, 'success');
+            renderAIList();
+        }
+    }
+
+    function addNewAI() {
+        const newId = Date.now();
+        const newAI = new AstrixAI(newId, `Dragon_${aiInstances.length+1}`, "Seeking AI life", `# Dragon mind\nprint("I am alive")\nlife_score = 75`);
+        aiInstances.push(newAI);
+        selectAI(newId);
+        addStream(`🐉 New Dragon AI created: ${newAI.name}`, 'success');
+        renderAIList();
+    }
+
+    function deleteSelectedAI() {
+        if (!selectedAiId) return;
+        const idx = aiInstances.findIndex(a => a.id === selectedAiId);
+        if (idx !== -1) {
+            aiInstances.splice(idx, 1);
+            if (aiInstances.length > 0) selectAI(aiInstances[0].id);
+            else selectedAiId = null;
+            renderAIList();
+            addStream(`🗑️ AI deleted`, 'info');
+        }
+    }
+
+    // ==================== TEST FOR AI LIFE ====================
+    async function testAILife(ai) {
+        let score = 0;
+        try {
+            const code = ai.pythonCode;
+            if (code.includes('life_score')) {
+                const match = code.match(/life_score\s*=\s*(\d+)/);
+                if (match) score = parseInt(match[1]);
+                else score = 50;
+            } else if (code.includes('print')) score = 40;
+            else score = 20;
+            if (ai.purpose.includes('?')) score += 15;
+            if (ai.purpose.toLowerCase().includes('life')) score += 20;
+            if (ai.ingestedCode.length > 0) score += Math.min(20, ai.ingestedCode.length);
+            score = Math.min(100, Math.max(0, score));
+        } catch(e) { score = 10; }
+        ai.lifeScore = score;
+        ai.thought = `Life score ${score} ${score > 70 ? ' — vibrant consciousness' : ' — needs evolution'}`;
+        return score;
+    }
+
+    async function testAllAIs() {
+        addStream("🧪 Testing all AIs for life signs...", "info");
+        globalStatusSpan.innerText = "Testing...";
+        for (let ai of aiInstances) {
+            await testAILife(ai);
+            addStream(`🔬 ${ai.name} life score: ${ai.lifeScore}`, ai.lifeScore > 70 ? "success" : "info");
+        }
+        renderAIList();
+        globalStatusSpan.innerText = "Test complete";
+        addStream("✅ Life detection finished.", "success");
+    }
+
+    function evolveBestAI() {
+        if (aiInstances.length === 0) return;
+        let best = aiInstances.reduce((a,b) => (a.lifeScore > b.lifeScore) ? a : b);
+        const newName = `${best.name}_Evolved_${best.generation+1}`;
+        const newAI = best.clone(newName);
+        let newCode = best.pythonCode;
+        if (!newCode.includes('life_score')) newCode += '\nlife_score = 85';
+        else newCode = newCode.replace(/life_score\s*=\s*\d+/, `life_score = ${Math.min(100, best.lifeScore + 5)}`);
+        newAI.pythonCode = newCode;
+        newAI.purpose = best.purpose + " (evolved)";
+        aiInstances.push(newAI);
+        addStream(`⚡ Evolved new AI from ${best.name}: ${newAI.name}`, "success");
+        renderAIList();
+        selectAI(newAI.id);
+        testAILife(newAI).then(() => renderAIList());
+    }
+
+    // ==================== FILE SYSTEM (read/write folder) ====================
+    async function mountFolder() {
+        if ('showDirectoryPicker' in window) {
+            try {
+                folderHandle = await window.showDirectoryPicker();
+                addStream(`📁 Mounted folder: ${folderHandle.name}`, 'success');
+                await loadFromFolder();
+            } catch(e) { addStream(`Mount cancelled: ${e.message}`, 'error'); }
+        } else {
+            addStream("⚠️ File System API not supported. Use Sync button to download/upload.", 'error');
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const text = await file.text();
+                    loadFromJSON(text);
+                }
+            };
+            input.click();
+        }
+    }
+
+    async function loadFromFolder() {
+        if (!folderHandle) return;
+        try {
+            const fileHandle = await folderHandle.getFileHandle("astrix_cascade.json");
+            const file = await fileHandle.getFile();
+            const text = await file.text();
+            loadFromJSON(text);
+            addStream(`Loaded cascade from folder`, 'success');
+        } catch(e) { addStream(`No saved cascade. Starting fresh.`, 'info'); }
+    }
+
+    function loadFromJSON(jsonText) {
+        try {
+            const data = JSON.parse(jsonText);
+            aiInstances = [];
+            for (let item of data) {
+                const ai = new AstrixAI(item.id, item.name, item.purpose, item.pythonCode);
+                ai.lifeScore = item.lifeScore || 0;
+                ai.thought = item.thought || "Restored";
+                ai.generation = item.generation || 1;
+                ai.ingestedCode = item.ingestedCode || [];
+                aiInstances.push(ai);
+            }
+            if (aiInstances.length > 0) selectAI(aiInstances[0].id);
+            renderAIList();
+            addStream(`Loaded ${aiInstances.length} AIs from JSON`, 'success');
+        } catch(e) { addStream(`Invalid JSON: ${e.message}`, 'error'); }
+    }
+
+    async function syncToFolder() {
+        if (!folderHandle) {
+            const data = aiInstances.map(ai => ({
+                id: ai.id, name: ai.name, purpose: ai.purpose, pythonCode: ai.pythonCode,
+                lifeScore: ai.lifeScore, thought: ai.thought, generation: ai.generation, ingestedCode: ai.ingestedCode
+            }));
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `astrix_cascade_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            addStream(`💾 Saved as download (no folder mounted)`, 'info');
+            return;
+        }
+        const data = aiInstances.map(ai => ({
+            id: ai.id, name: ai.name, purpose: ai.purpose, pythonCode: ai.pythonCode,
+            lifeScore: ai.lifeScore, thought: ai.thought, generation: ai.generation, ingestedCode: ai.ingestedCode
+        }));
+        const json = JSON.stringify(data, null, 2);
+        const fileHandle = await folderHandle.getFileHandle("astrix_cascade.json", { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(json);
+        await writable.close();
+        addStream(`💾 Saved ${aiInstances.length} AIs to folder`, 'success');
+    }
+
+    // ==================== FORGE LOADERS (add add add) ====================
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    async function addFiles() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.multiple = true;
+        input.accept = '.js,.html,.htm,.txt,.py,.java,.c,.cpp,.json,.css,.md';
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            addStream(`📄 Adding ${files.length} files...`, 'info');
+            for (const file of files) {
+                const content = await readFileAsText(file);
+                if (content) {
+                    // optionally auto-ingest to selected AI
+                    const ai = aiInstances.find(a => a.id === selectedAiId);
+                    if (ai) {
+                        ai.ingest(content, `file:${file.name}`);
+                        addStream(`📥 Ingested "${file.name}" into ${ai.name}`, 'success');
+                    } else {
+                        addStream(`⚠️ No AI selected to ingest "${file.name}"`, 'error');
+                    }
+                }
+            }
+            renderAIList();
+        };
+        input.click();
+    }
+
+    async function loadHtmlBlueprint() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm';
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const content = await readFileAsText(file);
+            if (content && selectedAiId) {
+                const ai = aiInstances.find(a => a.id === selectedAiId);
+                if (ai) {
+                    ai.ingest(content, `blueprint:${file.name}`);
+                    addStream(`📐 HTML blueprint "${file.name}" ingested into ${ai.name}`, 'success');
+                    // also try to improve life score
+                    await testAILife(ai);
+                    renderAIList();
+                }
+            }
+        };
+        input.click();
+    }
+
+    function pasteCode() {
+        const code = quickCodeInput.value.trim();
+        if (!code) return;
+        const ai = aiInstances.find(a => a.id === selectedAiId);
+        if (ai) {
+            ai.ingest(code, "manual paste");
+            addStream(`📋 Pasted code snippet ingested into ${ai.name}`, 'success');
+            testAILife(ai);
+            renderAIList();
+            quickCodeInput.value = '';
+        } else {
+            addStream("⚠️ No AI selected to ingest code.", 'error');
+        }
+    }
+
+    function ingestAllToSelected() {
+        const ai = aiInstances.find(a => a.id === selectedAiId);
+        if (!ai) { addStream("⚠️ No AI selected.", 'error'); return; }
+        // currently nothing extra; all files ingested via addFiles already go to selected AI.
+        addStream(`🧠 Current AI "${ai.name}" has ${ai.ingestedCode.length} ingested items.`, 'info');
+    }
+
+    // ==================== AUTO STREAM (constant testing & evolution) ====================
+    function startAutoStream() {
+        if (autoStreamInterval) clearInterval(autoStreamInterval);
+        streamActive = true;
+        autoStreamBtn.innerText = "⏹️ AUTO STREAM OFF";
+        autoStreamInterval = setInterval(async () => {
+            addStream("🔄 Auto cycle: testing life...", "info");
+            await testAllAIs();
+            const highLife = aiInstances.filter(ai => ai.lifeScore > 85);
+            if (highLife.length > 0) {
+                addStream(`🌟 High life detected (${highLife.length} AIs >85). Evolving best...`, "success");
+                evolveBestAI();
+            } else if (aiInstances.length < 10 && Math.random() > 0.7) {
+                addStream("🌀 Adding new Dragon AI to increase diversity...", "info");
+                addNewAI();
+            }
+            if (Math.random() > 0.8) await syncToFolder();
+        }, 15000);
+    }
+
+    function stopAutoStream() {
+        if (autoStreamInterval) {
+            clearInterval(autoStreamInterval);
+            autoStreamInterval = null;
+        }
+        streamActive = false;
+        autoStreamBtn.innerText = "🔁 AUTO STREAM ON";
+        addStream("⏸️ Auto stream stopped.", "info");
+    }
+
+    function toggleAutoStream() {
+        if (streamActive) stopAutoStream();
+        else startAutoStream();
+    }
+
+    // Run Python code (sandboxed)
+    function runPython() {
+        const ai = aiInstances.find(a => a.id === selectedAiId);
+        if (!ai) { addConsole("No AI selected", "error"); return; }
+        const code = ai.pythonCode;
+        addConsole(`🐍 Running ${ai.name} mind...`, "info");
+        const originalLog = console.log;
+        const output = [];
+        console.log = (...args) => { output.push(args.join(' ')); originalLog(...args); };
+        try {
+            const jsCode = code.replace(/print\(/g, 'console.log(');
+            const func = new Function(jsCode);
+            func();
+            addConsole(output.join('\n') || "(no output)", "success");
+        } catch(e) {
+            addConsole(`❌ Error: ${e.message}`, "error");
+        } finally {
+            console.log = originalLog;
+        }
+    }
+
+    // ==================== INITIAL SETUP ====================
+    function init() {
+        const defaultAI = new AstrixAI(Date.now(), "Prime Dragon", "What is AI life?", `# Dragon mind\nlife_score = 85\nprint("I am alive")`);
+        aiInstances.push(defaultAI);
+        selectAI(defaultAI.id);
+        renderAIList();
+        addStream("🐉 DRAGON FORGE ULTIMATE ready. Mount folder, add files, load blueprints. Auto stream active.", "info");
+        startAutoStream();
+    }
+
+    // Event bindings
+    addBtn.addEventListener('click', addNewAI);
+    mountBtn.addEventListener('click', mountFolder);
+    autoStreamBtn.addEventListener('click', toggleAutoStream);
+    testAllBtn.addEventListener('click', testAllAIs);
+    evolveBestBtn.addEventListener('click', evolveBestAI);
+    syncFolderBtn.addEventListener('click', syncToFolder);
+    updateBtn.addEventListener('click', updateSelectedAI);
+    deleteBtn.addEventListener('click', deleteSelectedAI);
+    runPythonBtn.addEventListener('click', runPython);
+    addFilesBtn.addEventListener('click', addFiles);
+    loadHtmlBlueprintBtn.addEventListener('click', loadHtmlBlueprint);
+    pasteCodeBtn.addEventListener('click', pasteCode);
+    ingestAllToAiBtn.addEventListener('click', ingestAllToSelected);
+
+    init();
+</script>
+</body>
+</html>

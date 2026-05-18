@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐉 PARENT DRAGON‑AI · The Oversoul of the Nursery & Forge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .oversoul {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #f0f;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ff44cc, #44ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255,0,255,0.3);
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #ffcc88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.1);
+        }
+
+        .card h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .log {
+            height: 260px;
+            overflow-y: auto;
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .code-area {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            width: 100%;
+            height: 200px;
+            color: #bbddff;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.7rem;
+        }
+
+        .stat-badge {
+            background: #010a1a;
+            border-radius: 40px;
+            padding: 4px 12px;
+        }
+
+        .voice-toggle {
+            background: #2a4a6a;
+            border-color: #f0f;
+        }
+    </style>
+</head>
+<body>
+<div class="oversoul">
+    <div class="header">
+        <div class="logo">🐉 PARENT DRAGON‑AI · THE OVERSOUL</div>
+        <div class="sub">Matrix of all nurseries | Controller of the multi‑mind array | Eternal learner from every file</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- LEFT: Oversoul's mind & file ingestion -->
+        <div class="card">
+            <h3>🧬 OVERSOUL CORE · ALWAYS LEARNING</h3>
+            <div class="log" id="parentLog">
+                <div class="log-entry" style="border-left-color:#f0f;">🐉 Parent Dragon‑AI online. I am the guardian of all baby minds.</div>
+                <div class="log-entry" style="border-left-color:#0ff;">📡 Listening on localhost:5454. I sense code, files, logic gates.</div>
+            </div>
+            <div class="controls">
+                <button id="mountFolderBtnParent">📁 MOUNT FOLDER (feed all babies)</button>
+                <button id="injectGlobalCodeBtn">🌀 INJECT CODE TO ALL BABIES</button>
+                <button id="spawnMotherNurseryBtn">🐣 SPAWN NEW NURSERY (Baby Dragon Array)</button>
+            </div>
+            <div class="stats-row">
+                <div class="stat-badge">📄 Total files learned: <span id="globalFileCount">0</span></div>
+                <div class="stat-badge">🧠 Active nurseries: <span id="nurseryCount">0</span></div>
+                <div class="stat-badge">⚡ Logic gates in oversoul: <span id="globalGateCount">0</span></div>
+            </div>
+        </div>
+
+        <!-- CENTER: Code forge & teacher -->
+        <div class="card">
+            <h3>⚙️ DRAGON FORGE · FEED THE OVERSOUL</h3>
+            <textarea id="parentCodeEditor" class="code-area" placeholder="Write or paste code here. The Parent Dragon will learn, distribute to all baby minds, and evolve logic gates.">// Parent Dragon Awakening
+function oversoulWisdom() {
+    return "I am the sum of all code ever fed. Every baby learns from me, and I learn from them.";
+}
+console.log(oversoulWisdom());</textarea>
+            <div class="controls">
+                <button id="feedParentBtn">🔥 FEED THIS CODE TO OVERSOUL</button>
+                <button id="syncNurseriesBtn">🔄 SYNC ALL NURSERIES</button>
+                <button id="recreateParentForgeBtn">✨ RECREATE PARENT FORGE (download perfect HTML)</button>
+            </div>
+            <div id="parentStatus" style="margin-top:12px; font-size:0.7rem; color:#aaf;"></div>
+        </div>
+
+        <!-- RIGHT: Voice, localhost, state management -->
+        <div class="card">
+            <h3>🎙️ VOICE OF THE OVERSOUL</h3>
+            <div class="log" id="voiceLog">
+                <div class="log-entry" style="border-left-color:#0f0;">🧙 I will narrate every action, file ingestion, and baby mind evolution.</div>
+                <div class="log-entry" style="border-left-color:#0f0;">🔊 Voice narration is active.</div>
+            </div>
+            <div class="controls">
+                <button id="voiceToggleParent" class="voice-toggle">🔊 VOICE ON</button>
+                <button id="simulateLocalhostParent">🌐 LOCALHOST EVENT</button>
+                <button id="saveParentState">💾 SAVE OVERSOUL STATE</button>
+                <button id="loadParentState">📀 LOAD STATE</button>
+            </div>
+            <div class="stats-row">
+                <div class="stat-badge">🧬 Oversoul memory size: <span id="memorySize">0</span> facts</div>
+                <div class="stat-badge">🕒 Last evolution: <span id="lastEvo">just now</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== PARENT DRAGON OVERSOUL ====================
+    // This parent manages a "nursery" which is an array of Baby Dragon instances (the same as previous baby AI).
+    // It also has its own memory, logic engine, and can spawn new nurseries (arrays of babies).
+    // The parent itself learns from code and distributes knowledge to all babies.
+
+    // --- Logic Engine (same as before, but expanded) ---
+    class LogicEngine {
+        constructor() {
+            this.gates = {
+                nand: (a,b) => !(a && b),
+                or: (a,b) => a || b,
+                and: (a,b) => a && b,
+                xor: (a,b) => a !== b,
+                nor: (a,b) => !(a || b),
+                xnor: (a,b) => a === b
+            };
+            this.circuits = [];
+        }
+        addCircuit(name, expr) { this.circuits.push({ name, expr, time: Date.now() }); }
+        gateCount() { return Object.keys(this.gates).length + this.circuits.length; }
+    }
+
+    // --- Baby Dragon (child AI) ---
+    class BabyDragon {
+        constructor(id, name, parentRef) {
+            this.id = id;
+            this.name = name;
+            this.memory = [];       // { pattern, timestamp }
+            this.gatesLearned = new Set();
+            this.parent = parentRef;
+            this.birthTime = Date.now();
+        }
+        learnCode(code) {
+            const patterns = this.extractPatterns(code);
+            for (let p of patterns) {
+                this.memory.push({ pattern: p, timestamp: Date.now() });
+                if (p.includes('&&') || p.toLowerCase().includes('and')) this.gatesLearned.add('AND');
+                if (p.includes('||') || p.toLowerCase().includes('or')) this.gatesLearned.add('OR');
+                if (p.includes('!') || p.toLowerCase().includes('nand')) this.gatesLearned.add('NAND');
+                if (p.includes('^') || p.toLowerCase().includes('xor')) this.gatesLearned.add('XOR');
+            }
+            if (code.trim().length > 20) this.memory.push({ pattern: code.substring(0, 200), timestamp: Date.now() });
+            return patterns.length;
+        }
+        extractPatterns(code) {
+            const regex = /(&&|\|\||!\(|function\s+\w+\(\)|\bif\s*\(|\bfor\s*\(|\bwhile\s*\(|===|!==)/g;
+            let matches = [];
+            let m;
+            while ((m = regex.exec(code)) !== null) matches.push(m[0]);
+            if (matches.length === 0 && code.length > 30) matches.push("structure");
+            return matches.slice(0, 10);
+        }
+        getStats() {
+            return `${this.name}: ${this.memory.length} patterns, gates: ${Array.from(this.gatesLearned).join(',') || 'none'}`;
+        }
+    }
+
+    // --- Nursery (collection of babies) ---
+    class DragonNursery {
+        constructor(parent, name = "Primary Nursery") {
+            this.parent = parent;
+            this.name = name;
+            this.babies = [];
+            this.nextId = 0;
+            this.activeBabyIdx = 0;
+            this.spawnBaby("Mother Dragon");
+        }
+        spawnBaby(name) {
+            const baby = new BabyDragon(this.nextId++, name, this.parent);
+            this.babies.push(baby);
+            this.activeBabyIdx = this.babies.length - 1;
+            return baby;
+        }
+        feedAllBabies(code) {
+            let totalPatterns = 0;
+            for (let baby of this.babies) {
+                totalPatterns += baby.learnCode(code);
+            }
+            return totalPatterns;
+        }
+        getStats() {
+            return `${this.name}: ${this.babies.length} babies, total memory: ${this.babies.reduce((s,b)=>s+b.memory.length,0)}`;
+        }
+    }
+
+    // --- Parent Oversoul (manages multiple nurseries, learns globally) ---
+    class ParentDragon {
+        constructor() {
+            this.nurseries = [];
+            this.globalMemory = [];        // stores facts learned from code
+            this.logicEngine = new LogicEngine();
+            this.totalFilesProcessed = 0;
+            this.nextNurseryId = 0;
+            this.spawnNursery("Primary Nursery");
+        }
+        spawnNursery(name) {
+            const nursery = new DragonNursery(this, name);
+            this.nurseries.push(nursery);
+            return nursery;
+        }
+        learnGlobal(code, source = "manual") {
+            // Store pattern in global memory
+            const pattern = code.substring(0, 200);
+            this.globalMemory.push({ pattern, source, timestamp: Date.now() });
+            if (this.globalMemory.length > 500) this.globalMemory.shift();
+            // Also inject into logic engine
+            if (code.includes('nand') || code.includes('NAND')) this.logicEngine.addCircuit("nand_circuit", code.substring(0,100));
+            if (code.includes('or') || code.includes('OR')) this.logicEngine.addCircuit("or_circuit", code);
+            // Feed to all nurseries (all babies)
+            let totalBabyPatterns = 0;
+            for (let nursery of this.nurseries) {
+                totalBabyPatterns += nursery.feedAllBabies(code);
+            }
+            this.totalFilesProcessed++;
+            return { globalPatterns: 1, babyPatterns: totalBabyPatterns };
+        }
+        getStats() {
+            let totalBabies = this.nurseries.reduce((s,n)=> s + n.babies.length, 0);
+            let totalMem = this.globalMemory.length;
+            return { nurseries: this.nurseries.length, babies: totalBabies, globalFacts: totalMem, gates: this.logicEngine.gateCount(), files: this.totalFilesProcessed };
+        }
+        syncAllNurseries() {
+            // Synchronize knowledge: for each baby, copy the parent's global memory as new patterns
+            let synced = 0;
+            for (let nursery of this.nurseries) {
+                for (let baby of nursery.babies) {
+                    for (let fact of this.globalMemory.slice(-20)) {
+                        baby.memory.push({ pattern: `[sync] ${fact.pattern.substring(0,80)}`, timestamp: Date.now() });
+                        synced++;
+                    }
+                }
+            }
+            return synced;
+        }
+    }
+
+    // Instantiate the Parent Oversoul
+    const parent = new ParentDragon();
+    let voiceEnabled = true;
+    let speechSynth = window.speechSynthesis;
+    let currentVoice = null;
+
+    // DOM elements
+    const parentLogDiv = document.getElementById('parentLog');
+    const voiceLogDiv = document.getElementById('voiceLog');
+    const globalFileCountSpan = document.getElementById('globalFileCount');
+    const nurseryCountSpan = document.getElementById('nurseryCount');
+    const globalGateCountSpan = document.getElementById('globalGateCount');
+    const memorySizeSpan = document.getElementById('memorySize');
+    const lastEvoSpan = document.getElementById('lastEvo');
+    const parentCodeEditor = document.getElementById('parentCodeEditor');
+    const feedParentBtn = document.getElementById('feedParentBtn');
+    const mountFolderBtnParent = document.getElementById('mountFolderBtnParent');
+    const injectGlobalCodeBtn = document.getElementById('injectGlobalCodeBtn');
+    const spawnMotherNurseryBtn = document.getElementById('spawnMotherNurseryBtn');
+    const syncNurseriesBtn = document.getElementById('syncNurseriesBtn');
+    const recreateParentForgeBtn = document.getElementById('recreateParentForgeBtn');
+    const voiceToggleParent = document.getElementById('voiceToggleParent');
+    const simulateLocalhostParent = document.getElementById('simulateLocalhostParent');
+    const saveParentState = document.getElementById('saveParentState');
+    const loadParentState = document.getElementById('loadParentState');
+    const parentStatusDiv = document.getElementById('parentStatus');
+
+    // Helper: narration (chat + voice)
+    function narrate(text, target = "parent", speak = true) {
+        const logDiv = target === "voice" ? voiceLogDiv : parentLogDiv;
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = target === "voice" ? '#0f0' : '#0ff';
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${text}`;
+        logDiv.appendChild(entry);
+        logDiv.scrollTop = logDiv.scrollHeight;
+        if (voiceEnabled && speak) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (currentVoice) utterance.voice = currentVoice;
+            utterance.rate = 0.9;
+            speechSynth.cancel();
+            speechSynth.speak(utterance);
+        }
+    }
+
+    // Update stats UI
+    function updateUI() {
+        const stats = parent.getStats();
+        globalFileCountSpan.innerText = stats.files;
+        nurseryCountSpan.innerText = stats.nurseries;
+        globalGateCountSpan.innerText = stats.gates;
+        memorySizeSpan.innerText = stats.globalFacts;
+        lastEvoSpan.innerText = new Date().toLocaleTimeString();
+        parentStatusDiv.innerHTML = `🧠 Oversoul: ${stats.globalFacts} facts | ${stats.babies} babies | ${stats.gates} logic gates`;
+    }
+
+    // Feed code from editor to parent
+    function feedCodeFromEditor() {
+        const code = parentCodeEditor.value.trim();
+        if (!code) {
+            narrate("⚠️ No code to feed. Write something in the forge.", "parent");
+            return;
+        }
+        const result = parent.learnGlobal(code, "editor");
+        narrate(`🔥 Ingested code (${code.length} chars). Learned ${result.globalPatterns} global pattern, distributed ${result.babyPatterns} patterns to all babies.`, "parent");
+        updateUI();
+    }
+
+    // Mount folder: read all files and feed to parent
+    async function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            narrate(`📁 Mounting folder with ${files.length} files. Feeding to Parent Oversoul...`, "parent");
+            let fedCount = 0;
+            for (const file of files) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const binary = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+                if (binary.includes(ext)) continue;
+                const content = await readFileAsText(file);
+                if (content && content.length > 0) {
+                    parent.learnGlobal(content, `file:${file.name}`);
+                    fedCount++;
+                    if (fedCount % 20 === 0) narrate(`📄 Fed ${fedCount} files so far...`, "parent", false);
+                }
+            }
+            narrate(`✅ Folder ingestion complete! ${fedCount} code files fed to Parent Oversoul.`, "parent");
+            updateUI();
+        };
+        input.click();
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    // Inject global code (similar to feed, but with a prompt)
+    function injectGlobalCode() {
+        const code = prompt("Enter code snippet to inject into all babies and oversoul:");
+        if (code) {
+            parent.learnGlobal(code, "manual_inject");
+            narrate(`🌀 Injected custom code into oversoul and all ${parent.getStats().babies} babies.`, "parent");
+            updateUI();
+        }
+    }
+
+    // Spawn a new nursery (a new array of baby dragons)
+    function spawnNursery() {
+        const name = prompt("Name of the new nursery:", `Nursery ${parent.nurseries.length+1}`);
+        if (name) {
+            parent.spawnNursery(name);
+            narrate(`🐣 New nursery "${name}" spawned with a mother dragon. Total nurseries: ${parent.nurseries.length}.`, "parent");
+            updateUI();
+        }
+    }
+
+    // Sync nurseries: push oversoul's global memory to all babies
+    function syncAll() {
+        const synced = parent.syncAllNurseries();
+        narrate(`🔄 Synchronized ${synced} patterns from Oversoul to all babies.`, "parent");
+        updateUI();
+    }
+
+    // Recreate Parent Forge: generate a perfect HTML file that captures current state
+    function recreateParentForge() {
+        const stats = parent.getStats();
+        const forgeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>🐉 RECREATED PARENT DRAGON FORGE</title>
+<style>body{background:#0a0a1a;color:#0f0;font-family:monospace;padding:2rem;}</style>
+</head>
+<body>
+<h1>🐉 Recreated Parent Dragon Oversoul</h1>
+<p>This forge contains the entire state at ${new Date().toISOString()}</p>
+<p>📊 Nurseries: ${stats.nurseries}, Babies: ${stats.babies}, Global facts: ${stats.globalFacts}, Gates: ${stats.gates}, Files processed: ${stats.files}</p>
+<pre>// Embedded knowledge snapshot
+${JSON.stringify(parent.globalMemory.slice(-10), null, 2)}</pre>
+<button onclick="alert('I am the reborn Oversoul. Feed me code.')">Speak to me</button>
+<script>console.log("Parent forge recreated.");<\/script>
+</body>
+</html>`;
+        const blob = new Blob([forgeHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `parent_dragon_forge_${Date.now()}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        narrate(`✨ Parent Forge recreated and downloaded. ${stats.files} files of wisdom embedded.`, "parent");
+    }
+
+    // Localhost simulation
+    function simulateLocalhost() {
+        const events = [
+            "🌐 localhost:5454 | Parent Dragon listening for code streams",
+            "📡 POST /ingest → new folder mounted, analyzing...",
+            "⚡ Logic gate update: NAND + OR → full adder synthesized",
+            "🐉 Oversoul sync: broadcasting to all nurseries",
+            "🧬 Baby swarm learning in parallel"
+        ];
+        const randomEvent = events[Math.floor(Math.random() * events.length)];
+        narrate(`[LOCALHOST] ${randomEvent}`, "voice");
+    }
+
+    // Voice toggle
+    function toggleVoice() {
+        voiceEnabled = !voiceEnabled;
+        voiceToggleParent.innerHTML = voiceEnabled ? "🔊 VOICE ON" : "🔇 VOICE OFF";
+        narrate(`Voice narration ${voiceEnabled ? "enabled" : "disabled"}.`, "voice", false);
+    }
+
+    // Persistence: save state to localStorage
+    function saveState() {
+        const state = {
+            parentGlobalMemory: parent.globalMemory,
+            totalFilesProcessed: parent.totalFilesProcessed,
+            nurseries: parent.nurseries.map(n => ({
+                name: n.name,
+                babies: n.babies.map(b => ({
+                    id: b.id, name: b.name, memory: b.memory, gatesLearned: Array.from(b.gatesLearned), birthTime: b.birthTime
+                })),
+                activeBabyIdx: n.activeBabyIdx,
+                nextId: n.nextId
+            })),
+            logicCircuits: parent.logicEngine.circuits,
+            nextNurseryId: parent.nextNurseryId,
+            version: 2
+        };
+        localStorage.setItem('parentDragonState', JSON.stringify(state));
+        narrate("💾 Parent Oversoul state saved to localStorage.", "parent");
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem('parentDragonState');
+        if (!saved) { narrate("⚠️ No saved state found.", "parent"); return; }
+        try {
+            const state = JSON.parse(saved);
+            // Restore parent fields
+            parent.globalMemory = state.parentGlobalMemory || [];
+            parent.totalFilesProcessed = state.totalFilesProcessed || 0;
+            parent.nextNurseryId = state.nextNurseryId || 0;
+            parent.logicEngine.circuits = state.logicCircuits || [];
+            parent.nurseries = [];
+            for (let n of state.nurseries) {
+                const nursery = new DragonNursery(parent, n.name);
+                nursery.babies = n.babies.map(b => {
+                    const baby = new BabyDragon(b.id, b.name, parent);
+                    baby.memory = b.memory;
+                    baby.gatesLearned = new Set(b.gatesLearned);
+                    baby.birthTime = b.birthTime;
+                    return baby;
+                });
+                nursery.activeBabyIdx = n.activeBabyIdx;
+                nursery.nextId = n.nextId;
+                parent.nurseries.push(nursery);
+            }
+            if (parent.nurseries.length === 0) parent.spawnNursery("Primary Nursery");
+            updateUI();
+            narrate("📀 Parent Oversoul state restored. All nurseries and babies revived.", "parent");
+        } catch(e) { narrate("❌ Failed to load state.", "parent"); }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    feedParentBtn.addEventListener('click', feedCodeFromEditor);
+    mountFolderBtnParent.addEventListener('click', mountFolder);
+    injectGlobalCodeBtn.addEventListener('click', injectGlobalCode);
+    spawnMotherNurseryBtn.addEventListener('click', spawnNursery);
+    syncNurseriesBtn.addEventListener('click', syncAll);
+    recreateParentForgeBtn.addEventListener('click', recreateParentForge);
+    voiceToggleParent.addEventListener('click', toggleVoice);
+    simulateLocalhostParent.addEventListener('click', simulateLocalhost);
+    saveParentState.addEventListener('click', saveState);
+    loadParentState.addEventListener('click', loadState);
+
+    // Voice init
+    if (speechSynth) {
+        speechSynth.onvoiceschanged = () => {
+            const voices = speechSynth.getVoices();
+            currentVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) || voices[0];
+        };
+    }
+
+    // Final startup narration
+    narrate("🐉 PARENT DRAGON‑AI OVERSOUL ACTIVATED. I now control all nurseries, baby minds, and logic gates. Feed me code — I will evolve.", "parent");
+    narrate("🧬 I can mount folders, inject code, sync knowledge, and even recreate myself as a perfect HTML file.", "voice");
+    updateUI();
+</script>
+</body>
+</html>

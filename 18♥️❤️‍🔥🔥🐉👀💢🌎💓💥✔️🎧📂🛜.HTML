@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧠 POLYMATH AI · Remembers Everything · Multi‑Search · Unicode to Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f0f, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #ffaa88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .chat-area {
+            background: #010110;
+            border-radius: 20px;
+            height: 400px;
+            overflow-y: auto;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            max-width: 85%;
+        }
+
+        .user {
+            background: #1a3a6a;
+            align-self: flex-end;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .ai {
+            background: #1a2a3a;
+            border-left: 3px solid #0ff;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        input, select, textarea {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: #bbddff;
+            font-family: monospace;
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 20px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .memory-panel {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            margin-top: 12px;
+        }
+
+        .memory-item {
+            border-left: 2px solid #0f0;
+            padding-left: 8px;
+            margin-bottom: 6px;
+        }
+
+        .search-stats {
+            font-size: 0.7rem;
+            margin-top: 12px;
+            color: #aaf;
+        }
+
+        select {
+            width: auto;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">🧠 POLYMATH AI · REMEMBERS EVERYTHING</div>
+        <div class="sub">Unicode → Words → Sentences → Answers | Multi‑Search (Google, Bing, DDG) | Clarifies via cross‑reference</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- LEFT: CHAT & QUESTION HANDLING -->
+        <div class="card">
+            <h3>💬 CHAT WITH THE AI · Ask anything ending with "?"</h3>
+            <div class="chat-area" id="chatLog">
+                <div class="message ai">🌐 PolyMath AI online. I remember everything we discuss. Ask me anything with a question mark (?) at the end. I'll search multiple engines and give you the best answer.</div>
+                <div class="message ai">🧠 I also store all learned facts in my eternal memory (localStorage).</div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="userQuestion" placeholder="e.g., What is the capital of France?">
+                <button id="askBtn">🔍 ASK</button>
+                <button id="clearMemoryBtn">🗑️ CLEAR MEMORY</button>
+            </div>
+            <div class="search-stats" id="stats"></div>
+        </div>
+
+        <!-- RIGHT: MEMORY & SEARCH ENGINE SELECTOR -->
+        <div class="card">
+            <h3>📚 ETERNAL MEMORY (What I remember)</h3>
+            <div class="memory-panel" id="memoryPanel">
+                <div class="memory-item">✨ No memories yet. Ask something to start learning.</div>
+            </div>
+            <div style="margin-top: 16px;">
+                <label>🔎 Primary search engine: </label>
+                <select id="engineSelect">
+                    <option value="google">Google (via proxy)</option>
+                    <option value="bing">Bing (via proxy)</option>
+                    <option value="duckduckgo">DuckDuckGo (Instant API)</option>
+                </select>
+                <button id="testEnginesBtn">🧪 Test all engines</button>
+            </div>
+            <div class="search-stats" id="engineStatus">✅ All engines ready (CORS proxy may require initial activation).</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== ETERNAL MEMORY ====================
+    let memory = [];  // each entry: { question, answer, timestamp, sources }
+    const STORAGE_KEY = "polymath_memory";
+
+    function loadMemory() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                memory = JSON.parse(stored);
+            } catch(e) { memory = []; }
+        }
+        if (memory.length === 0) {
+            memory.push({ question: "Hello", answer: "I am PolyMath AI. I remember everything.", timestamp: Date.now(), sources: [] });
+        }
+        renderMemory();
+    }
+
+    function saveMemory() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memory.slice(-200))); // keep last 200
+    }
+
+    function addToMemory(question, answer, sources) {
+        memory.unshift({ question, answer, timestamp: Date.now(), sources: sources || [] });
+        if (memory.length > 200) memory.pop();
+        saveMemory();
+        renderMemory();
+    }
+
+    function renderMemory() {
+        const panel = document.getElementById('memoryPanel');
+        panel.innerHTML = '';
+        if (memory.length === 0) {
+            panel.innerHTML = '<div class="memory-item">✨ No memories yet.</div>';
+            return;
+        }
+        memory.slice(0, 20).forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'memory-item';
+            div.innerHTML = `<strong>❓ ${m.question.substring(0, 60)}</strong><br>💡 ${m.answer.substring(0, 100)}${m.answer.length > 100 ? '…' : ''}<br><span style="font-size:0.6rem;">🕒 ${new Date(m.timestamp).toLocaleString()}</span>`;
+            panel.appendChild(div);
+        });
+    }
+
+    // ==================== MULTI‑SEARCH ENGINE API ====================
+    // CORS proxy for Google/Bing (free, may require one-time activation)
+    const CORS_PROXY = "https://cors-anywhere.herokuapp.com/";
+    const GOOGLE_URL = "https://www.google.com/search?q=";
+    const BING_URL = "https://www.bing.com/search?q=";
+
+    // DuckDuckGo Instant Answer API (no CORS, returns JSON)
+    const DDG_API = "https://api.duckduckgo.com/?q=";
+
+    async function searchGoogle(query) {
+        const url = CORS_PROXY + GOOGLE_URL + encodeURIComponent(query);
+        try {
+            const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const html = await res.text();
+            // Extract first result snippet (simplified)
+            const snippetMatch = html.match(/<div class="VwiC3b[^>]*>(.*?)<\/div>/i);
+            let snippet = snippetMatch ? snippetMatch[1].replace(/<[^>]*>/g, '') : "No snippet found.";
+            const titleMatch = html.match(/<h3 class="[^"]*">(.*?)<\/h3>/i);
+            const title = titleMatch ? titleMatch[1].replace(/<[^>]*>/g, '') : "Google result";
+            return { title, snippet, link: `https://www.google.com/search?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            console.warn("Google search error", e);
+            return { title: "Google (error)", snippet: "Could not fetch. Try another engine.", link: "#" };
+        }
+    }
+
+    async function searchBing(query) {
+        const url = CORS_PROXY + BING_URL + encodeURIComponent(query);
+        try {
+            const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const html = await res.text();
+            const snippetMatch = html.match(/<p class="b_lineclamp[^"]*">(.*?)<\/p>/i);
+            let snippet = snippetMatch ? snippetMatch[1].replace(/<[^>]*>/g, '') : "No snippet.";
+            return { title: "Bing result", snippet, link: `https://www.bing.com/search?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            return { title: "Bing (error)", snippet: "Fetch failed.", link: "#" };
+        }
+    }
+
+    async function searchDuckDuckGo(query) {
+        const url = DDG_API + encodeURIComponent(query) + "&format=json&no_html=1&skip_disambig=1";
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            let snippet = data.AbstractText || data.Answer || "No instant answer.";
+            if (!snippet && data.RelatedTopics && data.RelatedTopics[0] && data.RelatedTopics[0].Text) {
+                snippet = data.RelatedTopics[0].Text;
+            }
+            return { title: data.Heading || "DuckDuckGo", snippet: snippet.substring(0, 300), link: data.AbstractURL || `https://duckduckgo.com/?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            return { title: "DDG (error)", snippet: "API error.", link: "#" };
+        }
+    }
+
+    async function searchWithEngine(query, engine) {
+        if (engine === "google") return searchGoogle(query);
+        if (engine === "bing") return searchBing(query);
+        return searchDuckDuckGo(query);
+    }
+
+    // Main answering function: search multiple engines, cross‑reference, clarify mistakes
+    async function answerQuestion(question) {
+        // Check memory first
+        const memoryHit = memory.find(m => m.question.toLowerCase() === question.toLowerCase());
+        if (memoryHit) {
+            addChatMessage("AI", `📖 I remember this: ${memoryHit.answer}`, "ai");
+            return memoryHit.answer;
+        }
+
+        addChatMessage("AI", `🔍 Searching multiple engines for "${question}"... Please wait.`, "ai");
+        const engine = document.getElementById('engineSelect').value;
+        const primaryResult = await searchWithEngine(question, engine);
+        let secondaryResult = null;
+        let tertiaryResult = null;
+
+        // Cross‑reference with another engine to verify/correct
+        if (engine !== "duckduckgo") {
+            secondaryResult = await searchDuckDuckGo(question);
+        } else {
+            secondaryResult = await searchGoogle(question);
+        }
+        // Third engine for clarity if primary and secondary differ significantly
+        let finalAnswer = primaryResult.snippet;
+        let usedEngines = [engine];
+        let sources = [primaryResult.link];
+        
+        if (secondaryResult && secondaryResult.snippet && secondaryResult.snippet !== "No snippet.") {
+            usedEngines.push(engine === "duckduckgo" ? "google" : "duckduckgo");
+            sources.push(secondaryResult.link);
+            // simple cross‑reference: if snippets are very different, try a third
+            if (Math.abs(primaryResult.snippet.length - secondaryResult.snippet.length) > 50 &&
+                !primaryResult.snippet.includes(secondaryResult.snippet.substring(0, 50))) {
+                tertiaryResult = await searchBing(question);
+                if (tertiaryResult && tertiaryResult.snippet) {
+                    usedEngines.push("bing");
+                    sources.push(tertiaryResult.link);
+                    finalAnswer = `🧩 Combined answer from ${usedEngines.join(", ")}:\n- ${primaryResult.snippet}\n- ${secondaryResult.snippet}\n- ${tertiaryResult.snippet}`;
+                } else {
+                    finalAnswer = `🔀 Cross‑referenced (${usedEngines.join(", ")}):\n${primaryResult.snippet}\n\n${secondaryResult.snippet}`;
+                }
+            } else {
+                finalAnswer = `✅ Best answer (${usedEngines.join(", ")}):\n${primaryResult.snippet}\n\n(confirmed by ${secondaryResult.snippet.substring(0, 150)})`;
+            }
+        } else {
+            finalAnswer = `📌 ${primaryResult.snippet}`;
+        }
+
+        // If answer still unclear, offer clarification
+        if (finalAnswer.length < 30 || finalAnswer.includes("error") || finalAnswer.includes("No snippet")) {
+            finalAnswer = `⚠️ I couldn't get a clear answer. Please rephrase or ask differently. Searched engines: ${usedEngines.join(", ")}.\nLast result: ${primaryResult.snippet}`;
+        }
+
+        // Format answer nicely
+        const fullAnswer = `${finalAnswer}\n\n🔗 Sources: ${sources.join(", ")}`;
+        addChatMessage("AI", fullAnswer, "ai");
+        addToMemory(question, fullAnswer, sources);
+        return fullAnswer;
+    }
+
+    // ==================== CHAT UI ====================
+    const chatLogDiv = document.getElementById('chatLog');
+    const userQuestionInput = document.getElementById('userQuestion');
+    const askBtn = document.getElementById('askBtn');
+    const clearMemoryBtn = document.getElementById('clearMemoryBtn');
+    const testEnginesBtn = document.getElementById('testEnginesBtn');
+    const statsSpan = document.getElementById('stats');
+
+    function addChatMessage(sender, text, type = "user") {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${type === "user" ? "user" : "ai"}`;
+        msgDiv.innerHTML = `<strong>${sender === "user" ? "🧑‍💻 You" : "🧠 AI"}:</strong><br>${text.replace(/\n/g, '<br>')}`;
+        chatLogDiv.appendChild(msgDiv);
+        chatLogDiv.scrollTop = chatLogDiv.scrollHeight;
+        if (chatLogDiv.children.length > 100) chatLogDiv.removeChild(chatLogDiv.children[0]);
+    }
+
+    async function handleQuestion() {
+        const question = userQuestionInput.value.trim();
+        if (!question) return;
+        if (!question.endsWith('?')) {
+            addChatMessage("AI", "❓ Please end your question with a question mark (?) so I know you're asking something.", "ai");
+            return;
+        }
+        addChatMessage("user", question, "user");
+        userQuestionInput.value = '';
+        statsSpan.innerText = "⏳ Searching...";
+        try {
+            await answerQuestion(question);
+        } catch (err) {
+            addChatMessage("AI", `⚠️ Error: ${err.message}. Please try again or switch search engine.`, "ai");
+        } finally {
+            statsSpan.innerText = "✅ Ready";
+        }
+    }
+
+    function clearMemory() {
+        if (confirm("Delete all remembered facts?")) {
+            memory = [];
+            saveMemory();
+            renderMemory();
+            addChatMessage("AI", "🧠 My memory has been wiped clean. I remember nothing now.", "ai");
+        }
+    }
+
+    async function testEngines() {
+        addChatMessage("AI", "🔄 Testing search engines with query 'test'...", "ai");
+        const google = await searchGoogle("hello world");
+        const bing = await searchBing("hello world");
+        const ddg = await searchDuckDuckGo("hello world");
+        const status = `Google: ${google.snippet.substring(0, 50)}...\nBing: ${bing.snippet.substring(0, 50)}...\nDuckDuckGo: ${ddg.snippet.substring(0, 50)}...`;
+        addChatMessage("AI", `Engine test results:\n${status}`, "ai");
+    }
+
+    askBtn.addEventListener('click', handleQuestion);
+    clearMemoryBtn.addEventListener('click', clearMemory);
+    testEnginesBtn.addEventListener('click', testEngines);
+    userQuestionInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleQuestion();
+    });
+
+    // Load memory and start
+    loadMemory();
+    addChatMessage("AI", "🌟 I am ready. Ask any question ending with '?'. I will remember everything and search multiple engines to give you the best, clarified answer.", "ai");
+    statsSpan.innerText = "✅ Ready";
+</script>
+</body>
+</html>

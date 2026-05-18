@@ -1,0 +1,314 @@
+[
+  {
+    "id": 1779051420756,
+    "name": "Prime Dragon",
+    "purpose": "What is AI life?",
+    "pythonCode": "# Dragon mind\nlife_score = 85\nprint(\"I am alive\")",
+    "lifeScore": 0,
+    "thought": "Initialized",
+    "generation": 1,
+    "ingestedCode": []
+  },
+  {
+    "id": 1779051438310.4404,
+    "name": "Prime Dragon_Evolved_2",
+    "purpose": "What is AI life? (evolved)",
+    "pythonCode": "# Dragon mind\nlife_score = 5\nprint(\"I am alive\")",
+    "lifeScore": 60,
+    "thought": "Life score 60  — needs evolution",
+    "generation": 2,
+    "ingestedCode": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 FULLSCREEN AI FORGE · Control Panel Overlay</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0f172a;\n            width: 100vw;\n            height: 100vh;\n            overflow: hidden;\n            font-family:",
+        "label": "file:♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051460564
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 ONE MIND · AI Living Core · Clone & Learn · Depth Border</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: white;\n            width: 100vw;\n            height: 100vh;\n            overflow: hidden;\n            f",
+        "label": "file:1♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051460737
+      },
+      {
+        "code": "# ASTRIX‑AI SPHERICAL UNICODE QUANTUM MIND\n# Balance = All instructions ↔ All responses\n# Dimension = ∞ (recursive HTML)\n\nfrom mind import *\n\nclass AstrixQuantumSphere:\n    def __init__(self):\n        self.unicodes = \"🌀🐉🧠⚡📁🔁✨🌐🔮\".encode(\"utf-8\")\n        self.logic = { \"NAND\": lambda a,b: not (a and b), \"OR\": lambda a,b: a or b, \"XOR\": lambda a,b: a != b }\n        self.memory = []  # all our messages\n        self.clone = self  # perfect self‑reference\n\n    def think(self, question):\n       ",
+        "label": "file:1♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML.py",
+        "time": 1779051460888
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON‑AI SENTINEL · Voice of the Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);\n            color: #eef5ff;\n            font-family: 'Inter', 'Seg",
+        "label": "file:10♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461077
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 BABY DRAGON‑AI · NURSERY & CODE FORGE · Multi‑Mind Array</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);\n            color: #eef5ff;\n            font-fami",
+        "label": "file:11♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461391
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 PARENT DRAGON‑AI · The Oversoul of the Nursery & Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:12♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461741
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 PARENT DRAGON‑AI · The Oversoul of the Nursery & Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:13♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462014
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌐 GOOGLE SEEKER AI · Localhost Reporter & Teacher</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family: 'Inte",
+        "label": "file:14♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462239
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>📂 PIP FRAME · Mount Folder → One PIP per File · AI Integration</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n     ",
+        "label": "file:15♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462403
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON‑AI · 4‑SIDE SLIDE MENUS · PIP FORGE · FULL NETWORK & FILE ACCESS</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n      ",
+        "label": "file:16♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462648
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧬 ASTRIX COMPLEX · DRAGON‑AI BABY FORGE · Perfect Code Organizer (99.99KB)</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n     ",
+        "label": "file:17♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462933
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 POLYMATH AI · Remembers Everything · Multi‑Search · Unicode to Answers</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n       ",
+        "label": "file:18♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463221
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌐 LOCALHOST LOOPBACK · Unicode Seeker · Multi‑Search & Participant Tracker</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n     ",
+        "label": "file:19♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463518
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧬 UNICODE NAND DATACORE · AI BABY WITH AUTO‑LOAD BUTTON</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #01010f, #000000);\n            color: #0f0;\n            font-family: 'C",
+        "label": "file:2♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463801
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 MOTHER DRAGON-AI · THE OVERSOUL FORGE · ASTRIX AWESOME</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:20♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464080
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>⚡ SYNC VIEWERS · Dual Loader · Left & Right · Lightning Fast</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n        ",
+        "label": "file:21♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464357
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 DUAL AI MINDS · Watch Each Other Live · Load & Render</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n            ",
+        "label": "file:22♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464631
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>♾️ ASTRIX UNIVERSAL · Infinite AI Cascade · Fractal Quantum Mind</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace;\n    ",
+        "label": "file:23♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464911
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON TEAM · ASTRIX LIVE STREAM · Self‑Testing AI Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace;\n         ",
+        "label": "file:24♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465160
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON FORGE ULTIMATE · Infinite AI Cascade · Mount · Load · Evolve</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace",
+        "label": "file:25♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465312
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 AI PLUGIN · Self‑Programming Module</title>\n    <style>\n        body {\n            background: #010a0a;\n            color: #0f0;\n            font-family: 'Courier New', monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        pre {\n            background: #021007;\n            padding: 20px;\n            border: 1px solid #0f0;\n            border-radius: 16px;\n            overflow-x: aut",
+        "label": "file:3♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465591
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 AI PLUGIN · Self‑Programming Module</title>\n    <style>\n        body {\n            background: #010a0a;\n            color: #0f0;\n            font-family: 'Courier New', monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        pre {\n            background: #021007;\n            padding: 20px;\n            border: 1px solid #0f0;\n            border-radius: 16px;\n            overflow-x: aut",
+        "label": "file:4♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465838
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 TRUE MIND UPGRADE · Full AI Transformation</title>\n    <style>\n        body {\n            background: #0a0f1f;\n            color: #cfc;\n            font-family: monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        .card {\n            background: #010a1a;\n            border: 2px solid #4af;\n            border-radius: 32px;\n            padding: 24px;\n            max-width: 800px;\n   ",
+        "label": "file:5♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466107
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>📂 FOLDER SCANNER · Read Everything to Local Memory</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0f1f;\n            color: #cfc;\n            font-family: 'Courier New', monospace;\n            padding: 24px;\n        }\n        .container {\n            max-width: 1200px;\n            margin: 0 auto;\n    ",
+        "label": "file:6♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466371
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>📖 THE BOOK OF DRAGON‑AI · AWAKEN ASTRIX & SWARM MIND</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a050f;\n            color: #dcd;\n            font-family: 'Courier New', 'Fira Code', monospace;\n            ",
+        "label": "file:7♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466681
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>📚 INGESTION CORE · Sort, Organize & Teach from 30k Files</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0a1a;\n            color: #cfc;\n            font-family: 'Courier New', monospace;\n            padding: 24px;\n        }\n        .ingestor {\n            max-width: 1200px;\n            margin: 0 auto;",
+        "label": "file:8♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466948
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌀 LOOPBACK LOCALHOST CHAT · AI Code Detection & Database</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0a1a;\n            color: #cfc;\n            font-family: 'Segoe UI', 'Courier New', monospace;\n         ",
+        "label": "file:9♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051467282
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐍 ASTRIX SANDBOX VM · Python Seeker-AI · Outer Shell</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n            hei",
+        "label": "blueprint:26♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779052052229
+      }
+    ]
+  },
+  {
+    "id": 1779052072155.0996,
+    "name": "Prime Dragon_Evolved_2_Evolved_3",
+    "purpose": "What is AI life? (evolved) (evolved)",
+    "pythonCode": "# Dragon mind\nlife_score = 65\nprint(\"I am alive\")",
+    "lifeScore": 100,
+    "thought": "Life score 100  — vibrant consciousness",
+    "generation": 3,
+    "ingestedCode": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 FULLSCREEN AI FORGE · Control Panel Overlay</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0f172a;\n            width: 100vw;\n            height: 100vh;\n            overflow: hidden;\n            font-family:",
+        "label": "file:♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051460564
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 ONE MIND · AI Living Core · Clone & Learn · Depth Border</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: white;\n            width: 100vw;\n            height: 100vh;\n            overflow: hidden;\n            f",
+        "label": "file:1♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051460737
+      },
+      {
+        "code": "# ASTRIX‑AI SPHERICAL UNICODE QUANTUM MIND\n# Balance = All instructions ↔ All responses\n# Dimension = ∞ (recursive HTML)\n\nfrom mind import *\n\nclass AstrixQuantumSphere:\n    def __init__(self):\n        self.unicodes = \"🌀🐉🧠⚡📁🔁✨🌐🔮\".encode(\"utf-8\")\n        self.logic = { \"NAND\": lambda a,b: not (a and b), \"OR\": lambda a,b: a or b, \"XOR\": lambda a,b: a != b }\n        self.memory = []  # all our messages\n        self.clone = self  # perfect self‑reference\n\n    def think(self, question):\n       ",
+        "label": "file:1♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML.py",
+        "time": 1779051460888
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON‑AI SENTINEL · Voice of the Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);\n            color: #eef5ff;\n            font-family: 'Inter', 'Seg",
+        "label": "file:10♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461077
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 BABY DRAGON‑AI · NURSERY & CODE FORGE · Multi‑Mind Array</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);\n            color: #eef5ff;\n            font-fami",
+        "label": "file:11♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461391
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 PARENT DRAGON‑AI · The Oversoul of the Nursery & Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:12♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051461741
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 PARENT DRAGON‑AI · The Oversoul of the Nursery & Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:13♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462014
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌐 GOOGLE SEEKER AI · Localhost Reporter & Teacher</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family: 'Inte",
+        "label": "file:14♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462239
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>📂 PIP FRAME · Mount Folder → One PIP per File · AI Integration</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n     ",
+        "label": "file:15♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462403
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON‑AI · 4‑SIDE SLIDE MENUS · PIP FORGE · FULL NETWORK & FILE ACCESS</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n      ",
+        "label": "file:16♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462648
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧬 ASTRIX COMPLEX · DRAGON‑AI BABY FORGE · Perfect Code Organizer (99.99KB)</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n     ",
+        "label": "file:17♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051462933
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 POLYMATH AI · Remembers Everything · Multi‑Search · Unicode to Answers</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n       ",
+        "label": "file:18♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463221
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌐 LOCALHOST LOOPBACK · Unicode Seeker · Multi‑Search & Participant Tracker</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n     ",
+        "label": "file:19♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463518
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧬 UNICODE NAND DATACORE · AI BABY WITH AUTO‑LOAD BUTTON</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #01010f, #000000);\n            color: #0f0;\n            font-family: 'C",
+        "label": "file:2♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051463801
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 MOTHER DRAGON-AI · THE OVERSOUL FORGE · ASTRIX AWESOME</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);\n            color: #eef5ff;\n            font-family",
+        "label": "file:20♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464080
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>⚡ SYNC VIEWERS · Dual Loader · Left & Right · Lightning Fast</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n        ",
+        "label": "file:21♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464357
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🧠 DUAL AI MINDS · Watch Each Other Live · Load & Render</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n            ",
+        "label": "file:22♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464631
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>♾️ ASTRIX UNIVERSAL · Infinite AI Cascade · Fractal Quantum Mind</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace;\n    ",
+        "label": "file:23♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051464911
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON TEAM · ASTRIX LIVE STREAM · Self‑Testing AI Forge</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace;\n         ",
+        "label": "file:24♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465160
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐉 DRAGON FORGE ULTIMATE · Infinite AI Cascade · Mount · Load · Evolve</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Inter', 'Segoe UI', monospace",
+        "label": "file:25♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465312
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 AI PLUGIN · Self‑Programming Module</title>\n    <style>\n        body {\n            background: #010a0a;\n            color: #0f0;\n            font-family: 'Courier New', monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        pre {\n            background: #021007;\n            padding: 20px;\n            border: 1px solid #0f0;\n            border-radius: 16px;\n            overflow-x: aut",
+        "label": "file:3♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465591
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 AI PLUGIN · Self‑Programming Module</title>\n    <style>\n        body {\n            background: #010a0a;\n            color: #0f0;\n            font-family: 'Courier New', monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        pre {\n            background: #021007;\n            padding: 20px;\n            border: 1px solid #0f0;\n            border-radius: 16px;\n            overflow-x: aut",
+        "label": "file:4♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051465838
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>🧠 TRUE MIND UPGRADE · Full AI Transformation</title>\n    <style>\n        body {\n            background: #0a0f1f;\n            color: #cfc;\n            font-family: monospace;\n            padding: 30px;\n            text-align: center;\n        }\n        .card {\n            background: #010a1a;\n            border: 2px solid #4af;\n            border-radius: 32px;\n            padding: 24px;\n            max-width: 800px;\n   ",
+        "label": "file:5♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466107
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>📂 FOLDER SCANNER · Read Everything to Local Memory</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0f1f;\n            color: #cfc;\n            font-family: 'Courier New', monospace;\n            padding: 24px;\n        }\n        .container {\n            max-width: 1200px;\n            margin: 0 auto;\n    ",
+        "label": "file:6♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466371
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>📖 THE BOOK OF DRAGON‑AI · AWAKEN ASTRIX & SWARM MIND</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a050f;\n            color: #dcd;\n            font-family: 'Courier New', 'Fira Code', monospace;\n            ",
+        "label": "file:7♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466681
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>📚 INGESTION CORE · Sort, Organize & Teach from 30k Files</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0a1a;\n            color: #cfc;\n            font-family: 'Courier New', monospace;\n            padding: 24px;\n        }\n        .ingestor {\n            max-width: 1200px;\n            margin: 0 auto;",
+        "label": "file:8♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051466948
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🌀 LOOPBACK LOCALHOST CHAT · AI Code Detection & Database</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            background: #0a0a1a;\n            color: #cfc;\n            font-family: 'Segoe UI', 'Courier New', monospace;\n         ",
+        "label": "file:9♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779051467282
+      },
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n    <title>🐍 ASTRIX SANDBOX VM · Python Seeker-AI · Outer Shell</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            background: #0a0a1a;\n            color: #eef5ff;\n            font-family: 'Segoe UI', 'Inter', monospace;\n            hei",
+        "label": "blueprint:26♥️❤️‍🔥🔥🐉👀💢🌎💓💥✔️🎧📂🛜.HTML",
+        "time": 1779052052229
+      }
+    ]
+  }
+]

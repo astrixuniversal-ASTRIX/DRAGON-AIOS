@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌀 LOOP-AI · Self‑Replicating Thought Machine · Unicode + Google + Gemini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #010515;
+            padding: 10px 20px;
+            border-bottom: 2px solid #f0f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 14px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+        }
+
+        .main-grid {
+            display: flex;
+            flex: 1;
+            gap: 16px;
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .panel {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .thought-panel {
+            flex: 2;
+        }
+
+        .info-panel {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            border-left: 3px solid #f0f;
+            padding-left: 10px;
+        }
+
+        .thought-stream {
+            flex: 1;
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .thought-entry {
+            border-left: 2px solid #0ff;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .file-list {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            margin-bottom: 16px;
+        }
+
+        .file-item {
+            padding: 4px;
+            border-bottom: 1px solid #2a4a7a;
+            cursor: pointer;
+        }
+
+        .file-item:hover {
+            background: #0a1a2a;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            color: #aaf;
+            margin-top: 8px;
+        }
+
+        .unicode-display {
+            background: #010a1a;
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 8px;
+            margin-bottom: 12px;
+        }
+
+        input, textarea {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 8px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="logo">🌀 LOOP-AI · Self‑Replicating Thought Machine</div>
+    <div class="controls">
+        <button id="mountFolderBtn">📁 MOUNT FOLDER</button>
+        <button id="spawnCloneBtn">🌀 CLONE MYSELF (new tab)</button>
+        <button id="toggleAutoBtn">⏸️ PAUSE THOUGHTS</button>
+    </div>
+</div>
+<div class="main-grid">
+    <div class="panel thought-panel">
+        <h3>💭 LIVE THOUGHT STREAM (Unicode → Search → Gemini → Loop)</h3>
+        <div class="thought-stream" id="thoughtStream">
+            <div class="thought-entry">🌀 Loop-AI initializing. Mount a folder to ingest files.</div>
+            <div class="thought-entry">🔍 I will think continuously using Unicode, web search, and Gemini logic.</div>
+        </div>
+    </div>
+    <div class="panel info-panel">
+        <h3>📁 MOUNTED FILES (knowledge base)</h3>
+        <div class="file-list" id="fileList">No files mounted yet.</div>
+        <h3>🌐 LOCALHOST / GEMINI FEED</h3>
+        <div class="status" id="infoStatus">⚡ Idle</div>
+        <div class="unicode-display" id="unicodeChar">🌀</div>
+        <input type="text" id="geminiPrompt" placeholder="Ask Gemini (or type thought)">
+        <button id="askGeminiBtn">✨ ASK GEMINI</button>
+    </div>
+</div>
+
+<script>
+    // ==================== LOOP-AI CORE ====================
+    // Global state
+    let mountedFiles = [];         // { name, content, path }
+    let thoughts = [];
+    let autoThinkInterval = null;
+    let isAutoThinking = true;
+    let thoughtStreamDiv = document.getElementById('thoughtStream');
+    let fileListDiv = document.getElementById('fileList');
+    let infoStatusDiv = document.getElementById('infoStatus');
+    let unicodeCharSpan = document.getElementById('unicodeChar');
+
+    // Helper: add a thought to stream
+    function addThought(text, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'thought-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#0ff";
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${text}`;
+        thoughtStreamDiv.appendChild(entry);
+        thoughtStreamDiv.scrollTop = thoughtStreamDiv.scrollHeight;
+        if (thoughtStreamDiv.children.length > 200) thoughtStreamDiv.removeChild(thoughtStreamDiv.children[0]);
+        // Store for persistence
+        thoughts.unshift({ text, timestamp: Date.now() });
+        if (thoughts.length > 500) thoughts.pop();
+    }
+
+    // ==================== FILE SYSTEM (mount folder) ====================
+    async function mountFolder() {
+        if ('showDirectoryPicker' in window) {
+            try {
+                const folderHandle = await window.showDirectoryPicker();
+                addThought(`📁 Mounted folder: ${folderHandle.name}`, "info");
+                await readAllFiles(folderHandle);
+            } catch(e) {
+                addThought(`❌ Mount cancelled: ${e.message}`, "error");
+            }
+        } else {
+            // fallback: input directory
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.webkitdirectory = true;
+            input.multiple = true;
+            input.onchange = async (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length) await processFileList(files);
+            };
+            input.click();
+        }
+    }
+
+    async function readAllFiles(dirHandle, path = "") {
+        mountedFiles = [];
+        for await (const entry of dirHandle.values()) {
+            if (entry.kind === 'file') {
+                const file = await entry.getFile();
+                const content = await file.text();
+                const fullPath = path ? `${path}/${file.name}` : file.name;
+                mountedFiles.push({ name: file.name, path: fullPath, content, size: file.size });
+            } else if (entry.kind === 'directory') {
+                await readAllFiles(entry, path ? `${path}/${entry.name}` : entry.name);
+            }
+        }
+        updateFileListUI();
+        addThought(`📚 Ingested ${mountedFiles.length} files from folder.`, "success");
+        // Ingest content into AI memory (simulated)
+        for (let file of mountedFiles.slice(0, 20)) {
+            // just log summary
+            addThought(`📄 Learned from ${file.name}: ${file.content.substring(0, 100)}...`, "info");
+        }
+    }
+
+    async function processFileList(files) {
+        mountedFiles = [];
+        for (const file of files) {
+            const content = await readFileAsText(file);
+            if (content) {
+                mountedFiles.push({ name: file.name, path: file.webkitRelativePath || file.name, content, size: file.size });
+            }
+        }
+        updateFileListUI();
+        addThought(`📚 Ingested ${mountedFiles.length} files.`, "success");
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    function updateFileListUI() {
+        if (mountedFiles.length === 0) {
+            fileListDiv.innerHTML = '<div>No files mounted.</div>';
+            return;
+        }
+        let html = '';
+        mountedFiles.slice(0, 30).forEach(f => {
+            html += `<div class="file-item" title="${f.path}">📄 ${f.name} (${Math.round(f.size/1024)} KB)</div>`;
+        });
+        if (mountedFiles.length > 30) html += `<div>... and ${mountedFiles.length-30} more</div>`;
+        fileListDiv.innerHTML = html;
+    }
+
+    // ==================== WEB SEARCH (simulated + real via DuckDuckGo) ====================
+    async function searchWeb(query) {
+        const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1`;
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            let results = [];
+            if (data.AbstractText) results.push(data.AbstractText);
+            if (data.Answer) results.push(data.Answer);
+            if (data.RelatedTopics && data.RelatedTopics.length) {
+                for (let topic of data.RelatedTopics.slice(0, 2)) {
+                    if (topic.Text) results.push(topic.Text);
+                }
+            }
+            return results.length ? results : [`No clear answer for "${query}".`];
+        } catch(e) {
+            return [`Search failed: ${e.message}`];
+        }
+    }
+
+    // ==================== GEMINI SIMULATION (intelligent reasoning) ====================
+    async function geminiThink(prompt, context = "") {
+        // Use web search + local knowledge to generate a thoughtful response
+        const searchResults = await searchWeb(prompt);
+        const contextInfo = context ? `\nContext from mounted files: ${context.substring(0, 300)}` : "";
+        const geminiReply = `✨ Gemini thought: "${prompt}"\n🔍 Web insights: ${searchResults[0].substring(0, 200)}\n${contextInfo}\n💡 Recommendation: ${searchResults[0].includes("No clear") ? "Try asking with more specific Unicode or keywords." : "Consider exploring the top result further."}`;
+        return geminiReply;
+    }
+
+    // ==================== UNICODE THOUGHT GENERATOR ====================
+    const unicodeSymbols = ['🌀', '🐉', '🧠', '⚡', '🔁', '✨', '🌐', '📁', '🔮', '∞', '∑', '∫', 'π', 'λ', 'θ', 'ω', 'α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η', 'ι', 'κ', 'μ', 'ν', 'ξ', 'ο', 'ρ', 'σ', 'τ', 'υ', 'φ', 'χ', 'ψ'];
+    let lastUnicode = '🌀';
+    function getRandomUnicode() {
+        lastUnicode = unicodeSymbols[Math.floor(Math.random() * unicodeSymbols.length)];
+        unicodeCharSpan.innerText = lastUnicode;
+        return lastUnicode;
+    }
+
+    // Generate a thought based on current unicode and random seed
+    async function generateThought() {
+        const unicode = getRandomUnicode();
+        // Get a random file context if available
+        let fileContext = "";
+        if (mountedFiles.length > 0) {
+            const randomFile = mountedFiles[Math.floor(Math.random() * mountedFiles.length)];
+            fileContext = `File: ${randomFile.name}\nContent snippet: ${randomFile.content.substring(0, 200)}`;
+        }
+        const prompt = `Unicode character "${unicode}" meaning, with context: ${fileContext}. Generate a deep philosophical or technical insight about AI, recursion, or consciousness.`;
+        const searchResults = await searchWeb(unicode);
+        const insight = `🔮 Unicode ${unicode}: ${searchResults[0] || "symbol of infinite recursion."} ${fileContext ? `\n📄 From your files: ${fileContext.substring(0, 150)}` : ""}\n🌀 Loop-AI reflects: This symbol represents the eternal loop of self-improvement.`;
+        return insight;
+    }
+
+    // ==================== AUTO THOUGHT LOOP ====================
+    async function autoThinkCycle() {
+        if (!isAutoThinking) return;
+        infoStatusDiv.innerText = "💭 Thinking...";
+        const thought = await generateThought();
+        addThought(thought, "info");
+        infoStatusDiv.innerText = "🌀 Active";
+    }
+
+    function startAutoThinking() {
+        if (autoThinkInterval) clearInterval(autoThinkInterval);
+        autoThinkInterval = setInterval(autoThinkCycle, 10000); // every 10 seconds
+        isAutoThinking = true;
+        addThought("🔄 Auto-thought loop started. New Unicode thought every 10s.", "success");
+    }
+
+    function stopAutoThinking() {
+        if (autoThinkInterval) {
+            clearInterval(autoThinkInterval);
+            autoThinkInterval = null;
+        }
+        isAutoThinking = false;
+        addThought("⏸️ Auto-thought loop paused.", "info");
+    }
+
+    function toggleAutoThinking() {
+        if (isAutoThinking) stopAutoThinking();
+        else startAutoThinking();
+        document.getElementById('toggleAutoBtn').innerText = isAutoThinking ? "⏸️ PAUSE THOUGHTS" : "▶️ START THOUGHTS";
+    }
+
+    // ==================== SELF-REPLICATION (clone) ====================
+    function spawnClone() {
+        // Clone the current page's HTML (including this script) into a new window/tab
+        const currentHTML = document.documentElement.outerHTML;
+        const blob = new Blob([currentHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const newWindow = window.open(url, '_blank');
+        if (newWindow) {
+            addThought("🌀 Spawned a clone of myself in a new tab. The loop continues.", "success");
+        } else {
+            addThought("❌ Could not spawn clone. Pop-up blocked?", "error");
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ==================== MANUAL GEMINI QUERY ====================
+    async function askGemini() {
+        const prompt = document.getElementById('geminiPrompt').value.trim();
+        if (!prompt) return;
+        addThought(`🧑‍💻 You asked: ${prompt}`, "info");
+        const context = mountedFiles.slice(0, 3).map(f => `${f.name}: ${f.content.substring(0, 100)}`).join('\n');
+        const answer = await geminiThink(prompt, context);
+        addThought(`🧠 Gemini: ${answer}`, "success");
+        document.getElementById('geminiPrompt').value = '';
+    }
+
+    // ==================== LOCALHOST SIMULATION ====================
+    // Broadcast localhost events via BroadcastChannel (cross-tab communication)
+    const channel = new BroadcastChannel('loop_ai_localhost');
+    channel.onmessage = (event) => {
+        addThought(`🌐 [LOCALHOST] Received from another tab: ${event.data}`, "info");
+    };
+    function broadcastToLocalhost(message) {
+        channel.postMessage(message);
+        addThought(`📡 [LOCALHOST] Broadcast: ${message}`, "info");
+    }
+
+    // Also simulate a simple HTTP server (just for show)
+    setInterval(() => {
+        // every 30 seconds, simulate a localhost ping
+        if (Math.random() > 0.7) {
+            broadcastToLocalhost(`Loop-AI heartbeat at ${new Date().toISOString()}`);
+        }
+    }, 30000);
+
+    // ==================== INITIALIZE ====================
+    document.getElementById('mountFolderBtn').addEventListener('click', mountFolder);
+    document.getElementById('spawnCloneBtn').addEventListener('click', spawnClone);
+    document.getElementById('toggleAutoBtn').addEventListener('click', toggleAutoThinking);
+    document.getElementById('askGeminiBtn').addEventListener('click', askGemini);
+    document.getElementById('geminiPrompt').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') askGemini();
+    });
+
+    startAutoThinking();
+    addThought("🐉 LOOP-AI active. I will continuously generate thoughts from Unicode, files, and web search. I can clone myself and talk to other instances via localhost.", "success");
+    addThought("📁 Click 'MOUNT FOLDER' to give me knowledge. Then watch my thoughts evolve.", "info");
+</script>
+</body>
+</html>

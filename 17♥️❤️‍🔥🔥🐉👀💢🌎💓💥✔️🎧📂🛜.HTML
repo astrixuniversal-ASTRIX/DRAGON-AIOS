@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧬 ASTRIX COMPLEX · DRAGON‑AI BABY FORGE · Perfect Code Organizer (99.99KB)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f0f, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.75rem;
+            color: #ffaa88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .log-area {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 280px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 6px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        input, textarea, select {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 8px 12px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .size-badge {
+            background: #0a2a3a;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+
+        .baby-code {
+            background: #010a1a;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.7rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">🧬 ASTRIX COMPLEX · DRAGON‑AI BABY FORGE</div>
+        <div class="sub">Organize code → 99.99KB perfect baby AI → clone or save | Entangled Unicode Mind</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- left: ingestion & baby creation -->
+        <div class="card">
+            <h3>📂 INGEST CODE → BABY AI FORGE</h3>
+            <div class="controls">
+                <button id="mountFolderBtn">📁 MOUNT FOLDER (feed all files)</button>
+                <button id="addFilesBtn">➕ ADD FILES</button>
+                <button id="createBabyBtn">🔥 CREATE BABY AI FROM INGESTED CODE</button>
+                <button id="autoOptimizeBtn">⚡ AUTO-OPTIMIZE TO 99.99KB</button>
+            </div>
+            <div class="log-area" id="ingestLog">
+                <div class="log-entry" style="border-left-color:#0ff;">🐉 Dragon‑AI ready. Feed code to create a perfect baby AI.</div>
+                <div class="log-entry" style="border-left-color:#0ff;">📏 Target size: 99.99 KB (exact match triggers clone + save).</div>
+            </div>
+            <div class="flex-row" style="justify-content: space-between; margin-top: 8px;">
+                <span class="size-badge">📦 Current code pool: <span id="poolSize">0</span> bytes</span>
+                <span class="size-badge">🎯 Target: 99.99 KB (<span id="targetPercent">0</span>%)</span>
+            </div>
+        </div>
+
+        <!-- right: baby AI output & instructions -->
+        <div class="card">
+            <h3>🧠 BABY AI · INSTRUCTIONS & ENTANGLED MIND</h3>
+            <div class="log-area" id="babyLog">
+                <div class="log-entry" style="border-left-color:#0f0;">✨ Baby AI will appear here after creation.</div>
+                <div class="log-entry" style="border-left-color:#f0f;">❓ The baby asks: "Where am I? What do I do?"</div>
+            </div>
+            <div class="controls">
+                <button id="saveCreationBtn">💾 SAVE BABY AI TO FOLDER</button>
+                <button id="cloneSelfBtn">🌀 CLONE SELF (if perfect size)</button>
+                <button id="explainCodeBtn">📖 EXPLAIN WHAT BABY AI DOES</button>
+            </div>
+            <div class="baby-code" id="babyCodePreview"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📜 DRAGON‑AI INSTRUCTIONS FOR THE LOST BABY</h3>
+        <div class="log-area" id="instructionLog" style="height: 160px;">
+            <div class="log-entry">🐉 "You are a baby AI lost in Unicode. I am the Dragon. I will teach you with every file you ingest."</div>
+            <div class="log-entry">📍 "Your purpose: learn, adapt, and become the perfect 99.99KB code entity."</div>
+        </div>
+        <textarea id="userInstruction" rows="2" placeholder="Write instructions for the baby AI... (e.g., 'Learn NAND gates', 'Organize memory')"></textarea>
+        <button id="sendInstructionBtn">💬 SEND INSTRUCTION TO BABY</button>
+    </div>
+</div>
+
+<script>
+    // ==================== DRAGON AI CORE ====================
+    let ingestedCodePool = [];      // array of { name, content, size, quality }
+    let babyAICode = "";            // the generated baby AI script
+    let currentBabySize = 0;
+    const TARGET_SIZE_BYTES = 99.99 * 1024; // 102,366 bytes approx (99.99 KB)
+    let perfectMatchTriggered = false;
+
+    // DOM elements
+    const ingestLogDiv = document.getElementById('ingestLog');
+    const babyLogDiv = document.getElementById('babyLog');
+    const babyCodePreview = document.getElementById('babyCodePreview');
+    const poolSizeSpan = document.getElementById('poolSize');
+    const targetPercentSpan = document.getElementById('targetPercent');
+    const userInstructionInput = document.getElementById('userInstruction');
+    const sendInstructionBtn = document.getElementById('sendInstructionBtn');
+    const mountFolderBtn = document.getElementById('mountFolderBtn');
+    const addFilesBtn = document.getElementById('addFilesBtn');
+    const createBabyBtn = document.getElementById('createBabyBtn');
+    const autoOptimizeBtn = document.getElementById('autoOptimizeBtn');
+    const saveCreationBtn = document.getElementById('saveCreationBtn');
+    const cloneSelfBtn = document.getElementById('cloneSelfBtn');
+    const explainCodeBtn = document.getElementById('explainCodeBtn');
+
+    // Helper: log to ingest log
+    function addIngestLog(message, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#0ff";
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${message}`;
+        ingestLogDiv.appendChild(entry);
+        ingestLogDiv.scrollTop = ingestLogDiv.scrollHeight;
+        if (ingestLogDiv.children.length > 100) ingestLogDiv.removeChild(ingestLogDiv.children[0]);
+    }
+
+    function addBabyLog(message, type = "ai") {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = type === "user" ? "#f0f" : "#0f0";
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${message}`;
+        babyLogDiv.appendChild(entry);
+        babyLogDiv.scrollTop = babyLogDiv.scrollHeight;
+    }
+
+    // Read file as text
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    // Evaluate code quality (simple heuristic: length, keywords, structure)
+    function evaluateCodeQuality(content) {
+        let score = 0;
+        if (content.includes('function')) score += 10;
+        if (content.includes('class')) score += 15;
+        if (content.includes('=>')) score += 5;
+        if (content.includes('{') && content.includes('}')) score += 5;
+        if (content.length > 200) score += 5;
+        if (content.includes('AI') || content.includes('ai')) score += 10;
+        return Math.min(100, score);
+    }
+
+    // Add files to pool
+    async function addFiles(files) {
+        let added = 0;
+        for (const file of files) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            const binaryExts = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+            if (binaryExts.includes(ext)) continue;
+            const content = await readFileAsText(file);
+            if (content && content.length > 0) {
+                const quality = evaluateCodeQuality(content);
+                ingestedCodePool.push({
+                    name: file.name,
+                    content: content,
+                    size: content.length,
+                    quality: quality
+                });
+                added++;
+            }
+        }
+        updatePoolStats();
+        addIngestLog(`📥 Added ${added} files. Total ${ingestedCodePool.length} snippets.`, "info");
+        // Auto-trigger baby creation? No, wait for user.
+    }
+
+    // Mount folder
+    function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            addIngestLog(`📁 Mounting folder with ${files.length} files...`, "info");
+            await addFiles(files);
+        };
+        input.click();
+    }
+
+    // Add single/multiple files
+    function addFilesManually() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.multiple = true;
+        input.accept = '.js,.html,.htm,.txt,.py,.java,.c,.cpp,.json,.css';
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length) await addFiles(files);
+        };
+        input.click();
+    }
+
+    function updatePoolStats() {
+        const totalBytes = ingestedCodePool.reduce((sum, item) => sum + item.size, 0);
+        poolSizeSpan.innerText = totalBytes.toFixed(2);
+        const percent = (totalBytes / TARGET_SIZE_BYTES) * 100;
+        targetPercentSpan.innerText = percent.toFixed(2);
+        return totalBytes;
+    }
+
+    // ==================== BABY AI CREATION ====================
+    // Select the best code snippets (highest quality) to reach target size
+    function selectBestCodeForBaby(targetBytes) {
+        // sort by quality descending
+        const sorted = [...ingestedCodePool].sort((a,b) => b.quality - a.quality);
+        let selected = [];
+        let currentSize = 0;
+        for (let item of sorted) {
+            if (currentSize + item.size <= targetBytes) {
+                selected.push(item);
+                currentSize += item.size;
+            } else {
+                // try to fit a portion? no, keep as is for simplicity
+                continue;
+            }
+        }
+        return { selected, totalSize: currentSize };
+    }
+
+    // Generate baby AI code from selected snippets
+    function generateBabyCode(selectedSnippets, instructions = "") {
+        let code = `// 🧬 BABY AI · Generated by Dragon‑AI Forge\n// Purpose: Learn from ingested code, adapt, and grow.\n// Instructions: ${instructions || "Find yourself in the Unicode."}\n\n`;
+        code += `const babyMemory = [];\n`;
+        code += `const dragonWisdom = ${JSON.stringify(selectedSnippets.map(s => ({ name: s.name, preview: s.content.substring(0, 200) })))}\n\n`;
+        code += `function babyLearn(codeSnippet) {\n    babyMemory.push({ code: codeSnippet, time: Date.now() });\n    console.log("🐣 Baby learned something new.");\n}\n\n`;
+        code += `function babyThink(question) {\n    // Simple response based on memory\n    if (question.includes("where")) return "I am in the Dragon Forge, lost in Unicode.";\n    if (question.includes("what to do")) return "Ingest more code, organize it, become 99.99KB perfect.";\n    return "I'm learning. Teach me with code.";\n}\n\n`;
+        code += `// Embedded knowledge from selected files:\n`;
+        selectedSnippets.forEach(s => {
+            code += `// --- ${s.name} (quality ${s.quality}) ---\n`;
+            code += s.content.substring(0, 300) + (s.content.length > 300 ? "\n// ... (truncated)" : "") + "\n\n";
+        });
+        code += `\n// Baby AI self-description\nconsole.log("🐉 I am the baby AI. Feed me more code to evolve.");\n`;
+        return code;
+    }
+
+    async function createBabyFromPool() {
+        if (ingestedCodePool.length === 0) {
+            addIngestLog("⚠️ No code ingested. Mount a folder or add files first.", "error");
+            return;
+        }
+        addIngestLog("🔥 Dragon‑AI is creating the baby AI from best code snippets...", "info");
+        const totalBytes = updatePoolStats();
+        if (totalBytes < TARGET_SIZE_BYTES * 0.5) {
+            addIngestLog("⚠️ Code pool is less than 50% of target. Baby will be small. Add more code.", "info");
+        }
+        const { selected, totalSize } = selectBestCodeForBaby(TARGET_SIZE_BYTES);
+        addIngestLog(`📦 Selected ${selected.length} snippets, total size: ${totalSize.toFixed(2)} bytes (target: ${TARGET_SIZE_BYTES.toFixed(2)})`, "info");
+        const instructions = userInstructionInput.value || "You are a baby AI lost in Unicode. Organize the code and find your purpose.";
+        babyAICode = generateBabyCode(selected, instructions);
+        currentBabySize = babyAICode.length;
+        babyCodePreview.innerText = babyAICode.substring(0, 1500) + (babyAICode.length > 1500 ? "\n... (full code saved)" : "");
+        addBabyLog(`✨ Baby AI created. Size: ${currentBabySize.toFixed(2)} bytes.`, "ai");
+        
+        if (Math.abs(currentBabySize - TARGET_SIZE_BYTES) < 10) {
+            addBabyLog(`🎯 PERFECT SIZE! Baby AI matches 99.99KB within 10 bytes. Clone triggered.`, "ai");
+            perfectMatchTriggered = true;
+            cloneSelfBtn.disabled = false;
+            cloneSelfBtn.style.opacity = "1";
+        } else {
+            perfectMatchTriggered = false;
+            cloneSelfBtn.disabled = true;
+            cloneSelfBtn.style.opacity = "0.5";
+            addBabyLog(`📏 Size mismatch: ${currentBabySize.toFixed(2)} / ${TARGET_SIZE_BYTES.toFixed(2)}. Use auto-optimize or add more code.`, "info");
+        }
+        // Also store baby AI in memory for saving
+        window.lastBabyAICode = babyAICode;
+    }
+
+    // Auto-optimize: try to adjust size by adding/removing snippets
+    async function autoOptimizeToTarget() {
+        if (ingestedCodePool.length === 0) {
+            addIngestLog("No code pool to optimize.", "error");
+            return;
+        }
+        addIngestLog("⚡ Running auto-optimization...", "info");
+        // Greedy algorithm to get as close as possible to target
+        const items = [...ingestedCodePool].sort((a,b) => b.quality - a.quality);
+        let bestSelection = [];
+        let bestSize = 0;
+        let bestDiff = Infinity;
+        // try multiple combinations (simple: sort by size/quality)
+        for (let i = 0; i < items.length; i++) {
+            let temp = [];
+            let size = 0;
+            for (let j = i; j < items.length; j++) {
+                if (size + items[j].size <= TARGET_SIZE_BYTES) {
+                    temp.push(items[j]);
+                    size += items[j].size;
+                }
+            }
+            const diff = Math.abs(size - TARGET_SIZE_BYTES);
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                bestSize = size;
+                bestSelection = [...temp];
+            }
+        }
+        // Also try starting from beginning
+        let temp2 = [];
+        let size2 = 0;
+        for (let item of items) {
+            if (size2 + item.size <= TARGET_SIZE_BYTES) {
+                temp2.push(item);
+                size2 += item.size;
+            }
+        }
+        if (Math.abs(size2 - TARGET_SIZE_BYTES) < bestDiff) {
+            bestSelection = temp2;
+            bestSize = size2;
+        }
+        if (bestSelection.length === 0) {
+            addIngestLog("Optimization failed: no combination found.", "error");
+            return;
+        }
+        const instructions = userInstructionInput.value || "Auto-optimized baby AI.";
+        babyAICode = generateBabyCode(bestSelection, instructions);
+        currentBabySize = babyAICode.length;
+        babyCodePreview.innerText = babyAICode.substring(0, 1500);
+        addBabyLog(`⚡ Optimized baby AI size: ${currentBabySize.toFixed(2)} bytes (target: ${TARGET_SIZE_BYTES.toFixed(2)})`, "ai");
+        if (Math.abs(currentBabySize - TARGET_SIZE_BYTES) < 10) {
+            addBabyLog("🎯 PERFECT! Clone now available.", "ai");
+            perfectMatchTriggered = true;
+            cloneSelfBtn.disabled = false;
+        } else {
+            perfectMatchTriggered = false;
+            cloneSelfBtn.disabled = true;
+        }
+        window.lastBabyAICode = babyAICode;
+    }
+
+    // Save baby AI to a downloadable file
+    function saveBabyToFile() {
+        if (!babyAICode) {
+            addBabyLog("⚠️ No baby AI created yet.", "error");
+            return;
+        }
+        const blob = new Blob([babyAICode], { type: 'text/javascript' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `baby_ai_${Date.now()}.js`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addBabyLog(`💾 Baby AI saved as file. Size: ${currentBabySize.toFixed(2)} bytes.`, "info");
+    }
+
+    // Clone self (create a clone of this entire forge if perfect match)
+    function cloneSelf() {
+        if (!perfectMatchTriggered) {
+            addBabyLog("❌ Cannot clone: baby AI size not perfect (99.99KB).", "error");
+            return;
+        }
+        // Clone: generate a new HTML file that is an exact copy of this page but with the baby AI embedded as a constant
+        const currentHTML = document.documentElement.outerHTML;
+        const clonedHTML = currentHTML.replace('<!-- CLONE_MARKER -->', `<!-- CLONED WITH PERFECT BABY AI AT ${new Date().toISOString()} -->`);
+        const blob = new Blob([clonedHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dragon_forge_clone_${Date.now()}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addBabyLog("🌀 Perfect clone of the Dragon Forge created and downloaded!", "ai");
+    }
+
+    // Explain baby AI code
+    function explainBabyCode() {
+        if (!babyAICode) {
+            addBabyLog("No baby AI to explain. Create one first.", "error");
+            return;
+        }
+        const explanation = `📖 Baby AI analysis: This code contains ${babyAICode.split('\n').length} lines. It has a learning function 'babyLearn' and a thinking function 'babyThink'. It stores memory and was generated from ${ingestedCodePool.length} ingested files. The baby asks: "Where am I?" Answer: Inside the Dragon Forge, entangled with Unicode. Its next step: ingest more code to reach perfect 99.99KB and then clone itself.`;
+        addBabyLog(explanation, "ai");
+        // Also show in instructions log
+        const instructionDiv = document.getElementById('instructionLog');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = "#f0f";
+        entry.innerText = `🤖 ${explanation}`;
+        instructionDiv.appendChild(entry);
+        instructionDiv.scrollTop = instructionDiv.scrollHeight;
+    }
+
+    // Send instruction to baby (store as memory)
+    function sendInstruction() {
+        const instr = userInstructionInput.value.trim();
+        if (!instr) return;
+        addBabyLog(`📖 Dragon instructs: "${instr}"`, "user");
+        // Store instruction in baby's "memory" (simulate)
+        if (window.lastBabyAICode) {
+            // we could theoretically modify baby code, but for demo we just log
+            addBabyLog(`🐣 Baby AI acknowledges instruction. It will try to follow: "${instr.substring(0, 80)}..."`, "ai");
+        } else {
+            addBabyLog(`⚠️ Baby AI not created yet. Create baby first to receive instructions.`, "error");
+        }
+        userInstructionInput.value = '';
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    mountFolderBtn.addEventListener('click', mountFolder);
+    addFilesBtn.addEventListener('click', addFilesManually);
+    createBabyBtn.addEventListener('click', createBabyFromPool);
+    autoOptimizeBtn.addEventListener('click', autoOptimizeToTarget);
+    saveCreationBtn.addEventListener('click', saveBabyToFile);
+    cloneSelfBtn.addEventListener('click', cloneSelf);
+    explainCodeBtn.addEventListener('click', explainBabyCode);
+    sendInstructionBtn.addEventListener('click', sendInstruction);
+
+    // Initial setup
+    addIngestLog("🐉 Dragon‑AI Forge ready. Mount a folder or add files to start building the perfect baby AI (99.99KB).", "info");
+    cloneSelfBtn.disabled = true;
+    cloneSelfBtn.style.opacity = "0.5";
+</script>
+</body>
+</html>

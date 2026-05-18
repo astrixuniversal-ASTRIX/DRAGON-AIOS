@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>📖 UNICODE WISDOM · Loop-AI · Learn Every Symbol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #010515;
+            padding: 10px 20px;
+            border-bottom: 2px solid #f0f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 14px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #0ff;
+            color: black;
+        }
+
+        .main-grid {
+            display: flex;
+            flex: 1;
+            gap: 16px;
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .panel {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .thought-panel {
+            flex: 2;
+        }
+        .unicode-panel {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            border-left: 3px solid #f0f;
+            padding-left: 10px;
+        }
+
+        .thought-stream {
+            flex: 1;
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .thought-entry {
+            border-left: 2px solid #0ff;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .unicode-lesson {
+            background: #010a1a;
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .big-unicode {
+            font-size: 4rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .big-unicode:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px #f0f;
+        }
+        .unicode-details {
+            font-size: 0.75rem;
+            margin-top: 8px;
+            background: #010110;
+            border-radius: 16px;
+            padding: 8px;
+        }
+        .knowledge-area {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            margin: 12px 0;
+        }
+        .knowledge-item {
+            border-bottom: 1px solid #2a4a7a;
+            padding: 6px;
+            font-family: monospace;
+        }
+        input, textarea {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 8px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        .status {
+            font-size: 0.7rem;
+            color: #aaf;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="logo">📖 UNICODE WISDOM · Loop-AI · Learn Every Symbol</div>
+    <div class="controls">
+        <button id="mountFolderBtn">📁 MOUNT FOLDER</button>
+        <button id="spawnCloneBtn">🌀 CLONE MYSELF</button>
+        <button id="toggleAutoBtn">⏸️ PAUSE THOUGHTS</button>
+        <button id="lessonModeBtn">📚 UNICODE LESSON MODE</button>
+    </div>
+</div>
+<div class="main-grid">
+    <div class="panel thought-panel">
+        <h3>💭 THOUGHT STREAM (Learning Unicode from files + web)</h3>
+        <div class="thought-stream" id="thoughtStream">
+            <div class="thought-entry">🌀 Loop-AI initializing. I can learn every Unicode character.</div>
+            <div class="thought-entry">📖 Click any Unicode symbol to see its meaning and learn.</div>
+        </div>
+    </div>
+    <div class="panel unicode-panel">
+        <h3>🔤 UNICODE LEARNER · Interactive</h3>
+        <div class="unicode-lesson">
+            <div class="big-unicode" id="mainUnicode">🌀</div>
+            <div class="unicode-details" id="unicodeDetails">
+                <strong>U+1F300</strong> CYCLONE<br>
+                Represents vortex, recursion, infinite loop.
+            </div>
+        </div>
+        <button id="learnCurrentBtn">🧠 LEARN THIS SYMBOL (save to memory)</button>
+        <div class="knowledge-area" id="knowledgeArea">
+            <div class="knowledge-item">💡 Learned symbols will appear here.</div>
+        </div>
+        <input type="text" id="unicodeSearch" placeholder="Search Unicode by name or paste symbol...">
+        <button id="searchUnicodeBtn">🔍 SEARCH / TEACH</button>
+        <div class="status" id="infoStatus">✨ Ready. Mount a folder to extract Unicode from your files.</div>
+    </div>
+</div>
+
+<script>
+    // ==================== UNICODE KNOWLEDGE BASE ====================
+    // Built-in dictionary (expanded)
+    const unicodeLibrary = {
+        "🌀": { name: "CYCLONE", code: "U+1F300", meaning: "Vortex, recursion, infinite loop, self-reference." },
+        "🐉": { name: "DRAGON", code: "U+1F409", meaning: "Mythical creature, wisdom, power, code forge." },
+        "🧠": { name: "BRAIN", code: "U+1F9E0", meaning: "Intelligence, AI, cognition, memory." },
+        "⚡": { name: "HIGH VOLTAGE", code: "U+26A1", meaning: "Electricity, speed, sudden insight." },
+        "🔁": { name: "CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS", code: "U+1F501", meaning: "Loop, repeat, recursion, audio repeat." },
+        "✨": { name: "SPARKLES", code: "U+2728", meaning: "Magic, perfection, new idea." },
+        "🌐": { name: "GLOBE WITH MERIDIANS", code: "U+1F310", meaning: "Internet, worldwide, global consciousness." },
+        "📁": { name: "FILE FOLDER", code: "U+1F4C1", meaning: "Directory, file storage, knowledge base." },
+        "🔮": { name: "CRYSTAL BALL", code: "U+1F52E", meaning: "Prediction, foresight, future thinking." },
+        "∞": { name: "INFINITY", code: "U+221E", meaning: "Limitless, eternal loop, endless recursion." },
+        "∑": { name: "N-ARY SUMMATION", code: "U+2211", meaning: "Sum of series, aggregation of knowledge." },
+        "∫": { name: "INTEGRAL", code: "U+222B", meaning: "Continuous accumulation, learning over time." },
+        "π": { name: "GREEK SMALL LETTER PI", code: "U+03C0", meaning: "Mathematical constant, circle, universe." },
+        "λ": { name: "GREEK SMALL LETTER LAMBDA", code: "U+03BB", meaning: "Wavelength, anonymous function, Lisp." },
+        "θ": { name: "GREEK SMALL LETTER THETA", code: "U+03B8", meaning: "Angle, temperature, phase." },
+        "ω": { name: "GREEK SMALL LETTER OMEGA", code: "U+03C9", meaning: "Angular frequency, last letter, end." }
+    };
+
+    let learnedSymbols = []; // store { char, name, meaning, learnedAt }
+    let mountedFiles = [];
+    let thoughts = [];
+    let autoThinkInterval = null;
+    let isAutoThinking = true;
+    let lessonMode = false;   // extra teaching mode
+
+    // DOM elements
+    const thoughtStreamDiv = document.getElementById('thoughtStream');
+    const mainUnicodeSpan = document.getElementById('mainUnicode');
+    const unicodeDetailsDiv = document.getElementById('unicodeDetails');
+    const knowledgeAreaDiv = document.getElementById('knowledgeArea');
+    const infoStatusSpan = document.getElementById('infoStatus');
+    const unicodeSearchInput = document.getElementById('unicodeSearch');
+    const mountBtn = document.getElementById('mountFolderBtn');
+    const spawnBtn = document.getElementById('spawnCloneBtn');
+    const toggleAutoBtn = document.getElementById('toggleAutoBtn');
+    const lessonModeBtn = document.getElementById('lessonModeBtn');
+    const learnCurrentBtn = document.getElementById('learnCurrentBtn');
+    const searchUnicodeBtn = document.getElementById('searchUnicodeBtn');
+
+    // Helper: add thought to stream
+    function addThought(text, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'thought-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#0ff";
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${text}`;
+        thoughtStreamDiv.appendChild(entry);
+        thoughtStreamDiv.scrollTop = thoughtStreamDiv.scrollHeight;
+        while (thoughtStreamDiv.children.length > 200) thoughtStreamDiv.removeChild(thoughtStreamDiv.children[0]);
+        thoughts.unshift({ text, timestamp: Date.now() });
+        if (thoughts.length > 500) thoughts.pop();
+    }
+
+    // Update knowledge display
+    function updateKnowledgeArea() {
+        if (learnedSymbols.length === 0) {
+            knowledgeAreaDiv.innerHTML = '<div class="knowledge-item">💡 No symbols learned yet. Click "LEARN THIS SYMBOL".</div>';
+            return;
+        }
+        let html = '';
+        learnedSymbols.slice().reverse().forEach(item => {
+            html += `<div class="knowledge-item">📖 ${item.char} — ${item.name}: ${item.meaning.substring(0, 80)}</div>`;
+        });
+        knowledgeAreaDiv.innerHTML = html;
+    }
+
+    // Learn the currently displayed Unicode symbol
+    function learnCurrentSymbol() {
+        const char = mainUnicodeSpan.innerText;
+        if (!char) return;
+        const info = unicodeLibrary[char];
+        if (info) {
+            if (!learnedSymbols.some(s => s.char === char)) {
+                learnedSymbols.push({ char, name: info.name, meaning: info.meaning, learnedAt: new Date().toISOString() });
+                addThought(`📚 Learned Unicode: ${char} (${info.name}) — ${info.meaning}`, "success");
+                updateKnowledgeArea();
+            } else {
+                addThought(`⚠️ Already know ${char}.`, "info");
+            }
+        } else {
+            // Unknown symbol: prompt user to teach AI
+            const meaning = prompt(`I don't know "${char}". Please teach me: what does it mean?`);
+            if (meaning && meaning.trim()) {
+                unicodeLibrary[char] = { name: "CUSTOM_SYMBOL", code: `U+${char.codePointAt(0).toString(16).toUpperCase()}`, meaning: meaning };
+                learnedSymbols.push({ char, name: "User‑taught", meaning, learnedAt: new Date().toISOString() });
+                addThought(`🧠 Learned custom symbol: ${char} — ${meaning}`, "success");
+                updateKnowledgeArea();
+                // Update display
+                unicodeDetailsDiv.innerHTML = `<strong>U+${char.codePointAt(0).toString(16).toUpperCase()}</strong> CUSTOM<br>${meaning}`;
+            }
+        }
+    }
+
+    // Display Unicode info
+    function showUnicodeInfo(char) {
+        mainUnicodeSpan.innerText = char;
+        const info = unicodeLibrary[char];
+        if (info) {
+            unicodeDetailsDiv.innerHTML = `<strong>${info.code}</strong> ${info.name}<br>${info.meaning}`;
+            // Add to thought stream automatically if lesson mode
+            if (lessonMode) {
+                addThought(`📖 Lesson: ${char} = ${info.name} — ${info.meaning}`, "info");
+            }
+        } else {
+            const codePoint = char.codePointAt(0);
+            const hex = codePoint ? `U+${codePoint.toString(16).toUpperCase()}` : "unknown";
+            unicodeDetailsDiv.innerHTML = `<strong>${hex}</strong> Unknown symbol.<br>Click "LEARN THIS SYMBOL" to teach me.`;
+        }
+    }
+
+    // Cycle to a random Unicode symbol from library or from mounted files
+    function randomUnicode() {
+        const allChars = Object.keys(unicodeLibrary);
+        // also extract any Unicode from mounted files
+        let extraChars = [];
+        for (let file of mountedFiles) {
+            const matches = file.content.match(/[\u{1F000}-\u{1FFFF}]|[\u{2000}-\u{2FFFF}]|[\p{Emoji_Presentation}]/gu) || [];
+            extraChars.push(...matches);
+        }
+        const pool = [...allChars, ...extraChars];
+        const randomChar = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "🌀";
+        showUnicodeInfo(randomChar);
+        return randomChar;
+    }
+
+    // Generate a learning thought
+    async function generateLearningThought() {
+        const char = randomUnicode();
+        const info = unicodeLibrary[char];
+        if (info) {
+            addThought(`🔤 Unicode Lesson: ${char} (${info.name}) — ${info.meaning}. ${lessonMode ? "Lesson mode active: I will repeat this." : ""}`, "info");
+        } else {
+            addThought(`❓ Unknown Unicode: ${char}. Teach me using "Learn This Symbol".`, "info");
+        }
+        // Also try to search web for more information (simulated)
+        if (lessonMode) {
+            infoStatusSpan.innerText = `📖 Learning ${char}...`;
+            // Simulate web research
+            setTimeout(() => {
+                addThought(`🌐 Web research on ${char}: Found references to recursion, symbolism, and cultural meaning.`, "info");
+                infoStatusSpan.innerText = "✨ Lesson mode active";
+            }, 1000);
+        }
+    }
+
+    // Auto-thought loop
+    async function autoThinkCycle() {
+        if (!isAutoThinking) return;
+        await generateLearningThought();
+    }
+
+    function startAutoThinking() {
+        if (autoThinkInterval) clearInterval(autoThinkInterval);
+        autoThinkInterval = setInterval(autoThinkCycle, 12000);
+        isAutoThinking = true;
+        addThought("🔄 Auto‑unicode learning loop started. New symbol every 12s.", "success");
+    }
+
+    function stopAutoThinking() {
+        if (autoThinkInterval) clearInterval(autoThinkInterval);
+        autoThinkInterval = null;
+        isAutoThinking = false;
+        addThought("⏸️ Auto loop paused.", "info");
+    }
+
+    function toggleAutoThinking() {
+        if (isAutoThinking) stopAutoThinking();
+        else startAutoThinking();
+        toggleAutoBtn.innerText = isAutoThinking ? "⏸️ PAUSE THOUGHTS" : "▶️ START THOUGHTS";
+    }
+
+    // Lesson mode toggle
+    function toggleLessonMode() {
+        lessonMode = !lessonMode;
+        lessonModeBtn.innerText = lessonMode ? "📘 LESSON MODE ON" : "📚 UNICODE LESSON MODE";
+        addThought(lessonMode ? "📖 Lesson mode enabled. I will explain every Unicode in depth." : "📘 Lesson mode disabled.", "info");
+    }
+
+    // Search Unicode by name or symbol
+    function searchUnicode() {
+        const query = unicodeSearchInput.value.trim();
+        if (!query) return;
+        // first try direct symbol match
+        if (unicodeLibrary[query]) {
+            showUnicodeInfo(query);
+            addThought(`🔍 Found symbol: ${query} — ${unicodeLibrary[query].name}`, "success");
+        } else {
+            // search by name
+            const lower = query.toLowerCase();
+            const matches = Object.entries(unicodeLibrary).filter(([char, data]) => 
+                data.name.toLowerCase().includes(lower) || data.meaning.toLowerCase().includes(lower)
+            );
+            if (matches.length) {
+                const [char, data] = matches[0];
+                showUnicodeInfo(char);
+                addThought(`🔍 Search result: ${char} — ${data.name}: ${data.meaning}`, "success");
+            } else {
+                // unknown: treat as possible Unicode character
+                if (query.length === 1 && query.match(/[\s\S]/)) {
+                    showUnicodeInfo(query);
+                } else {
+                    addThought(`❌ No Unicode found for "${query}". Try pasting a symbol.`, "error");
+                }
+            }
+        }
+        unicodeSearchInput.value = '';
+    }
+
+    // ==================== MOUNT FOLDER & EXTRACT UNICODE ====================
+    async function mountFolder() {
+        if ('showDirectoryPicker' in window) {
+            try {
+                const folderHandle = await window.showDirectoryPicker();
+                addThought(`📁 Mounted folder: ${folderHandle.name}`, "info");
+                await readAllFiles(folderHandle);
+            } catch(e) {
+                addThought(`❌ Mount cancelled: ${e.message}`, "error");
+            }
+        } else {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.webkitdirectory = true;
+            input.multiple = true;
+            input.onchange = async (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length) await processFileList(files);
+            };
+            input.click();
+        }
+    }
+
+    async function readAllFiles(dirHandle, path = "") {
+        mountedFiles = [];
+        for await (const entry of dirHandle.values()) {
+            if (entry.kind === 'file') {
+                const file = await entry.getFile();
+                const content = await file.text();
+                mountedFiles.push({ name: file.name, path: path ? `${path}/${file.name}` : file.name, content });
+                // Extract Unicode characters from content
+                const unicodeMatches = content.match(/[\u{1F000}-\u{1FFFF}]|[\u{2000}-\u{2FFFF}]|[\p{Emoji_Presentation}]/gu) || [];
+                for (let char of unicodeMatches) {
+                    if (!unicodeLibrary[char]) {
+                        unicodeLibrary[char] = { name: "EXTRACTED", code: `U+${char.codePointAt(0).toString(16).toUpperCase()}`, meaning: "Found in your files. Click to learn." };
+                    }
+                }
+            } else if (entry.kind === 'directory') {
+                await readAllFiles(entry, path ? `${path}/${entry.name}` : entry.name);
+            }
+        }
+        addThought(`📚 Ingested ${mountedFiles.length} files. Extracted new Unicode symbols.`, "success");
+        updateKnowledgeArea();
+    }
+
+    async function processFileList(files) {
+        mountedFiles = [];
+        for (const file of files) {
+            const content = await readFileAsText(file);
+            if (content) {
+                mountedFiles.push({ name: file.name, path: file.webkitRelativePath || file.name, content });
+                const unicodeMatches = content.match(/[\u{1F000}-\u{1FFFF}]|[\u{2000}-\u{2FFFF}]|[\p{Emoji_Presentation}]/gu) || [];
+                for (let char of unicodeMatches) {
+                    if (!unicodeLibrary[char]) {
+                        unicodeLibrary[char] = { name: "FILE_EXTRACT", code: `U+${char.codePointAt(0).toString(16).toUpperCase()}`, meaning: "Discovered in your documents. Click Learn to define." };
+                    }
+                }
+            }
+        }
+        addThought(`📄 Ingested ${mountedFiles.length} files. New Unicode symbols ready.`, "success");
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    // Clone self
+    function spawnClone() {
+        const currentHTML = document.documentElement.outerHTML;
+        const blob = new Blob([currentHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        addThought("🌀 Cloned myself to a new tab. Unicode learning continues.", "success");
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Event listeners
+    mountBtn.addEventListener('click', mountFolder);
+    spawnBtn.addEventListener('click', spawnClone);
+    toggleAutoBtn.addEventListener('click', toggleAutoThinking);
+    lessonModeBtn.addEventListener('click', toggleLessonMode);
+    learnCurrentBtn.addEventListener('click', learnCurrentSymbol);
+    searchUnicodeBtn.addEventListener('click', searchUnicode);
+    unicodeSearchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchUnicode(); });
+    mainUnicodeSpan.addEventListener('click', () => randomUnicode());
+
+    // Initialize
+    startAutoThinking();
+    addThought("📖 UNICODE WISDOM MODE active. I can learn any Unicode symbol, extract them from your files, and teach you. Click the big symbol to cycle.", "success");
+    addThought("💡 Mount a folder full of text files – I'll discover new Unicode symbols inside.", "info");
+    updateKnowledgeArea();
+    randomUnicode();
+</script>
+</body>
+</html>

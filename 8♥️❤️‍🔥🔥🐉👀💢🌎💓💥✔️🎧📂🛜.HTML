@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📚 INGESTION CORE · Sort, Organize & Teach from 30k Files</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a1a;
+            color: #cfc;
+            font-family: 'Courier New', monospace;
+            padding: 24px;
+        }
+        .ingestor {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #010515;
+            border: 2px solid #6af;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 0 30px #6af4;
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #aaf, #6af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .flex-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        button {
+            background: #1a2a4a;
+            border: 1px solid #6af;
+            border-radius: 60px;
+            padding: 8px 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #2a4a8a;
+            transform: scale(1.02);
+        }
+        .stats {
+            background: #010a1a;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 16px 0;
+            border-left: 4px solid #6af;
+        }
+        .progress-bar {
+            background: #1a2a3a;
+            border-radius: 40px;
+            height: 8px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .progress-fill {
+            background: #6af;
+            width: 0%;
+            height: 100%;
+            transition: width 0.2s;
+        }
+        .log {
+            background: #000c15;
+            border-radius: 20px;
+            padding: 12px;
+            height: 300px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            font-family: monospace;
+        }
+        .log-entry {
+            border-bottom: 1px solid #2a4a6a;
+            padding: 4px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="ingestor">
+    <h1>📚 INGESTION CORE · 30k FILES SORTING & TEACHING</h1>
+    <div class="flex-row">
+        <button id="loadFolderBtn">📁 LOAD FOLDER (mass files)</button>
+        <button id="injectToAIBtn">🧠 INJECT KNOWLEDGE INTO AI</button>
+        <button id="exportIndexBtn">💾 EXPORT INDEX (JSON)</button>
+        <button id="teachAIBtn">🔁 TEACH AI FROM INDEX</button>
+    </div>
+    <div class="stats" id="statsArea">
+        <div>📊 Files scanned: <span id="fileCount">0</span></div>
+        <div>🧩 Languages detected: <span id="langCount">0</span></div>
+        <div>📖 Indexed entries: <span id="indexCount">0</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div id="statusMsg">⚡ Ready to ingest. Click "Load Folder" to begin.</div>
+    </div>
+    <div class="log" id="logArea"></div>
+    <div class="flex-row" style="justify-content: center;">
+        <button id="autoTeachBtn">🌀 AUTO-TEACH EVERY 100 FILES</button>
+    </div>
+</div>
+
+<script>
+    // ==================== INGESTION ENGINE ====================
+    let scannedFiles = [];          // full file objects
+    let fileIndex = new Map();      // key: file path, value: metadata + content preview
+    let languageStats = new Map();  // language -> count
+    let autoTeachMode = false;
+
+    // DOM elements
+    const loadBtn = document.getElementById('loadFolderBtn');
+    const injectBtn = document.getElementById('injectToAIBtn');
+    const exportBtn = document.getElementById('exportIndexBtn');
+    const teachBtn = document.getElementById('teachAIBtn');
+    const autoTeachBtn = document.getElementById('autoTeachBtn');
+    const fileCountSpan = document.getElementById('fileCount');
+    const langCountSpan = document.getElementById('langCount');
+    const indexCountSpan = document.getElementById('indexCount');
+    const progressFill = document.getElementById('progressFill');
+    const statusSpan = document.getElementById('statusMsg');
+    const logDiv = document.getElementById('logArea');
+
+    function addLog(msg, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#6af";
+        logDiv.appendChild(entry);
+        logDiv.scrollTop = logDiv.scrollHeight;
+        if (logDiv.children.length > 200) logDiv.removeChild(logDiv.children[0]);
+    }
+
+    function updateStats() {
+        fileCountSpan.innerText = scannedFiles.length;
+        langCountSpan.innerText = languageStats.size;
+        indexCountSpan.innerText = fileIndex.size;
+        const percent = scannedFiles.length ? (fileIndex.size / scannedFiles.length) * 100 : 0;
+        progressFill.style.width = percent + '%';
+    }
+
+    // Detect language from file extension and content
+    function detectLanguage(file) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        const langMap = {
+            html: 'HTML', htm: 'HTML', css: 'CSS', js: 'JavaScript', mjs: 'JavaScript',
+            py: 'Python', java: 'Java', cpp: 'C++', c: 'C', h: 'C/C++', hpp: 'C++',
+            json: 'JSON', xml: 'XML', md: 'Markdown', txt: 'Text', sh: 'Shell', bat: 'Batch',
+            ts: 'TypeScript', jsx: 'React', tsx: 'React', vue: 'Vue', php: 'PHP', rb: 'Ruby',
+            go: 'Go', rs: 'Rust', swift: 'Swift', kt: 'Kotlin', sql: 'SQL'
+        };
+        if (langMap[ext]) return langMap[ext];
+        // fallback: check content for common patterns
+        if (file.content && file.content.includes('<!DOCTYPE html')) return 'HTML';
+        if (file.content && file.content.includes('function') && file.content.includes('var ')) return 'JavaScript';
+        return 'Unknown';
+    }
+
+    // Extract summary (first 200 chars, remove extra spaces)
+    function summarizeContent(content, maxLen = 200) {
+        if (!content) return "[empty]";
+        let clean = content.replace(/\s+/g, ' ').trim();
+        if (clean.length > maxLen) clean = clean.substring(0, maxLen) + '…';
+        return clean;
+    }
+
+    // Index a single file
+    async function indexFile(file) {
+        const lang = detectLanguage(file);
+        const summary = summarizeContent(file.content);
+        const metadata = {
+            name: file.name,
+            path: file.path,
+            size: file.size,
+            language: lang,
+            summary: summary,
+            lineCount: file.content ? file.content.split('\n').length : 0,
+            timestamp: Date.now()
+        };
+        fileIndex.set(file.path, metadata);
+        if (!languageStats.has(lang)) languageStats.set(lang, 0);
+        languageStats.set(lang, languageStats.get(lang) + 1);
+        updateStats();
+    }
+
+    // Process folder (async batch to avoid UI freeze)
+    async function processFolder(files) {
+        scannedFiles = [];
+        fileIndex.clear();
+        languageStats.clear();
+        let processed = 0;
+        const total = files.length;
+        addLog(`📁 Starting ingestion of ${total} files...`);
+        statusSpan.innerText = `Ingesting ${total} files...`;
+
+        for (const file of files) {
+            // Only process text-based code files (skip binaries by extension)
+            const ext = file.name.split('.').pop().toLowerCase();
+            const binaryExts = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'ico', 'pdf', 'zip', 'tar', 'gz', 'exe', 'dll', 'so', 'dylib', 'bin', 'dat'];
+            if (binaryExts.includes(ext)) {
+                addLog(`⏭️ Skipping binary: ${file.name}`);
+                continue;
+            }
+            await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const content = e.target.result;
+                    scannedFiles.push({
+                        name: file.name,
+                        path: file.webkitRelativePath || file.name,
+                        size: file.size,
+                        content: content
+                    });
+                    indexFile({ name: file.name, path: file.webkitRelativePath || file.name, size: file.size, content: content });
+                    processed++;
+                    if (processed % 100 === 0) {
+                        addLog(`📊 Indexed ${processed}/${total} files...`);
+                        updateStats();
+                        if (autoTeachMode && processed % 100 === 0) {
+                            teachAIContinuously();
+                        }
+                    }
+                    resolve();
+                };
+                reader.onerror = () => {
+                    addLog(`⚠️ Error reading ${file.name}`, "error");
+                    resolve();
+                };
+                reader.readAsText(file, "UTF-8");
+            });
+        }
+        addLog(`✅ Ingestion complete! ${scannedFiles.length} files indexed. Language distribution: ${JSON.stringify(Object.fromEntries(languageStats))}`);
+        statusSpan.innerText = `Ready. ${scannedFiles.length} files indexed.`;
+        updateStats();
+        // Final teaching suggestion
+        addLog("💡 Click 'INJECT KNOWLEDGE INTO AI' to transfer this index to the AI's memory.");
+    }
+
+    // Folder picker (webkitdirectory)
+    loadBtn.addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            processFolder(files);
+        };
+        input.click();
+    });
+
+    // ==================== AI INTEGRATION (inject into parent Dragon/True Mind) ====================
+    function getParentAI() {
+        try {
+            if (window.parent && window.parent.activeAI) return window.parent.activeAI;
+            if (window.activeAI) return window.activeAI;
+            return null;
+        } catch(e) { return null; }
+    }
+
+    function injectKnowledgeToAI() {
+        const ai = getParentAI();
+        if (!ai) {
+            addLog("❌ No active AI found in parent window. Make sure this file is loaded inside the Dragon Forge.", "error");
+            return;
+        }
+        if (fileIndex.size === 0) {
+            addLog("⚠️ No indexed files. Load a folder first.", "error");
+            return;
+        }
+
+        // Create structured knowledge for AI memory
+        const langSummary = {};
+        for (let [lang, count] of languageStats.entries()) {
+            langSummary[lang] = count;
+        }
+        const topFiles = Array.from(fileIndex.values()).slice(0, 100).map(f => `${f.name} (${f.language}): ${f.summary.substring(0, 80)}`);
+
+        const knowledgePackage = {
+            type: "ingestion_core",
+            totalFiles: fileIndex.size,
+            languages: langSummary,
+            topFilesPreview: topFiles,
+            fullIndexAvailable: true,
+            advice: "You can ask me about specific file names or languages. Use 'recall file: <name>' to retrieve details."
+        };
+
+        // Store in AI memory
+        if (!ai.memory.some(m => m.key === "ingestion_core")) {
+            ai.memory.push({
+                key: "ingestion_core",
+                val: JSON.stringify(knowledgePackage, null, 2),
+                time: Date.now()
+            });
+            // Also store each language as separate memory
+            for (let [lang, count] of languageStats.entries()) {
+                ai.memory.push({
+                    key: `lang_${lang}`,
+                    val: `${count} files in ${lang}`,
+                    time: Date.now()
+                });
+            }
+            addLog(`🧠 Injected ${fileIndex.size} file summaries into AI memory. The AI now knows about ${languageStats.size} languages.`);
+        } else {
+            // update existing
+            const idx = ai.memory.findIndex(m => m.key === "ingestion_core");
+            if (idx !== -1) ai.memory[idx].val = JSON.stringify(knowledgePackage);
+            addLog(`🔄 Updated AI memory with fresh ingestion data.`);
+        }
+
+        // Also attach a helper method to AI if not present
+        if (typeof ai.queryFileIndex !== 'function') {
+            ai.queryFileIndex = function(query) {
+                const lower = query.toLowerCase();
+                const results = [];
+                for (let [path, meta] of window?.fileIndex || []) {
+                    if (meta.name.toLowerCase().includes(lower) || meta.language.toLowerCase().includes(lower)) {
+                        results.push(`${meta.name} (${meta.language}): ${meta.summary}`);
+                        if (results.length >= 5) break;
+                    }
+                }
+                return results.length ? results.join('\n') : "No matching files found.";
+            };
+        }
+
+        if (window.parent && window.parent.addLog) {
+            window.parent.addLog(`📚 Ingestion Core added ${fileIndex.size} files to my memory. Ask me about any language or file.`, "ai");
+        }
+    }
+
+    injectBtn.addEventListener('click', injectKnowledgeToAI);
+
+    // Export index as JSON
+    function exportIndex() {
+        const exportData = {
+            timestamp: new Date().toISOString(),
+            totalFiles: fileIndex.size,
+            languages: Object.fromEntries(languageStats),
+            files: Array.from(fileIndex.entries()).map(([path, meta]) => ({ path, ...meta }))
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ingestion_index_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addLog("💾 Index exported as JSON.");
+    }
+    exportBtn.addEventListener('click', exportIndex);
+
+    // Teach AI by sending one fact per file (batched)
+    async function teachAIContinuously() {
+        const ai = getParentAI();
+        if (!ai) {
+            addLog("Cannot teach: AI not found.");
+            return;
+        }
+        const entries = Array.from(fileIndex.entries());
+        let taught = 0;
+        for (let [path, meta] of entries) {
+            const fact = `File: ${meta.name} | Language: ${meta.language} | Summary: ${meta.summary}`;
+            if (!ai.memory.some(m => m.key === `file_${path}`)) {
+                ai.memory.push({ key: `file_${path}`, val: fact, time: Date.now() });
+                taught++;
+            }
+            if (taught % 50 === 0 && taught > 0) {
+                addLog(`📖 Teaching progress: ${taught}/${fileIndex.size} files memorized.`);
+                // small delay to not block
+                await new Promise(r => setTimeout(r, 10));
+            }
+        }
+        addLog(`✅ Teaching complete! AI now permanently remembers ${taught} file summaries.`);
+    }
+    teachBtn.addEventListener('click', teachAIContinuously);
+
+    // Auto-teach mode toggle
+    let autoTeachInterval = null;
+    autoTeachBtn.addEventListener('click', () => {
+        autoTeachMode = !autoTeachMode;
+        if (autoTeachMode) {
+            autoTeachBtn.innerText = '⏸️ AUTO-TEACH ON';
+            autoTeachBtn.style.background = '#2a6a4a';
+            addLog("🔄 Auto‑teach enabled: every 100 files ingested will be automatically taught to AI.");
+        } else {
+            autoTeachBtn.innerText = '🌀 AUTO-TEACH OFF';
+            autoTeachBtn.style.background = '#1a2a4a';
+            addLog("⏸️ Auto‑teach disabled.");
+        }
+    });
+
+    // Also provide a method to search within the index from AI chat (if AI supports)
+    // Extend global window for AI to access
+    window.fileIndex = fileIndex;
+    window.ingestionCore = {
+        query: (term) => {
+            const results = [];
+            for (let [path, meta] of fileIndex.entries()) {
+                if (meta.name.toLowerCase().includes(term.toLowerCase()) || meta.language.toLowerCase().includes(term.toLowerCase())) {
+                    results.push(`${meta.name} (${meta.language})`);
+                    if (results.length >= 10) break;
+                }
+            }
+            return results;
+        },
+        stats: () => ({ total: fileIndex.size, languages: Object.fromEntries(languageStats) })
+    };
+
+    addLog("🧩 Ingestion Core online. Load a folder with up to 30k files, then inject knowledge into AI.");
+</script>
+</body>
+</html>

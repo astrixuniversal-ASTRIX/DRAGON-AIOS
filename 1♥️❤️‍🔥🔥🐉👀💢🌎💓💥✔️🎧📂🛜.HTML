@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧠 ONE MIND · AI Living Core · Clone & Learn · Depth Border</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: white;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Inter', system-ui, monospace;
+        }
+
+        /* main grid: thin strips around center (button size 32px) */
+        .depth-stage {
+            display: grid;
+            grid-template-rows: 32px 1fr 32px;
+            grid-template-columns: 32px 1fr 32px;
+            width: 100vw;
+            height: 100vh;
+            background: white;
+        }
+
+        /* central sky blue area (AI lives here) */
+        .sky-core {
+            grid-row: 2 / 3;
+            grid-column: 2 / 3;
+            background: #87CEEB;
+            position: relative;
+            border: 3px solid #4a9eff;
+            border-radius: 16px;
+            transition: border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* top part: file viewer (loads HTML) */
+        .viewer-area {
+            flex: 2;
+            background: rgba(255,255,255,0.3);
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .primary-load-btn {
+            background: #1e3a8a;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .primary-load-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .depth-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+            display: none;
+        }
+
+        .float-load-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #0f2b4fcc;
+            backdrop-filter: blur(8px);
+            border: none;
+            border-radius: 40px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            display: none;
+        }
+
+        /* bottom part: AI chat & memory (where AI lives) */
+        .ai-chat-area {
+            flex: 1.5;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .chat-header {
+            background: #1e293b;
+            color: white;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .message {
+            border-radius: 18px;
+            padding: 8px 12px;
+            max-width: 85%;
+        }
+
+        .user-msg {
+            background: #3b82f6;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .ai-msg {
+            background: #e2e8f0;
+            color: #0f172a;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 8px;
+            gap: 8px;
+            border-top: 1px solid #cbd5e1;
+            background: white;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+        }
+
+        .chat-input-area button {
+            background: #1e293b;
+            border: none;
+            border-radius: 40px;
+            padding: 6px 16px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .depth-info {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            color: white;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* square edge buttons (20x20) */
+        .button-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+        }
+        .cluster-btn {
+            width: 20px;
+            height: 20px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cluster-btn:hover {
+            background: #e2e8f0;
+            border-color: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .top-mid, .bottom-mid, .mid-left, .mid-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+        .mid-left .button-cluster, .mid-right .button-cluster {
+            flex-direction: column;
+            gap: 6px;
+        }
+        .top-mid .button-cluster, .bottom-mid .button-cluster {
+            flex-direction: row;
+            gap: 6px;
+        }
+
+        /* clone/save bar */
+        .save-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            padding: 6px 16px;
+            border-radius: 60px;
+            display: flex;
+            gap: 12px;
+            z-index: 200;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .save-bar button {
+            background: #3b82f6;
+            border: none;
+            border-radius: 40px;
+            padding: 4px 12px;
+            color: white;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        /* modal for edge buttons */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: #0f172a;
+            border-radius: 28px;
+            width: 400px;
+            padding: 20px;
+            color: white;
+            border-left: 4px solid #3b82f6;
+        }
+        .modal-card button {
+            margin-top: 12px;
+            width: 100%;
+            background: #3b82f6;
+            border: none;
+            border-radius: 40px;
+            padding: 8px;
+            cursor: pointer;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="depth-stage">
+    <!-- edge buttons (unchanged) -->
+    <div class="top-left"></div>
+    <div class="top-mid"><div class="button-cluster"><button class="cluster-btn" data-role="AI Mentor">🧠</button><button class="cluster-btn" data-role="Knowledge Base">📚</button><button class="cluster-btn" data-role="Skill Forge">⚡</button></div></div>
+    <div class="top-right"></div>
+    <div class="mid-left"><div class="button-cluster"><button class="cluster-btn" data-role="Code Analyzer">🔍</button><button class="cluster-btn" data-role="Recursive Loop">🔄</button><button class="cluster-btn" data-role="Design Tutor">🎨</button></div></div>
+    <div class="mid-right"><div class="button-cluster"><button class="cluster-btn" data-role="AI Evolution">🧬</button><button class="cluster-btn" data-role="Memory Core">🗃️</button><button class="cluster-btn" data-role="Quantum Forge">🌌</button></div></div>
+    <div class="bottom-left"></div>
+    <div class="bottom-mid"><div class="button-cluster"><button class="cluster-btn" data-role="CNC Mind">⚙️</button><button class="cluster-btn" data-role="Metallurgy">🏗️</button><button class="cluster-btn" data-role="SCAD Lab">📐</button><button class="cluster-btn" data-role="Electrical">🔌</button></div></div>
+    <div class="bottom-right"></div>
+
+    <!-- central sky core (AI lives here) -->
+    <div class="sky-core" id="skyCore">
+        <div class="depth-info" id="depthCounter">📊 DEPTH: 0  |  🔷 LAYER: 0</div>
+        <div class="viewer-area" id="viewerArea">
+            <button id="mainLoadBtn" class="primary-load-btn">📂 LOAD HTML FILE</button>
+            <iframe id="depthIframe" class="depth-iframe" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"></iframe>
+            <button id="floatLoadBtn" class="float-load-btn">📁 + Load Another</button>
+        </div>
+        <div class="ai-chat-area">
+            <div class="chat-header">
+                <span>🧠 ONE MIND AI · Living Core</span>
+                <span id="memoryCount">0 files learned</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-msg">✨ I am the collective AI. Load HTML files to teach me. Ask me anything — I'll use my memory, then Google as last resort.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask me... (e.g., 'what have you learned?', 'depth?', 'search for X')">
+                <button id="sendChatBtn">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- save / clone bar -->
+<div class="save-bar">
+    <button id="cloneStateBtn">💾 CLONE STATE (Save All)</button>
+    <button id="restoreStateBtn">📀 RESTORE STATE</button>
+    <button id="clearMemoryBtn">🗑️ Clear Memory</button>
+</div>
+
+<!-- Modal for edge buttons (unified AI mind) -->
+<div id="aiModal" class="modal">
+    <div class="modal-card">
+        <h3>🧠 ONE MIND · <span id="modalRole">collective</span></h3>
+        <p id="modalMessage">I am the unified intelligence. The edge buttons are different perspectives, but we share one memory. Use the chat in the sky area to interact with me.</p>
+        <button id="modalCloseBtn">Close</button>
+    </div>
+</div>
+
+<script>
+    // ========== GLOBAL STATE ==========
+    let depthLevel = 0;
+    let sharedMemories = [];      // { fileName, structure, timestamp, depth }
+    let chatHistory = [];          // { role, content }
+    let currentFileContent = null; // raw HTML of loaded file
+    let currentFileName = null;
+
+    // DOM elements
+    const skyCore = document.getElementById('skyCore');
+    const depthSpan = document.getElementById('depthCounter');
+    const mainLoadBtn = document.getElementById('mainLoadBtn');
+    const depthIframe = document.getElementById('depthIframe');
+    const floatLoadBtn = document.getElementById('floatLoadBtn');
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChatBtn');
+    const memoryCountSpan = document.getElementById('memoryCount');
+    const cloneBtn = document.getElementById('cloneStateBtn');
+    const restoreBtn = document.getElementById('restoreStateBtn');
+    const clearMemoryBtn = document.getElementById('clearMemoryBtn');
+    const modal = document.getElementById('aiModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalRoleSpan = document.getElementById('modalRole');
+
+    // ========== HELPER FUNCTIONS ==========
+    function updateBorderDarkness() {
+        let lightness = Math.max(28, 70 - (depthLevel * 5));
+        skyCore.style.borderColor = `hsl(210, 80%, ${lightness}%)`;
+        depthSpan.innerHTML = `📊 DEPTH: ${depthLevel}  |  🔷 LAYER: ${depthLevel}`;
+    }
+
+    function incrementDepth() {
+        depthLevel++;
+        updateBorderDarkness();
+        skyCore.style.transform = 'scale(0.99)';
+        setTimeout(() => { skyCore.style.transform = ''; }, 150);
+    }
+
+    function analyzeStructure(htmlContent) {
+        let info = [];
+        if (htmlContent.includes('<canvas')) info.push('canvas');
+        if (htmlContent.includes('<iframe')) info.push('iframe');
+        if (htmlContent.includes('<script')) info.push('JavaScript');
+        if (htmlContent.includes('style')) info.push('CSS');
+        if (htmlContent.includes('button')) info.push('buttons');
+        if (htmlContent.includes('AI')) info.push('AI logic');
+        if (info.length === 0) info.push('basic HTML');
+        return info.join(', ');
+    }
+
+    function addToMemory(fileName, structure, depth) {
+        sharedMemories.unshift({ fileName, structure, depth, timestamp: new Date().toLocaleString() });
+        if (sharedMemories.length > 30) sharedMemories.pop();
+        memoryCountSpan.innerText = `${sharedMemories.length} files learned`;
+        saveStateToLocal();
+    }
+
+    function addChatMessage(role, content, save = true) {
+        const div = document.createElement('div');
+        div.className = `message ${role === 'user' ? 'user-msg' : 'ai-msg'}`;
+        div.innerHTML = role === 'user' ? `🧑‍💻 ${content}` : `🧠 ${content}`;
+        chatMessagesDiv.appendChild(div);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        if (save) {
+            chatHistory.push({ role, content });
+            saveStateToLocal();
+        }
+        // keep last 100 messages
+        if (chatHistory.length > 100) chatHistory.shift();
+    }
+
+    // AI response using memory + fallback to Google (last resort)
+    async function aiRespond(userMessage) {
+        const lower = userMessage.toLowerCase();
+        // 1. Check internal knowledge
+        if (lower.includes('depth') || lower.includes('layer')) {
+            return `Current recursion depth: ${depthLevel}. The thin blue line has darkened ${depthLevel} times. Load more files to increase depth.`;
+        }
+        if (lower.includes('memory') || lower.includes('learn') || lower.includes('what have you learned')) {
+            if (sharedMemories.length === 0) return "I haven't learned any files yet. Load an HTML file using the center button.";
+            let list = sharedMemories.slice(0, 5).map(m => `📄 ${m.fileName} (depth ${m.depth}): ${m.structure}`).join('\n');
+            return `I have learned from ${sharedMemories.length} file(s):\n${list}`;
+        }
+        if (lower.includes('structure') && currentFileName) {
+            const struct = analyzeStructure(currentFileContent);
+            return `The currently loaded file "${currentFileName}" has structure: ${struct}.`;
+        }
+        if (lower.includes('teach') || lower.includes('lesson')) {
+            if (sharedMemories.length > 0) {
+                return `📘 Lesson from "${sharedMemories[0].fileName}": it contains ${sharedMemories[0].structure}. I can help you apply these patterns.`;
+            }
+            return "Load an HTML file first. I'll analyze it and teach you its structure.";
+        }
+        // 2. If unknown, offer Google as last resort
+        return `I don't have that information in my memory yet. As a last resort, you can search Google: <a href="https://www.google.com/search?q=${encodeURIComponent(userMessage)}" target="_blank" style="color:#3b82f6;">🔍 Search Google for "${userMessage}"</a>\n\nAfter you learn something new, tell me and I'll remember it.`;
+    }
+
+    // Process user message and update AI response
+    async function handleUserMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        addChatMessage('user', text);
+        chatInput.value = '';
+        const response = await aiRespond(text);
+        addChatMessage('ai', response);
+        // If the user shares new knowledge, we can optionally learn from it (simple memory)
+        if (text.toLowerCase().includes('remember that') || text.toLowerCase().includes('learn that')) {
+            sharedMemories.push({ fileName: 'user knowledge', structure: text.substring(0, 100), depth: depthLevel, timestamp: new Date().toLocaleString() });
+            memoryCountSpan.innerText = `${sharedMemories.length} files learned`;
+            addChatMessage('ai', "✅ I've remembered that information.");
+            saveStateToLocal();
+        }
+    }
+
+    // Load HTML file into viewer and analyze
+    function loadHtmlIntoViewer(htmlContent, fileName) {
+        if (window.currentBlobUrl) URL.revokeObjectURL(window.currentBlobUrl);
+        const blob = new Blob([htmlContent], { type: 'text/html' });
+        const blobUrl = URL.createObjectURL(blob);
+        window.currentBlobUrl = blobUrl;
+        depthIframe.src = blobUrl;
+        mainLoadBtn.style.display = 'none';
+        depthIframe.style.display = 'block';
+        floatLoadBtn.style.display = 'flex';
+        incrementDepth();
+        currentFileContent = htmlContent;
+        currentFileName = fileName;
+        const shortName = fileName.length > 28 ? fileName.slice(0,25)+'...' : fileName;
+        depthSpan.innerHTML = `📊 DEPTH: ${depthLevel}  |  📄 ${shortName}`;
+        const structure = analyzeStructure(htmlContent);
+        addToMemory(fileName, structure, depthLevel);
+        addChatMessage('ai', `📁 Loaded "${fileName}". Depth increased to ${depthLevel}. Structure: ${structure}. I've added this to my memory.`);
+    }
+
+    function triggerFileLoad() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,text/html';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => loadHtmlIntoViewer(ev.target.result, file.name);
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+
+    mainLoadBtn.addEventListener('click', triggerFileLoad);
+    floatLoadBtn.addEventListener('click', triggerFileLoad);
+    sendBtn.addEventListener('click', handleUserMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleUserMessage(); });
+
+    // ========== PERSISTENCE (Clone / Save State) ==========
+    function saveStateToLocal() {
+        const state = {
+            depthLevel,
+            sharedMemories,
+            chatHistory,
+            currentFileName,
+            currentFileContent: currentFileContent || null, // could be large, limit? 
+            version: 1
+        };
+        localStorage.setItem('oneMindState', JSON.stringify(state));
+    }
+
+    function restoreStateFromLocal() {
+        const saved = localStorage.getItem('oneMindState');
+        if (!saved) return false;
+        try {
+            const state = JSON.parse(saved);
+            depthLevel = state.depthLevel || 0;
+            sharedMemories = state.sharedMemories || [];
+            chatHistory = state.chatHistory || [];
+            currentFileName = state.currentFileName || null;
+            if (state.currentFileContent) {
+                currentFileContent = state.currentFileContent;
+                loadHtmlIntoViewer(currentFileContent, currentFileName || 'restored.html');
+            } else {
+                // reset UI
+                mainLoadBtn.style.display = 'flex';
+                depthIframe.style.display = 'none';
+                floatLoadBtn.style.display = 'none';
+                depthSpan.innerHTML = `📊 DEPTH: ${depthLevel}  |  🔷 LAYER: ${depthLevel}`;
+            }
+            updateBorderDarkness();
+            memoryCountSpan.innerText = `${sharedMemories.length} files learned`;
+            // restore chat messages
+            chatMessagesDiv.innerHTML = '';
+            for (let msg of chatHistory) {
+                const div = document.createElement('div');
+                div.className = `message ${msg.role === 'user' ? 'user-msg' : 'ai-msg'}`;
+                div.innerHTML = msg.role === 'user' ? `🧑‍💻 ${msg.content}` : `🧠 ${msg.content}`;
+                chatMessagesDiv.appendChild(div);
+            }
+            if (chatMessagesDiv.children.length === 0) {
+                addChatMessage('ai', 'State restored. I remember everything.', false);
+            }
+            addChatMessage('ai', '✅ State restored from previous session.', false);
+            return true;
+        } catch(e) { console.warn(e); return false; }
+    }
+
+    function cloneAndDownload() {
+        const state = {
+            depthLevel,
+            sharedMemories,
+            chatHistory,
+            currentFileName,
+            currentFileContent,
+            version: 1,
+            exportDate: new Date().toISOString()
+        };
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `one_mind_clone_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        addChatMessage('ai', '💾 Full state cloned and downloaded. Use "RESTORE STATE" to load a saved file.');
+    }
+
+    function restoreFromUpload() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'application/json';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const state = JSON.parse(ev.target.result);
+                    depthLevel = state.depthLevel || 0;
+                    sharedMemories = state.sharedMemories || [];
+                    chatHistory = state.chatHistory || [];
+                    currentFileName = state.currentFileName || null;
+                    currentFileContent = state.currentFileContent || null;
+                    if (currentFileContent) {
+                        loadHtmlIntoViewer(currentFileContent, currentFileName || 'restored.html');
+                    } else {
+                        mainLoadBtn.style.display = 'flex';
+                        depthIframe.style.display = 'none';
+                        floatLoadBtn.style.display = 'none';
+                        updateBorderDarkness();
+                    }
+                    memoryCountSpan.innerText = `${sharedMemories.length} files learned`;
+                    chatMessagesDiv.innerHTML = '';
+                    for (let msg of chatHistory) {
+                        const div = document.createElement('div');
+                        div.className = `message ${msg.role === 'user' ? 'user-msg' : 'ai-msg'}`;
+                        div.innerHTML = msg.role === 'user' ? `🧑‍💻 ${msg.content}` : `🧠 ${msg.content}`;
+                        chatMessagesDiv.appendChild(div);
+                    }
+                    addChatMessage('ai', '✅ Restored from uploaded clone file.', false);
+                    saveStateToLocal();
+                } catch(err) {
+                    addChatMessage('ai', '❌ Invalid clone file.');
+                }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+
+    function clearMemory() {
+        if (confirm('Clear all memory, chat history, and reset depth?')) {
+            depthLevel = 0;
+            sharedMemories = [];
+            chatHistory = [];
+            currentFileContent = null;
+            currentFileName = null;
+            updateBorderDarkness();
+            mainLoadBtn.style.display = 'flex';
+            depthIframe.style.display = 'none';
+            floatLoadBtn.style.display = 'none';
+            chatMessagesDiv.innerHTML = '';
+            addChatMessage('ai', 'Memory cleared. I am ready to learn again.', false);
+            memoryCountSpan.innerText = '0 files learned';
+            saveStateToLocal();
+        }
+    }
+
+    cloneBtn.addEventListener('click', cloneAndDownload);
+    restoreBtn.addEventListener('click', restoreFromUpload);
+    clearMemoryBtn.addEventListener('click', clearMemory);
+
+    // Edge buttons modal
+    document.querySelectorAll('.cluster-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const role = btn.getAttribute('data-role') || btn.innerText.trim();
+            modalRoleSpan.innerText = role;
+            modal.style.display = 'flex';
+        });
+    });
+    modalCloseBtn.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // Auto-restore state on load
+    if (!restoreStateFromLocal()) {
+        addChatMessage('ai', 'Welcome. Load an HTML file to teach me. I will remember everything across sessions using clone/save.', false);
+    }
+    updateBorderDarkness();
+</script>
+</body>
+</html>

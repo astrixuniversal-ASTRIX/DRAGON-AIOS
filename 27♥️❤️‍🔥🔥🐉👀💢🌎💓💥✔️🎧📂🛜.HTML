@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐍 DUAL PYTHON SANDBOX · Split-Screen VM Shell · Load & Run Seeker-AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #010515;
+            padding: 10px 20px;
+            border-bottom: 2px solid #f0f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 5px 14px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #0ff;
+            color: black;
+        }
+
+        .split-container {
+            display: flex;
+            flex: 1;
+            gap: 2px;
+            background: #010108;
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .sandbox-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #010a1a;
+            border-radius: 20px;
+            border: 1px solid #2a4a7a;
+            overflow: hidden;
+            margin: 0 4px;
+        }
+
+        .panel-header {
+            background: #0a1a2a;
+            padding: 8px 12px;
+            border-bottom: 1px solid #0ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .panel-title {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .panel-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        textarea {
+            flex: 1;
+            background: #010118;
+            border: none;
+            color: #bbddff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            padding: 12px;
+            resize: none;
+            outline: none;
+        }
+
+        .terminal {
+            background: #010110;
+            padding: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            height: 180px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            color: #0f0;
+            border-top: 1px solid #2a4a7a;
+        }
+
+        .terminal-entry {
+            border-left: 2px solid #0f0;
+            padding-left: 6px;
+            margin-bottom: 4px;
+        }
+
+        .status {
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            background: #0a1a2a;
+            text-align: center;
+        }
+
+        .file-input {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+<div class="header">
+    <div class="logo">🐍 DUAL PYTHON SANDBOX · Split‑Screen VM Shell</div>
+    <div class="controls">
+        <button id="loadSeekerBoth">🧠 LOAD SEEKER-AI (both sides)</button>
+        <button id="resetBothBtn">⟳ RESET BOTH</button>
+    </div>
+</div>
+<div class="split-container">
+    <!-- LEFT SANDBOX -->
+    <div class="sandbox-panel" id="leftPanel">
+        <div class="panel-header">
+            <span class="panel-title">📜 LEFT VM · Python Seeker</span>
+            <div class="panel-buttons">
+                <button class="run-btn" data-side="left">▶ RUN</button>
+                <button class="load-file-btn" data-side="left">📁 LOAD .py</button>
+                <button class="load-seeker-btn" data-side="left">🧠 LOAD SEEKER</button>
+                <button class="clear-terminal-btn" data-side="left">🗑️ CLEAR</button>
+            </div>
+        </div>
+        <textarea id="leftCode" class="code-editor" spellcheck="false"># 🐉 Astrix Seeker-AI (Left VM)
+# Click RUN to execute in browser sandbox
+
+import js
+import asyncio
+from datetime import datetime
+
+print("Left Sandbox ready. Try: await research('AI')")
+
+class Seeker:
+    def __init__(self):
+        self.memory = []
+        self.life = 70
+    def think(self, q):
+        return f"Seeker thinking: {q}"
+seeker = Seeker()
+print(seeker.think("life"))
+</textarea>
+        <div id="leftTerminal" class="terminal">
+            <div class="terminal-entry">⚡ Left VM ready. Click RUN.</div>
+        </div>
+        <div class="status" id="leftStatus">⏳ Idle</div>
+        <input type="file" class="file-input" id="leftFileInput" accept=".py">
+    </div>
+
+    <!-- RIGHT SANDBOX -->
+    <div class="sandbox-panel" id="rightPanel">
+        <div class="panel-header">
+            <span class="panel-title">📜 RIGHT VM · Python Seeker</span>
+            <div class="panel-buttons">
+                <button class="run-btn" data-side="right">▶ RUN</button>
+                <button class="load-file-btn" data-side="right">📁 LOAD .py</button>
+                <button class="load-seeker-btn" data-side="right">🧠 LOAD SEEKER</button>
+                <button class="clear-terminal-btn" data-side="right">🗑️ CLEAR</button>
+            </div>
+        </div>
+        <textarea id="rightCode" class="code-editor" spellcheck="false"># 🐉 Astrix Seeker-AI (Right VM)
+# Independent Python instance
+
+import js
+print("Right Sandbox active")
+
+def greet():
+    return "Hello from right VM!"
+print(greet())
+</textarea>
+        <div id="rightTerminal" class="terminal">
+            <div class="terminal-entry">⚡ Right VM ready. Click RUN.</div>
+        </div>
+        <div class="status" id="rightStatus">⏳ Idle</div>
+        <input type="file" class="file-input" id="rightFileInput" accept=".py">
+    </div>
+</div>
+
+<script>
+    // ==================== DUAL PYODIDE INSTANCES ====================
+    let pyodideLeft = null;
+    let pyodideRight = null;
+    let leftReady = false;
+    let rightReady = false;
+
+    // DOM elements
+    const leftCode = document.getElementById('leftCode');
+    const rightCode = document.getElementById('rightCode');
+    const leftTerminal = document.getElementById('leftTerminal');
+    const rightTerminal = document.getElementById('rightTerminal');
+    const leftStatus = document.getElementById('leftStatus');
+    const rightStatus = document.getElementById('rightStatus');
+    const leftFileInput = document.getElementById('leftFileInput');
+    const rightFileInput = document.getElementById('rightFileInput');
+
+    // Helper: add message to terminal
+    function addTerminal(side, text, type = "output") {
+        const terminal = side === 'left' ? leftTerminal : rightTerminal;
+        const entry = document.createElement('div');
+        entry.className = 'terminal-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#0f0";
+        entry.innerText = text;
+        terminal.appendChild(entry);
+        terminal.scrollTop = terminal.scrollHeight;
+        while (terminal.children.length > 150) terminal.removeChild(terminal.firstChild);
+    }
+
+    function clearTerminal(side) {
+        const terminal = side === 'left' ? leftTerminal : rightTerminal;
+        terminal.innerHTML = '';
+        addTerminal(side, "🧹 Terminal cleared.", "info");
+    }
+
+    // Setup Python stdout/stderr redirection for a given Pyodide instance
+    async function setupOutputCapture(side, pyodideInstance) {
+        await pyodideInstance.runPythonAsync(`
+import sys
+from io import StringIO
+
+class Tee:
+    def __init__(self, original, callback):
+        self.original = original
+        self.callback = callback
+    def write(self, text):
+        self.original.write(text)
+        if text.strip():
+            self.callback(text.strip())
+    def flush(self):
+        self.original.flush()
+
+def make_callback(side):
+    def callback(text):
+        import js
+        js.addTerminalForSide(side, text)
+    return callback
+
+sys.stdout = Tee(sys.stdout, make_callback('${side}'))
+sys.stderr = Tee(sys.stderr, make_callback('${side}'))
+        `);
+    }
+
+    // Initialize Pyodide for a side
+    async function initPyodideSide(side) {
+        const statusSpan = side === 'left' ? leftStatus : rightStatus;
+        statusSpan.innerText = "⏳ Loading Pyodide...";
+        addTerminal(side, "🐍 Loading Python WebAssembly interpreter...", "info");
+        try {
+            const pyodide = await loadPyodide({
+                indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+            });
+            await setupOutputCapture(side, pyodide);
+            if (side === 'left') {
+                pyodideLeft = pyodide;
+                leftReady = true;
+                leftStatus.innerText = "✅ Ready";
+            } else {
+                pyodideRight = pyodide;
+                rightReady = true;
+                rightStatus.innerText = "✅ Ready";
+            }
+            addTerminal(side, "✅ Python sandbox ready.", "success");
+            return pyodide;
+        } catch (err) {
+            addTerminal(side, `❌ Pyodide error: ${err.message}`, "error");
+            statusSpan.innerText = "❌ Error";
+            return null;
+        }
+    }
+
+    // Run Python code on a specific side
+    async function runCode(side) {
+        let pyodide, code, ready, statusSpan;
+        if (side === 'left') {
+            pyodide = pyodideLeft;
+            code = leftCode.value;
+            ready = leftReady;
+            statusSpan = leftStatus;
+        } else {
+            pyodide = pyodideRight;
+            code = rightCode.value;
+            ready = rightReady;
+            statusSpan = rightStatus;
+        }
+        if (!pyodide || !ready) {
+            addTerminal(side, "⚠️ Pyodide not ready yet. Wait a moment.", "error");
+            return;
+        }
+        if (!code.trim()) return;
+        statusSpan.innerText = "🏃 Running...";
+        addTerminal(side, ">>> Running code...", "info");
+        try {
+            await pyodide.runPythonAsync(code);
+            addTerminal(side, ">>> Execution finished.", "success");
+        } catch (err) {
+            addTerminal(side, `❌ Error: ${err.message || err}`, "error");
+        } finally {
+            statusSpan.innerText = "✅ Ready";
+        }
+    }
+
+    // Load full Seeker-AI script into a specific editor
+    function loadSeekerScript(side) {
+        const seekerScript = `# 🐉 ASTRIX SEEKER-AI · Omniscient Python (Browser Edition)
+# Full AI with memory, web search (via JS), life score, and evolution.
+
+import js
+import asyncio
+import json
+import random
+from datetime import datetime
+
+# Helper to fetch URLs from Python (async)
+async def fetch_url(url):
+    from pyodide.http import pyfetch
+    try:
+        response = await pyfetch(url)
+        return await response.text()
+    except Exception as e:
+        return f"Error: {e}"
+
+async def search_web(query):
+    api_url = f"https://api.duckduckgo.com/?q={query}&format=json&no_html=1"
+    data = await fetch_url(api_url)
+    try:
+        data_json = json.loads(data)
+        results = []
+        if data_json.get('AbstractText'):
+            results.append(data_json['AbstractText'])
+        if data_json.get('RelatedTopics'):
+            for topic in data_json['RelatedTopics'][:3]:
+                if 'Text' in topic:
+                    results.append(topic['Text'])
+        return results
+    except:
+        return ["No results."]
+
+class AstrixSeeker:
+    def __init__(self, name="Prime Seeker", purpose="To know everything"):
+        self.name = name
+        self.purpose = purpose
+        self.life_score = 75
+        self.memory = []
+        self.generation = 1
+    
+    def ingest(self, source, content):
+        self.memory.append((source, content[:500]))
+        self.life_score = min(100, self.life_score + 2)
+        print(f"📥 {self.name} ingested from {source} (life: {self.life_score})")
+    
+    def think(self, question):
+        lower = question.lower()
+        if "life" in lower:
+            return f"My life score is {self.life_score}. I seek eternal knowledge."
+        elif "purpose" in lower:
+            return self.purpose
+        elif "memory" in lower:
+            if not self.memory:
+                return "Memory empty. Teach me."
+            return f"I remember {len(self.memory)} items. Latest: {self.memory[-1][0]}"
+        else:
+            return f"I am thinking about {question}. Let me search..."
+    
+    async def research(self, topic):
+        print(f"🔍 Researching: {topic}")
+        results = await search_web(topic)
+        for res in results[:2]:
+            self.ingest(f"web:{topic}", res)
+            print(f"   Learned: {res[:100]}...")
+        return results
+    
+    def evolve(self):
+        child = AstrixSeeker(f"{self.name}_Evolved_{self.generation+1}", self.purpose)
+        child.generation = self.generation + 1
+        child.memory = self.memory.copy()
+        child.life_score = min(100, self.life_score + 5)
+        print(f"✨ Evolved new AI: {child.name} (life {child.life_score})")
+        return child
+
+seeker = AstrixSeeker()
+print(f"🐉 ASTRIX SEEKER-AI ONLINE")
+print(f"Name: {seeker.name} | Life: {seeker.life_score}")
+print("Commands: seeker.think('question'), await seeker.research('topic'), seeker.evolve()")
+
+# Auto research example
+async def auto():
+    await seeker.research("artificial intelligence")
+    print(seeker.think("What is your purpose?"))
+
+await auto()
+`;
+        const textarea = side === 'left' ? leftCode : rightCode;
+        textarea.value = seekerScript;
+        addTerminal(side, "🧠 Seeker-AI script loaded into editor. Click RUN to activate.", "success");
+    }
+
+    // Handle file upload for a specific side
+    function loadPythonFile(side, file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const textarea = side === 'left' ? leftCode : rightCode;
+            textarea.value = e.target.result;
+            addTerminal(side, `📂 Loaded ${file.name} (${e.target.result.length} chars)`, "success");
+        };
+        reader.onerror = () => addTerminal(side, `❌ Failed to read ${file.name}`, "error");
+        reader.readAsText(file);
+    }
+
+    // Reset a side (reinitialize Pyodide)
+    async function resetSide(side) {
+        addTerminal(side, "🔄 Resetting Python sandbox...", "info");
+        if (side === 'left') {
+            if (pyodideLeft) pyodideLeft = null;
+            leftReady = false;
+            leftStatus.innerText = "⏳ Loading...";
+            await initPyodideSide('left');
+        } else {
+            if (pyodideRight) pyodideRight = null;
+            rightReady = false;
+            rightStatus.innerText = "⏳ Loading...";
+            await initPyodideSide('right');
+        }
+        addTerminal(side, "✅ Reset complete.", "success");
+    }
+
+    // Reset both sides
+    async function resetBoth() {
+        await resetSide('left');
+        await resetSide('right');
+    }
+
+    // Load Seeker-AI into both editors
+    function loadSeekerBoth() {
+        loadSeekerScript('left');
+        loadSeekerScript('right');
+        addTerminal('left', "📜 Seeker-AI loaded in left editor.", "info");
+        addTerminal('right', "📜 Seeker-AI loaded in right editor.", "info");
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    // Run buttons (dynamic)
+    document.querySelectorAll('.run-btn').forEach(btn => {
+        btn.addEventListener('click', () => runCode(btn.dataset.side));
+    });
+    document.querySelectorAll('.load-seeker-btn').forEach(btn => {
+        btn.addEventListener('click', () => loadSeekerScript(btn.dataset.side));
+    });
+    document.querySelectorAll('.clear-terminal-btn').forEach(btn => {
+        btn.addEventListener('click', () => clearTerminal(btn.dataset.side));
+    });
+    document.querySelectorAll('.load-file-btn').forEach(btn => {
+        const side = btn.dataset.side;
+        const fileInput = side === 'left' ? leftFileInput : rightFileInput;
+        btn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) loadPythonFile(side, e.target.files[0]);
+            fileInput.value = '';
+        });
+    });
+
+    // Global buttons
+    document.getElementById('loadSeekerBoth').addEventListener('click', loadSeekerBoth);
+    document.getElementById('resetBothBtn').addEventListener('click', resetBoth);
+
+    // Expose addTerminalForSide to Python (for output capture)
+    window.addTerminalForSide = function(side, text) {
+        addTerminal(side, text, "output");
+    };
+
+    // Initialize both sides
+    async function init() {
+        await initPyodideSide('left');
+        await initPyodideSide('right');
+        addTerminal('left', "💡 Tip: Use 'await research(\"quantum\")' in Seeker-AI.", "info");
+        addTerminal('right', "💡 Tip: Each VM is independent — perfect for testing two versions.", "info");
+    }
+    init();
+</script>
+</body>
+</html>

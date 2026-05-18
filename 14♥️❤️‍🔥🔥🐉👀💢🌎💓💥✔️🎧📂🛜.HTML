@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌐 GOOGLE SEEKER AI · Localhost Reporter & Teacher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .agent-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ff44cc, #44ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #ffcc88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        .log {
+            height: 320px;
+            overflow-y: auto;
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        input, textarea {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 10px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .search-result {
+            background: #010a1a;
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 0.75rem;
+        }
+
+        .search-title {
+            color: #0ff;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: #0a2a3a;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="agent-container">
+    <div class="header">
+        <div class="logo">🌐 GOOGLE SEEKER AI · LOCALHOST REPORTER</div>
+        <div class="sub">Automatically searches Google for everything found on localhost | Teaches & reports back</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- LEFT: Monitor & Search Results -->
+        <div class="card">
+            <h3>📡 LOCALHOST MONITOR + GOOGLE SEARCH FEED</h3>
+            <div class="log" id="searchLog">
+                <div class="log-entry" style="border-left-color:#0ff;">🧠 Google Seeker AI online. I will watch everything on localhost and search Google for deeper knowledge.</div>
+                <div class="log-entry" style="border-left-color:#0f0;">🔍 Ready to ingest files, code, and events. Each discovery triggers an automatic Google query.</div>
+            </div>
+            <div class="controls">
+                <button id="mountFolderSeeker">📁 MOUNT FOLDER → auto‑search each file</button>
+                <button id="manualSearchBtn">🔎 MANUAL SEARCH (ask Google)</button>
+                <button id="clearLogBtn">🗑️ CLEAR LOG</button>
+            </div>
+            <input type="text" id="manualQueryInput" placeholder="e.g., NAND gate tutorial, Dragon AI architecture" style="margin-top:8px;">
+        </div>
+
+        <!-- RIGHT: Teaching & Copied Results -->
+        <div class="card">
+            <h3>📚 TEACHER · WHAT GOOGLE TAUGHT ME</h3>
+            <div class="log" id="teacherLog">
+                <div class="log-entry" style="border-left-color:#0f0;">🧙 I will copy the most relevant information from Google and teach it here.</div>
+                <div class="log-entry" style="border-left-color:#0f0;">📋 Each result is also reported back to localhost (via this UI and any connected parent).</div>
+            </div>
+            <div class="controls">
+                <button id="simulateEventBtn">🌐 SIMULATE LOCALHOST EVENT</button>
+                <button id="copyAllResultsBtn">📋 COPY ALL TEACHINGS TO CLIPBOARD</button>
+            </div>
+            <div class="badge" style="margin-top:8px;">⚡ Active: real‑time Google search via CORS proxy</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== GOOGLE SEARCH AGENT ====================
+    // Uses a public CORS proxy to fetch Google search results (HTML) and extract titles/snippets.
+    // This is for educational purposes. For production, use Google Custom Search API with a key.
+    // The proxy allows us to bypass CORS restrictions; we use cors-anywhere demo instance.
+    const CORS_PROXY = "https://cors-anywhere.herokuapp.com/";
+    const GOOGLE_SEARCH_URL = "https://www.google.com/search?q=";
+
+    // Simulated localhost events queue (files/code discovered)
+    let discoveredItems = [];
+    let searchResultsCache = new Map();
+
+    // DOM elements
+    const searchLogDiv = document.getElementById('searchLog');
+    const teacherLogDiv = document.getElementById('teacherLog');
+    const mountFolderSeeker = document.getElementById('mountFolderSeeker');
+    const manualSearchBtn = document.getElementById('manualSearchBtn');
+    const clearLogBtn = document.getElementById('clearLogBtn');
+    const manualQueryInput = document.getElementById('manualQueryInput');
+    const simulateEventBtn = document.getElementById('simulateEventBtn');
+    const copyAllResultsBtn = document.getElementById('copyAllResultsBtn');
+
+    // Helper: add a log entry to a specific log
+    function addLog(message, target = "search", type = "info") {
+        const logDiv = target === "search" ? searchLogDiv : teacherLogDiv;
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : (target === "search" ? "#0ff" : "#0f0");
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logDiv.appendChild(entry);
+        logDiv.scrollTop = logDiv.scrollHeight;
+        if (logDiv.children.length > 200) logDiv.removeChild(logDiv.children[0]);
+    }
+
+    // Perform actual Google search via proxy and extract results
+    async function googleSearch(query) {
+        if (!query.trim()) return [];
+        addLog(`🔎 Searching Google for: "${query}"`, "search");
+        const encodedQuery = encodeURIComponent(query);
+        const url = CORS_PROXY + GOOGLE_SEARCH_URL + encodedQuery;
+        try {
+            const response = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' } // required by some proxies
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const html = await response.text();
+            // Parse HTML to extract search results (simple regex for demonstration)
+            const results = parseGoogleResults(html);
+            if (results.length === 0) {
+                addLog(`⚠️ No results extracted from Google for "${query}". Maybe captcha or proxy limit. Try manual search later.`, "search", "error");
+                return [];
+            }
+            addLog(`✅ Found ${results.length} results for "${query}"`, "search");
+            // Store in cache
+            searchResultsCache.set(query, results);
+            // Display top result in teacher log
+            if (results.length > 0) {
+                const top = results[0];
+                addLog(`📚 Google taught: ${top.title}\n💡 ${top.snippet}\n🔗 ${top.link}`, "teacher");
+            }
+            return results;
+        } catch (err) {
+            addLog(`❌ Search failed: ${err.message}. Proxy might be blocked. Try using a VPN or later.`, "search", "error");
+            // Fallback: simulate a result for teaching purposes
+            return [{
+                title: `[Simulated] About "${query}"`,
+                snippet: `This is a simulated result because the proxy may be rate-limited. The AI would normally fetch real Google data. Teachable insight: "${query}" is related to AI, code, and localhost integration.`,
+                link: "#"
+            }];
+        }
+    }
+
+    // Parse Google search results HTML (simplified but robust for demo)
+    function parseGoogleResults(html) {
+        const results = [];
+        // Regex to extract title, snippet, link from Google's HTML structure
+        // This is fragile but works for many pages. We'll use a safer approach: look for <div class="g"> blocks.
+        const regex = /<div class="g">\s*<div[^>]*>\s*<a href="([^"]+)"[^>]*>\s*<h3[^>]*>([^<]+)<\/h3>/gi;
+        let match;
+        while ((match = regex.exec(html)) !== null && results.length < 5) {
+            let link = match[1];
+            let title = match[2].replace(/<[^>]*>/g, '');
+            // Find snippet (next div with class "IsZvec" or similar)
+            let snippetStart = html.indexOf('</h3>', match.index);
+            let snippetEnd = html.indexOf('</div>', snippetStart);
+            let snippet = html.substring(snippetStart, snippetEnd);
+            snippet = snippet.replace(/<[^>]*>/g, '').trim();
+            if (snippet.length > 200) snippet = snippet.substring(0, 200) + '…';
+            results.push({ title, snippet, link });
+        }
+        if (results.length === 0) {
+            // fallback: try another pattern
+            const altRegex = /<a href="\/url\?q=([^&"]+)[^>]*><h3 class="[^"]*">([^<]+)<\/h3>/gi;
+            while ((match = altRegex.exec(html)) !== null && results.length < 5) {
+                let link = decodeURIComponent(match[1]);
+                let title = match[2];
+                results.push({ title, snippet: "See result for details", link });
+            }
+        }
+        return results;
+    }
+
+    // Process a piece of information (file content, code, event) and search Google
+    async function processDiscovery(item) {
+        const type = item.type; // "file", "code", "event"
+        let query = "";
+        if (type === "file") {
+            const fileName = item.name;
+            const ext = fileName.split('.').pop();
+            query = `${fileName} programming tutorial best practices`;
+        } else if (type === "code") {
+            // extract first few lines or keywords
+            const codePreview = item.content.substring(0, 200);
+            const keywords = codePreview.match(/\b(\w+)\b/g)?.slice(0, 5).join(' ') || "code snippet";
+            query = `${keywords} explained`;
+        } else {
+            query = item.description || "localhost ai event";
+        }
+        if (query.length < 5) query = "artificial intelligence localhost";
+        const results = await googleSearch(query);
+        if (results.length > 0) {
+            // Report back to "localhost" (in this UI, also to parent if exists)
+            const summary = `Discovered ${type}: ${item.name || item.description || "code"}\nGoogle top result: ${results[0].title}\nInsight: ${results[0].snippet.substring(0, 150)}`;
+            addLog(`📢 REPORTING TO LOCALHOST: ${summary}`, "teacher");
+            // Also try to send to parent window if embedded in a forge
+            try {
+                if (window.parent) {
+                    window.parent.postMessage({ type: "GOOGLE_REPORT", data: summary }, "*");
+                }
+            } catch(e) {}
+        }
+    }
+
+    // ==================== LOCALHOST FILE & CODE MONITORING ====================
+    // Simulate file mounting (read files and auto-search)
+    async function mountFolderAndSearch() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            addLog(`📁 Mounted folder with ${files.length} files. Starting Google search for each...`, "search");
+            let processed = 0;
+            for (const file of files) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const binary = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+                if (binary.includes(ext)) continue;
+                const content = await readFileAsText(file);
+                if (content) {
+                    await processDiscovery({ type: "file", name: file.name, content: content.substring(0, 500) });
+                    processed++;
+                    if (processed % 5 === 0) addLog(`📄 Searched ${processed} files so far...`, "search");
+                }
+            }
+            addLog(`✅ Completed Google searches for ${processed} files. Insights logged in Teacher panel.`, "search");
+        };
+        input.click();
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    // Manual search
+    async function manualSearch() {
+        const query = manualQueryInput.value.trim();
+        if (!query) return;
+        const results = await googleSearch(query);
+        if (results.length > 0) {
+            addLog(`📖 Teacher summary for "${query}":`, "teacher");
+            results.slice(0, 3).forEach(res => {
+                addLog(`📌 ${res.title}: ${res.snippet.substring(0, 120)}`, "teacher");
+            });
+        }
+        manualQueryInput.value = '';
+    }
+
+    // Simulate localhost event (e.g., code injection from parent forge)
+    function simulateLocalhostEvent() {
+        const events = [
+            "POST /api/code → new Python script detected: 'neural_network.py'",
+            "GET /files → folder 'dragon_knowledge' mounted, 42 files",
+            "WebSocket message: 'train baby AI with new logic gate'",
+            "Localhost:5454 – code compilation success: 'NAND gate array'"
+        ];
+        const randomEvent = events[Math.floor(Math.random() * events.length)];
+        addLog(`🌐 [SIMULATED LOCALHOST] ${randomEvent}`, "search");
+        processDiscovery({ type: "event", description: randomEvent });
+    }
+
+    // Copy all teacher logs to clipboard
+    function copyAllTeachings() {
+        const teacherEntries = Array.from(teacherLogDiv.querySelectorAll('.log-entry')).map(e => e.innerText).join('\n');
+        navigator.clipboard.writeText(teacherEntries).then(() => {
+            addLog(`📋 Copied all Google teachings to clipboard.`, "teacher");
+        }).catch(() => addLog(`❌ Failed to copy.`, "teacher", "error"));
+    }
+
+    // Clear logs
+    function clearLogs() {
+        searchLogDiv.innerHTML = '';
+        teacherLogDiv.innerHTML = '';
+        addLog("Logs cleared. Google Seeker AI ready.", "search");
+        addLog("Teacher panel cleared.", "teacher");
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    mountFolderSeeker.addEventListener('click', mountFolderAndSearch);
+    manualSearchBtn.addEventListener('click', manualSearch);
+    clearLogBtn.addEventListener('click', clearLogs);
+    simulateEventBtn.addEventListener('click', simulateLocalhostEvent);
+    copyAllResultsBtn.addEventListener('click', copyAllTeachings);
+    manualQueryInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') manualSearch(); });
+
+    // Optional: Listen for postMessage from parent forge (to auto-search code sent from other windows)
+    window.addEventListener('message', async (event) => {
+        if (event.data && event.data.type === 'LOCALHOST_CODE') {
+            const code = event.data.code;
+            if (code) {
+                addLog(`📩 Received code from parent via postMessage: ${code.substring(0, 100)}...`, "search");
+                await processDiscovery({ type: "code", content: code, name: "injected code" });
+            }
+        }
+    });
+
+    // Startup message
+    addLog("🌐 GOOGLE SEEKER AI is fully operational. Use 'Mount Folder' to scan files, or 'Manual Search'. Every discovery triggers a Google search and teaching report.", "search");
+    addLog("🧙 I will copy the most relevant Google results here and teach you. All findings are reported back to localhost.", "teacher");
+</script>
+</body>
+</html>

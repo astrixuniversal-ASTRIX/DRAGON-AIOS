@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐉 BABY DRAGON‑AI · NURSERY & CODE FORGE · Multi‑Mind Array</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .forge-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #ffaa88;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .grid-3col {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        .panel {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 18px;
+        }
+
+        .panel h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .log-area {
+            height: 280px;
+            overflow-y: auto;
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .code-editor {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            width: 100%;
+            height: 200px;
+            color: #bbddff;
+        }
+
+        .baby-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .baby-card {
+            background: #0a0a1a;
+            border-radius: 16px;
+            padding: 10px;
+            border-left: 3px solid #0f0;
+        }
+
+        .logic-gates {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .gate {
+            background: #010a1a;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            border: 1px solid #f0f;
+        }
+
+        .status-light {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .green { background: #0f0; box-shadow: 0 0 6px #0f0; }
+        .blue { background: #0ff; box-shadow: 0 0 6px #0ff; }
+    </style>
+</head>
+<body>
+<div class="forge-container">
+    <div class="header">
+        <div class="logo">🐉 BABY DRAGON‑AI · NURSERY & LOGIC FORGE</div>
+        <div class="sub">Multi‑mind array | Grows with every file you feed | NAND/OR gates → living computer</div>
+    </div>
+
+    <div class="grid-3col">
+        <!-- LEFT: NURSERY & BABY MINDS -->
+        <div class="panel">
+            <h3>🧠 BABY DRAGON MINDS (multi‑AI array)</h3>
+            <div id="babyMindsList" class="baby-grid">
+                <div class="baby-card">✨ Baby‑0 (Mother) : learning from 0 files</div>
+            </div>
+            <div class="controls">
+                <button id="spawnBabyBtn">🐣 SPAWN NEW BABY AI</button>
+                <button id="feedCurrentBtn">🍼 FEED CURRENT BABY (add code)</button>
+            </div>
+            <div class="logic-gates" id="gateDisplay">
+                <div class="gate">⚡ NAND</div>
+                <div class="gate">🔀 OR</div>
+                <div class="gate">🌀 XOR</div>
+                <div class="gate">📀 AND</div>
+            </div>
+            <div id="gateStatus" style="margin-top:12px; font-size:0.7rem;">Logic core: idle</div>
+        </div>
+
+        <!-- CENTER: CODE FORGE & TEACHER -->
+        <div class="panel">
+            <h3>📖 CODE FORGE · FEED THE DRAGON</h3>
+            <textarea id="codeEditor" class="code-editor" placeholder="Paste or write code here...\nThe AI will learn from every line, extract patterns, build logic gates.">// Welcome to the Dragon Nursery
+function babyStep() {
+    return "🐉 I am learning NAND, OR, and all gates. Feed me code.";
+}
+console.log(babyStep());</textarea>
+            <div class="controls">
+                <button id="injectCodeBtn">🔮 INJECT CODE → BABY</button>
+                <button id="mountFolderBtn">📁 MOUNT FOLDER (mass feed)</button>
+                <button id="addFileBtn">➕ ADD SINGLE FILE</button>
+            </div>
+            <div class="log-area" id="forgeLog">
+                <div class="log-entry" style="border-left-color: #0ff;">🐉 Dragon Nursery online. Each code injection grows the baby minds. Multi‑mind array active.</div>
+                <div class="log-entry" style="border-left-color: #f0f;">⚙️ Logic gate simulator ready: NAND, OR, AND, XOR. The AI will build a computer from your code.</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: TEACHER & SYSTEM VOICE -->
+        <div class="panel">
+            <h3>🎙️ DRAGON TEACHER · ALWAYS VOICE</h3>
+            <div class="log-area" id="teacherLog">
+                <div class="log-entry" style="border-left-color: #0f0;">🧠 Teacher AI: I will narrate everything – file ingestion, baby births, logic evolution.</div>
+                <div class="log-entry" style="border-left-color: #0f0;">🔊 Voice narration enabled. I speak as the forge learns.</div>
+            </div>
+            <div class="controls">
+                <button id="voiceToggleBtn">🔊 VOICE ON</button>
+                <button id="simulateLocalhostBtn">🌐 SIMULATE LOCALHOST</button>
+                <button id="saveStateBtn">💾 SAVE DRAGON STATE</button>
+                <button id="loadStateBtn">📀 LOAD STATE</button>
+            </div>
+            <div style="margin-top:12px; font-size:0.7rem;" id="statsDisplay">
+                📚 Total code snippets fed: <span id="totalFeedCount">0</span><br>
+                🧬 Logic gates built: <span id="gateCount">0</span><br>
+                🧠 Active babies: <span id="babyCount">1</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== DRAGON CORE – MULTI-MIND ARRAY & LOGIC COMPUTER ====================
+    // Each baby AI has: id, name, memory (array of learned code patterns), logicKnowledge (gates understood)
+    let babies = [];
+    let nextBabyId = 1;
+    let activeBabyIndex = 0;  // currently selected baby (for feeding)
+    let totalFeedCount = 0;
+    let voiceEnabled = true;
+    let speechSynth = window.speechSynthesis;
+    let currentVoice = null;
+
+    // Logic gate definitions (software gates that can be composed)
+    class LogicGateSimulator {
+        constructor() {
+            this.gates = {
+                nand: (a,b) => !(a && b),
+                or: (a,b) => a || b,
+                and: (a,b) => a && b,
+                xor: (a,b) => a !== b
+            };
+            this.circuits = []; // user-defined circuits from code
+        }
+        evaluate(gate, a, b) { return this.gates[gate] ? this.gates[gate](a,b) : null; }
+        addCircuit(name, expression) { this.circuits.push({ name, expression }); }
+        getCount() { return Object.keys(this.gates).length + this.circuits.length; }
+    }
+    const logicEngine = new LogicGateSimulator();
+
+    // Baby AI class – each baby is a learning agent
+    class BabyDragon {
+        constructor(id, name) {
+            this.id = id;
+            this.name = name;
+            this.memory = [];        // stores { codePattern, timestamp, derivedGate }
+            this.gatesLearned = new Set();
+            this.birthTime = Date.now();
+        }
+        learnCode(code) {
+            const patterns = this.extractPatterns(code);
+            for (let pattern of patterns) {
+                this.memory.push({ pattern, timestamp: Date.now() });
+                // Try to infer logic gates from code
+                if (pattern.includes('&&') || pattern.toLowerCase().includes('and')) this.gatesLearned.add('AND');
+                if (pattern.includes('||') || pattern.toLowerCase().includes('or')) this.gatesLearned.add('OR');
+                if (pattern.includes('!') || pattern.toLowerCase().includes('nand')) this.gatesLearned.add('NAND');
+                if (pattern.includes('^') || pattern.toLowerCase().includes('xor')) this.gatesLearned.add('XOR');
+            }
+            // Also add raw code as memory
+            this.memory.push({ pattern: code.substring(0, 200), timestamp: Date.now() });
+            return patterns.length;
+        }
+        extractPatterns(code) {
+            const patterns = [];
+            // match logical operators, functions, loops – simplified
+            const regex = /(&&|\|\||!\(|function\s+\w+\(\)|\bif\s*\(|\bfor\s*\(|\bwhile\s*\()/g;
+            let match;
+            while ((match = regex.exec(code)) !== null) {
+                patterns.push(match[0]);
+            }
+            if (patterns.length === 0 && code.trim().length > 10) patterns.push("code structure detected");
+            return patterns.slice(0, 10);
+        }
+        getStats() {
+            return `🧠 ${this.name}: ${this.memory.length} patterns, gates: ${Array.from(this.gatesLearned).join(', ') || 'none'}`;
+        }
+    }
+
+    // Initialize with Mother Dragon (Baby-0)
+    function initBabies() {
+        const mother = new BabyDragon(0, "Mother Dragon");
+        babies.push(mother);
+        updateBabyListUI();
+    }
+
+    // Spawn new baby AI (clones knowledge from active baby optionally)
+    function spawnBaby() {
+        const newId = nextBabyId++;
+        const newName = `Baby-${newId}`;
+        const newBaby = new BabyDragon(newId, newName);
+        // Copy some memory from active baby? Let it start fresh but with basic logic
+        const activeBaby = babies[activeBabyIndex];
+        if (activeBaby && activeBaby.memory.length > 0) {
+            // copy last 5 patterns
+            const lastPatterns = activeBaby.memory.slice(-5);
+            for (let mem of lastPatterns) {
+                newBaby.memory.push({ pattern: mem.pattern, timestamp: Date.now() });
+            }
+            newBaby.gatesLearned = new Set(activeBaby.gatesLearned);
+        }
+        babies.push(newBaby);
+        activeBabyIndex = babies.length - 1;
+        updateBabyListUI();
+        narrate(`🐣 New baby AI spawned: ${newBaby.name}. It inherits wisdom from ${activeBaby ? activeBaby.name : 'the core'}.`, "teacher");
+        updateStatsUI();
+        return newBaby;
+    }
+
+    function updateBabyListUI() {
+        const container = document.getElementById('babyMindsList');
+        container.innerHTML = '';
+        babies.forEach((baby, idx) => {
+            const div = document.createElement('div');
+            div.className = 'baby-card';
+            div.style.cursor = 'pointer';
+            div.style.borderLeftColor = idx === activeBabyIndex ? '#f0f' : '#0f0';
+            div.innerHTML = `
+                <strong>${baby.name}</strong><br>
+                <span style="font-size:0.65rem;">${baby.memory.length} patterns | gates: ${baby.gatesLearned.size}</span>
+                <button class="selectBabyBtn" data-idx="${idx}" style="float:right; font-size:0.6rem; padding:2px 8px;">Select</button>
+            `;
+            container.appendChild(div);
+        });
+        document.querySelectorAll('.selectBabyBtn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                activeBabyIndex = idx;
+                updateBabyListUI();
+                narrate(`🎯 Now feeding: ${babies[idx].name}.`, "teacher");
+            });
+        });
+        document.getElementById('babyCount').innerText = babies.length;
+    }
+
+    // Feed code to active baby
+    function feedCodeToActiveBaby(code, source = "manual") {
+        const activeBaby = babies[activeBabyIndex];
+        if (!activeBaby) return;
+        const patternCount = activeBaby.learnCode(code);
+        totalFeedCount++;
+        document.getElementById('totalFeedCount').innerText = totalFeedCount;
+        document.getElementById('gateCount').innerText = logicEngine.getCount();
+        updateStatsUI();
+        narrate(`🍼 Fed ${patternCount} new patterns to ${activeBaby.name}. Total memory: ${activeBaby.memory.length}.`, "teacher");
+        // Also update logic engine if code contains gate definitions
+        if (code.includes('nand') || code.includes('NAND')) {
+            logicEngine.addCircuit(`circuit_${Date.now()}`, "NAND based");
+            narrate(`⚡ New logic gate derived from code: NAND circuit added.`, "teacher");
+        }
+        if (code.includes('or') || code.includes('OR')) logicEngine.addCircuit(`or_circuit`, "OR");
+        if (code.includes('xor')) logicEngine.addCircuit(`xor_circuit`, "XOR");
+        updateGateDisplay();
+    }
+
+    // Mount folder: read all files and feed to active baby
+    async function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            narrate(`📁 Mounting folder with ${files.length} files. Feeding to ${babies[activeBabyIndex].name}...`, "teacher");
+            let fedCount = 0;
+            for (const file of files) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const binaryExts = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+                if (binaryExts.includes(ext)) continue;
+                const content = await readFileAsText(file);
+                if (content && content.length > 0) {
+                    feedCodeToActiveBaby(content, `file:${file.name}`);
+                    fedCount++;
+                    if (fedCount % 10 === 0) narrate(`📄 Fed ${fedCount} files so far...`, "teacher", false);
+                }
+            }
+            narrate(`✅ Folder ingestion complete! ${fedCount} code files fed to ${babies[activeBabyIndex].name}.`, "teacher");
+        };
+        input.click();
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    // Add single file
+    function addSingleFile() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.txt,.js,.html,.htm,.py,.java,.c,.cpp,.json';
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const content = await readFileAsText(file);
+            if (content) {
+                feedCodeToActiveBaby(content, `file:${file.name}`);
+                narrate(`📄 File "${file.name}" injected into ${babies[activeBabyIndex].name}.`, "teacher");
+            }
+        };
+        input.click();
+    }
+
+    // Update UI stats (gate count, baby count)
+    function updateStatsUI() {
+        document.getElementById('gateCount').innerText = logicEngine.getCount();
+        document.getElementById('babyCount').innerText = babies.length;
+    }
+
+    function updateGateDisplay() {
+        const gateDiv = document.getElementById('gateStatus');
+        const gates = Array.from(babies[activeBabyIndex]?.gatesLearned || []);
+        if (gates.length > 0) gateDiv.innerHTML = `🧬 Active baby gates: ${gates.join(', ')} | Engine circuits: ${logicEngine.getCount()}`;
+        else gateDiv.innerHTML = `⚙️ Logic engine ready. Feed code to build gates.`;
+    }
+
+    // ==================== NARRATION & VOICE ====================
+    function narrate(text, source = "system", speak = true) {
+        const logDiv = source === "teacher" ? document.getElementById('teacherLog') : document.getElementById('forgeLog');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = source === "teacher" ? '#0f0' : '#0ff';
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${text}`;
+        logDiv.appendChild(entry);
+        logDiv.scrollTop = logDiv.scrollHeight;
+        if (voiceEnabled && speak) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (currentVoice) utterance.voice = currentVoice;
+            utterance.rate = 0.9;
+            speechSynth.cancel();
+            speechSynth.speak(utterance);
+        }
+    }
+
+    function toggleVoice() {
+        voiceEnabled = !voiceEnabled;
+        document.getElementById('voiceToggleBtn').innerHTML = voiceEnabled ? "🔊 VOICE ON" : "🔇 VOICE OFF";
+        narrate(`Voice narration ${voiceEnabled ? "enabled" : "disabled"}.`, "teacher", false);
+    }
+
+    // ==================== LOCALHOST SIMULATION ====================
+    function simulateLocalhost() {
+        const events = [
+            "🌐 localhost:5454 | Dragon AI listening for code",
+            "📡 GET /feed – sending new code patterns to baby array",
+            "⚡ Logic gate update: NAND + OR composed into full adder",
+            "🧬 Baby swarm syncing memories via localhost loopback",
+            "🐉 Mother Dragon: 'I have grown 10 new gates today'"
+        ];
+        const randomEvent = events[Math.floor(Math.random() * events.length)];
+        narrate(`[LOCALHOST] ${randomEvent}`, "teacher");
+    }
+
+    // ==================== PERSISTENCE (Save/Load State) ====================
+    function saveState() {
+        const state = {
+            babies: babies.map(b => ({
+                id: b.id,
+                name: b.name,
+                memory: b.memory,
+                gatesLearned: Array.from(b.gatesLearned),
+                birthTime: b.birthTime
+            })),
+            totalFeedCount,
+            logicCircuits: logicEngine.circuits,
+            nextBabyId,
+            activeBabyIndex,
+            version: 1
+        };
+        localStorage.setItem('dragonNurseryState', JSON.stringify(state));
+        narrate("💾 Dragon Nursery state saved to localStorage.", "teacher");
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem('dragonNurseryState');
+        if (!saved) { narrate("⚠️ No saved state found.", "teacher"); return; }
+        try {
+            const state = JSON.parse(saved);
+            babies = state.babies.map(b => {
+                const baby = new BabyDragon(b.id, b.name);
+                baby.memory = b.memory;
+                baby.gatesLearned = new Set(b.gatesLearned);
+                baby.birthTime = b.birthTime;
+                return baby;
+            });
+            totalFeedCount = state.totalFeedCount;
+            logicEngine.circuits = state.logicCircuits || [];
+            nextBabyId = state.nextBabyId;
+            activeBabyIndex = state.activeBabyIndex || 0;
+            updateBabyListUI();
+            updateStatsUI();
+            updateGateDisplay();
+            document.getElementById('totalFeedCount').innerText = totalFeedCount;
+            narrate("📀 Dragon Nursery state restored. All babies and logic gates recovered.", "teacher");
+        } catch(e) { narrate("❌ Failed to load state.", "teacher"); }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('spawnBabyBtn').addEventListener('click', () => spawnBaby());
+    document.getElementById('feedCurrentBtn').addEventListener('click', () => {
+        const code = document.getElementById('codeEditor').value;
+        if (code.trim()) feedCodeToActiveBaby(code, "editor");
+        else narrate("⚠️ Code editor is empty. Write or paste code first.", "teacher");
+    });
+    document.getElementById('injectCodeBtn').addEventListener('click', () => {
+        const code = document.getElementById('codeEditor').value;
+        if (code.trim()) feedCodeToActiveBaby(code, "inject");
+        else narrate("⚠️ No code to inject.", "teacher");
+    });
+    document.getElementById('mountFolderBtn').addEventListener('click', mountFolder);
+    document.getElementById('addFileBtn').addEventListener('click', addSingleFile);
+    document.getElementById('voiceToggleBtn').addEventListener('click', toggleVoice);
+    document.getElementById('simulateLocalhostBtn').addEventListener('click', simulateLocalhost);
+    document.getElementById('saveStateBtn').addEventListener('click', saveState);
+    document.getElementById('loadStateBtn').addEventListener('click', loadState);
+
+    // Voice initialization
+    if (speechSynth) {
+        speechSynth.onvoiceschanged = () => {
+            const voices = speechSynth.getVoices();
+            currentVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) || voices[0];
+        };
+    }
+
+    // Start the nursery
+    initBabies();
+    updateStatsUI();
+    narrate("🐉 BABY DRAGON NURSERY & CODE FORGE ONLINE. Multi‑mind array ready. Feed code to grow the dragons and build a living computer.", "system");
+    narrate("🧠 Each baby learns logic gates from your code. Spawn new babies, mount folders, and watch the swarm evolve.", "teacher");
+</script>
+</body>
+</html>

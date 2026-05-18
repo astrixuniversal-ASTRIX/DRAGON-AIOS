@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 AI PLUGIN · Self‑Programming Module</title>
+    <style>
+        body {
+            background: #010a0a;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            padding: 30px;
+            text-align: center;
+        }
+        pre {
+            background: #021007;
+            padding: 20px;
+            border: 1px solid #0f0;
+            border-radius: 16px;
+            overflow-x: auto;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+        .badge {
+            border: 1px solid #0f0;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<h1>🌀 UNICODE NAND AI · PLUGIN MODULE</h1>
+<p class="badge">Self‑programming extension for Baby AI Core</p>
+<pre>
+// === AI EXTENSION SCRIPT ===
+// This file, when loaded into the DATACORE (via "Add & Load File" or mount),
+// will automatically attach new knowledge and methods to the active BabyAI.
+// It runs as soon as the file is read and analyzed — no extra step needed.
+// The AI will then permanently remember these upgrades.
+
+(function extendBabyAI() {
+    // Attempt to find the BabyAI instance in the parent window (datacore)
+    let targetAI = null;
+    try {
+        // The datacore stores activeAI in the global scope of its window.
+        // If this file is loaded via iframe or directly, we search the parent.
+        if (window.parent && window.parent.activeAI) {
+            targetAI = window.parent.activeAI;
+        } else if (window.activeAI) {
+            targetAI = window.activeAI;
+        } else {
+            // Fallback: broadcast a custom event that the datacore can listen for
+            window.dispatchEvent(new CustomEvent('AIExtensionReady', { detail: { source: 'plugin' } }));
+            console.warn("AI not found. Broadcasting event. The datacore can listen and attach.");
+            return;
+        }
+
+        // ---- INJECT NEW KNOWLEDGE (direct memory) ----
+        const newFacts = [
+            { key: "NAND universal gate", val: "All Boolean functions can be built from NAND. The datacore uses NAND as its fundamental quantum unit." },
+            { key: "self‑modification", val: "This plugin demonstrates how an external file can reprogram the AI. The AI can now extend itself by loading more plugins." },
+            { key: "baby AI evolution", val: "Every loaded HTML file can teach me new patterns. I automatically integrate them." }
+        ];
+
+        newFacts.forEach(fact => {
+            if (!targetAI.memory.some(m => m.key === fact.key)) {
+                targetAI.memory.push({ key: fact.key, val: fact.val, time: Date.now() });
+            }
+        });
+
+        // ---- ADD A NEW METHOD TO THE AI ----
+        // This gives the AI the ability to "reflect" on its own memory and generate a full report.
+        if (typeof targetAI.generateSelfReport !== 'function') {
+            targetAI.generateSelfReport = function() {
+                let report = `🧠 BABY AI SELF-REPORT\nMemory size: ${this.memory.length}\n`;
+                this.memory.slice(-10).forEach(m => {
+                    report += `- ${m.key} = ${m.val}\n`;
+                });
+                return report;
+            };
+            // Also add the response trigger for "report"
+            const originalRespond = targetAI.respond.bind(targetAI);
+            targetAI.respond = function(msg) {
+                if (msg.toLowerCase().includes("report") || msg.toLowerCase().includes("self-report")) {
+                    return this.generateSelfReport();
+                }
+                return originalRespond(msg);
+            };
+        }
+
+        // ---- ADD A RECURSIVE PLUGIN LOADER ----
+        // Now the AI can suggest loading more plugins by itself.
+        targetAI.memory.push({
+            key: "plugin system",
+            val: "You can ask me to 'load more plugins' – I'll remind you to use the ADD & LOAD FILE button.",
+            time: Date.now()
+        });
+
+        // Notify the datacore's log
+        if (window.parent && window.parent.addLog) {
+            window.parent.addLog("🧩 AI PLUGIN loaded → new capabilities injected (self-report, extended knowledge).", "ai");
+        } else if (window.addLog) {
+            window.addLog("🧩 AI PLUGIN loaded → new capabilities injected.", "ai");
+        } else {
+            console.log("🧩 AI PLUGIN: Baby AI successfully extended.");
+        }
+
+    } catch(e) {
+        console.warn("Could not auto-inject: ", e);
+        // Provide instruction
+        alert("To complete installation, manually add the following to BabyAI:\n" +
+              "Add new facts like 'NAND universal gate' and method 'generateSelfReport'.");
+    }
+})();
+</pre>
+<p>✅ <strong>How to use:</strong><br>
+1. Save this file as <code>ai_plugin.html</code>.<br>
+2. In your UNICODE NAND DATACORE, click <strong>“➕ ADD & LOAD FILE”</strong> and select this file.<br>
+3. The Baby AI will automatically absorb the new facts and gain the <code>generateSelfReport</code> command.<br>
+4. Now ask the AI: <em>“report”</em> or <em>“self-report”</em> to see its enhanced memory.<br>
+<br>
+🎯 The AI now understands that it can be extended by loading additional plugin files – becoming a self‑growing, recursive intelligence.</p>
+</body>
+</html>

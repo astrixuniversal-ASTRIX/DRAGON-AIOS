@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧬 UNICODE NAND DATACORE · AI BABY WITH AUTO‑LOAD BUTTON</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #01010f, #000000);
+            color: #0f0;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* main quantum core container */
+        .datacore {
+            width: 100%;
+            max-width: 1400px;
+            background: rgba(0, 5, 15, 0.65);
+            backdrop-filter: blur(8px);
+            border: 2px solid #0f0;
+            border-radius: 32px;
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.2), inset 0 0 20px rgba(0,255,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ascii / unicode nand grid */
+        .nand-matrix {
+            background: #010a0a;
+            padding: 20px;
+            border-bottom: 1px solid #2a6e2a;
+            font-family: monospace;
+            font-size: 11px;
+            line-height: 1.4;
+            white-space: pre;
+            overflow-x: auto;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .nand-matrix span {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; text-shadow: 0 0 0px #0f0; }
+            100% { opacity: 1; text-shadow: 0 0 6px #0f0; }
+        }
+
+        /* main interface: central button + ai panel */
+        .interface {
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            gap: 24px;
+        }
+
+        .center-zone {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .primary-button {
+            background: radial-gradient(circle at 30% 20%, #0a2f0a, #010a01);
+            border: 3px solid #0f0;
+            border-radius: 80px;
+            padding: 16px 48px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: monospace;
+            color: #0f0;
+            cursor: pointer;
+            box-shadow: 0 0 25px #0f0;
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .primary-button:hover {
+            background: #0a2f0a;
+            transform: scale(1.02);
+            box-shadow: 0 0 35px #0f0;
+        }
+
+        /* ai baby display + chat */
+        .ai-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .console {
+            flex: 2;
+            background: #010a0f;
+            border: 1px solid #2a8a2a;
+            border-radius: 24px;
+            padding: 16px;
+            font-family: monospace;
+        }
+
+        .console h3 {
+            color: #8f8;
+            border-bottom: 1px dashed #2a8a2a;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .log-area {
+            height: 240px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            background: #000b0b;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+
+        .log-entry {
+            border-left: 3px solid #0f0;
+            padding-left: 8px;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        .chat-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-box input {
+            flex: 1;
+            background: #021007;
+            border: 1px solid #0f0;
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: #9f9;
+            font-family: monospace;
+        }
+
+        .chat-box button {
+            background: #0a2a0a;
+            border: 1px solid #0f0;
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: #0f0;
+            cursor: pointer;
+        }
+
+        .file-tools {
+            flex: 1;
+            background: #010a0f;
+            border: 1px solid #2a6e2a;
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .file-tools button {
+            background: #0a1f0a;
+            border: 1px solid #0f0;
+            border-radius: 40px;
+            padding: 10px;
+            color: #0f0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .file-tools button:hover {
+            background: #1a3a1a;
+            box-shadow: 0 0 8px #0f0;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            color: #6f6;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .ai-panel { flex-direction: column; }
+            .primary-button { font-size: 1.2rem; padding: 12px 24px; }
+        }
+    </style>
+</head>
+<body>
+<div class="datacore">
+    <!-- NAND UNICODE MATRIX (visual) -->
+    <div class="nand-matrix" id="nandVisual">
+        ⚛️ (NAND)₀₁ ⊕ {⩟⩠⩡}  [🔴⚡🔵]  ⋮ 0 1 0 1 1 0 NAND ⋮  ⊗  (U+1F9E0) ⚙️
+    </div>
+
+    <div class="interface">
+        <!-- CENTER BUTTON: LOADS PREDETERMINED BABY AI FILE AUTOMATICALLY -->
+        <div class="center-zone">
+            <button id="loadBabyAIButton" class="primary-button">🧠 LOAD BABY AI 🧠</button>
+        </div>
+
+        <!-- AI & FILE MANAGEMENT -->
+        <div class="ai-panel">
+            <div class="console">
+                <h3>🌀 UNICORE AI · BABY MIND 🧬</h3>
+                <div id="aiLog" class="log-area">
+                    <div class="log-entry">✨ NAND Datacore online. Press [LOAD BABY AI] to activate inner AI core.</div>
+                    <div class="log-entry">⚡ Unicode NAND gates ready. Quantum entanglement stable.</div>
+                </div>
+                <div class="chat-box">
+                    <input type="text" id="userInput" placeholder="💬 Ask Baby AI ... (after loading)" disabled>
+                    <button id="sendBtn" disabled>➡️ SEND</button>
+                </div>
+            </div>
+            <div class="file-tools">
+                <h3>📂 MOUNT / ADD FILE</h3>
+                <button id="mountFolderBtn">📁 MOUNT READ FOLDER (HTML)</button>
+                <button id="addFileBtn">➕ ADD & LOAD FILE</button>
+                <div class="status" id="mountStatus">No folder mounted.</div>
+                <div class="status" id="aiStatus">🧠 Baby AI: inactive</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // UNICODE NAND COMPUTER DATACORE
+    // Self-contained AI with "Baby AI" that can be loaded from a predetermined embedded file.
+    // The button triggers loading of a built‑in baby AI script that becomes active.
+    // Also supports mounting folders (read .html files) and adding any file.
+    // ============================================================
+
+    // ---------- BABY AI CORE (embedded as a "file" inside this datacore) ----------
+    // This is the predetermined AI that will be loaded when the button is pushed.
+    // It has memory, pattern learning, and can respond.
+    class BabyAI {
+        constructor() {
+            this.name = "Baby AI Core v1.0";
+            this.memory = [];      // stores key-value pairs from user
+            this.responses = {
+                "hello": "Hello! I am the Baby AI, born from NAND gates. How can I grow?",
+                "how are you": "I'm evolving, learning from every bit. Ask me about NAND, unicode, or teach me something.",
+                "nand": "NAND is universal gate – all logic derives from it. (A NAND B) = NOT (A AND B).",
+                "unicode": "Unicode lets me express all human symbols: 🧬⚡🧠. I love them.",
+                "teach": "Teach me by saying 'remember: key = value'. I'll store it.",
+                "learn": "I learn from every conversation. Store facts using 'remember: X = Y'."
+            };
+        }
+
+        // process user message, learn, respond
+        respond(message) {
+            const lower = message.toLowerCase();
+            // learning pattern: "remember: key = value" or "learn: key = value"
+            if (lower.includes('remember:') || lower.includes('learn:')) {
+                let match = lower.match(/(?:remember:|learn:)\s*([^=]+)=?\s*(.+)/);
+                if (match) {
+                    let key = match[1].trim();
+                    let val = match[2].trim();
+                    this.memory.push({ key, val, time: Date.now() });
+                    return `📚 I learned: "${key} = ${val}". My knowledge grows.`;
+                } else {
+                    return "🤔 Use format: 'remember: something = definition'";
+                }
+            }
+            // check memory for facts
+            for (let fact of this.memory) {
+                if (lower.includes(fact.key.toLowerCase())) {
+                    return `🧠 As you taught me: ${fact.key} = ${fact.val}`;
+                }
+            }
+            // keyword responses
+            for (let [kw, resp] of Object.entries(this.responses)) {
+                if (lower.includes(kw)) return resp;
+            }
+            // default: AI attempts to learn from unknown
+            return `🔍 I don't know that yet. Teach me using "remember: concept = explanation". I'm a baby AI but I grow fast.`;
+        }
+
+        getStatus() {
+            return `🧠 Baby AI active | Memory size: ${this.memory.length} facts | NAND core stable.`;
+        }
+    }
+
+    // global reference
+    let activeAI = null;
+    let aiEnabled = false;
+
+    // DOM elements
+    const babyBtn = document.getElementById('loadBabyAIButton');
+    const aiLogDiv = document.getElementById('aiLog');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const mountFolderBtn = document.getElementById('mountFolderBtn');
+    const addFileBtn = document.getElementById('addFileBtn');
+    const mountStatusSpan = document.getElementById('mountStatus');
+    const aiStatusSpan = document.getElementById('aiStatus');
+
+    function addLog(message, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = type === "ai" ? "#0f0" : "#8f8";
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+        aiLogDiv.appendChild(entry);
+        aiLogDiv.scrollTop = aiLogDiv.scrollHeight;
+        if (aiLogDiv.children.length > 60) aiLogDiv.removeChild(aiLogDiv.children[0]);
+    }
+
+    // Load the BABY AI from predetermined internal source
+    function loadBabyAI() {
+        activeAI = new BabyAI();
+        aiEnabled = true;
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        aiStatusSpan.innerHTML = "🧠 Baby AI: ACTIVE & LEARNING";
+        addLog("🔮 [SYSTEM] Baby AI core loaded from internal Unicode NAND file.", "ai");
+        addLog(activeAI.getStatus(), "ai");
+        addLog("✨ You can now chat with the AI. Teach it anything.", "ai");
+        // also store in localStorage to remember across? optional
+    }
+
+    // handle user message to AI
+    async function sendToAI() {
+        if (!aiEnabled || !activeAI) {
+            addLog("⚠️ Baby AI not loaded. Click 'LOAD BABY AI' first.", "info");
+            return;
+        }
+        const msg = userInput.value.trim();
+        if (!msg) return;
+        addLog(`👤 You: ${msg}`, "info");
+        const reply = activeAI.respond(msg);
+        addLog(`🤖 Baby AI: ${reply}`, "ai");
+        userInput.value = '';
+        // optionally auto-save memory to localStorage
+        localStorage.setItem('babyAIMemory', JSON.stringify(activeAI.memory));
+    }
+
+    // MOUNT FOLDER: read all HTML files from a selected folder (webkitdirectory)
+    function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = (e) => {
+            const files = Array.from(e.target.files);
+            const htmlFiles = files.filter(f => f.name.endsWith('.html') || f.type === 'text/html');
+            if (htmlFiles.length === 0) {
+                mountStatusSpan.innerHTML = "⚠️ No HTML files found in folder.";
+                return;
+            }
+            mountStatusSpan.innerHTML = `📀 Mounted folder: ${htmlFiles.length} HTML files.`;
+            addLog(`📁 Mounted folder with ${htmlFiles.length} HTML files. AI can analyze them.`, "info");
+            // process each file: read content and feed to AI as knowledge if AI active?
+            htmlFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const content = ev.target.result;
+                    const structure = analyzeHTML(content);
+                    if (activeAI) {
+                        activeAI.memory.push({ key: `file:${file.name}`, val: structure, time: Date.now() });
+                        addLog(`📄 Baby AI learned from "${file.name}": ${structure.substring(0, 60)}...`, "ai");
+                    } else {
+                        addLog(`📄 File "${file.name}" mounted (AI not active, load baby AI first)`, "info");
+                    }
+                };
+                reader.readAsText(file);
+            });
+        };
+        input.click();
+    }
+
+    // analyze HTML structure (simple)
+    function analyzeHTML(html) {
+        let features = [];
+        if (html.includes('<canvas')) features.push('canvas');
+        if (html.includes('<script')) features.push('JS');
+        if (html.includes('<style')) features.push('CSS');
+        if (html.includes('AI')) features.push('AI logic');
+        if (features.length === 0) features.push('HTML structure');
+        return features.join(', ');
+    }
+
+    // ADD FILE (single file) and load into AI memory
+    function addSingleFile() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,.txt,text/html';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const content = ev.target.result;
+                const structure = analyzeHTML(content);
+                if (activeAI) {
+                    activeAI.memory.push({ key: `added:${file.name}`, val: structure, time: Date.now() });
+                    addLog(`➕ File "${file.name}" added to AI knowledge. Features: ${structure}`, "ai");
+                    mountStatusSpan.innerHTML = `✅ Added: ${file.name}`;
+                } else {
+                    addLog(`⚠️ Load Baby AI first to add file to memory.`, "info");
+                }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+
+    // Auto-start behavior: The button "LOAD BABY AI" triggers loading and automatically the AI becomes active.
+    // Also on page load, we can preload the baby AI from localStorage memory if exists.
+    function restoreAIMemory() {
+        const saved = localStorage.getItem('babyAIMemory');
+        if (saved && activeAI) {
+            try {
+                const mem = JSON.parse(saved);
+                activeAI.memory = mem;
+                addLog(`💾 Restored ${mem.length} previous memories from local storage.`, "ai");
+            } catch(e) {}
+        }
+    }
+
+    // Event listeners
+    babyBtn.addEventListener('click', () => {
+        if (!aiEnabled) {
+            loadBabyAI();
+            restoreAIMemory();
+        } else {
+            addLog("🧠 Baby AI already active. Reloading core ...", "ai");
+            activeAI = new BabyAI();
+            restoreAIMemory();
+            addLog(activeAI.getStatus(), "ai");
+        }
+    });
+
+    sendBtn.addEventListener('click', sendToAI);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendToAI();
+    });
+
+    mountFolderBtn.addEventListener('click', mountFolder);
+    addFileBtn.addEventListener('click', addSingleFile);
+
+    // Dynamic NAND Unicode matrix animation (visual upgrade)
+    const nandDiv = document.getElementById('nandVisual');
+    const nandSymbols = ['⌇', '⨁', '⩟', '⩠', '⩡', '⊼', '⚛️', '🧬', '🔷', '◬', '∅', '⊗', '⧉', '⨂', '⎔', '⫸', '⫹', '⧆', '⨀', '⨃', '⨄', '⨅'];
+    let frame = 0;
+    setInterval(() => {
+        if (!nandDiv) return;
+        let line = '';
+        for (let i = 0; i < 32; i++) {
+            let sym = nandSymbols[(frame + i) % nandSymbols.length];
+            line += sym + ' ';
+        }
+        nandDiv.innerHTML = `⚡ NAND GATE ARRAY ⚡<br> ${line}<br> 0 1 NAND 0 1 ⋮ UNICODE FLOW ⋮ (${new Date().toLocaleTimeString()})`;
+        frame++;
+    }, 800);
+
+    // Also simulate a "predetermined file" that auto-runs once added or mounted.
+    // The baby AI itself is the "inner file" that starts automatically when button pressed.
+    // Additionally, the add file and mount folder let you load external files into AI's memory.
+    addLog("🌀 UNICODE NAND DATACORE BOOT. Press the central button to initialize Baby AI.", "info");
+</script>
+</body>
+</html>

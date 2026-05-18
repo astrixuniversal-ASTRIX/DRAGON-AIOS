@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>⚡ SYNC VIEWERS · Dual Loader · Left & Right · Lightning Fast</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #010515;
+            padding: 12px 24px;
+            border-bottom: 2px solid #0ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .info {
+            font-size: 0.7rem;
+            color: #aaf;
+        }
+
+        .dual-view {
+            display: flex;
+            flex: 1;
+            gap: 16px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .view-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #010a1a;
+            border-radius: 24px;
+            border: 1px solid #2a4a7a;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,255,255,0.1);
+        }
+
+        .panel-header {
+            background: #0a1a2a;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #0ff;
+        }
+
+        .panel-title {
+            font-weight: bold;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 8px cyan;
+        }
+
+        .iframe-container {
+            flex: 1;
+            position: relative;
+            background: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            background: #010118;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="logo">⚡ SYNC VIEWERS · Left + Right · Both See the Same</div>
+    <div class="info">Load any HTML file into either side → both viewers instantly sync → lightning fast</div>
+</div>
+
+<div class="dual-view">
+    <!-- LEFT PANEL -->
+    <div class="view-panel">
+        <div class="panel-header">
+            <span class="panel-title">📂 LEFT VIEWER</span>
+            <button id="loadLeftBtn">📁 LOAD FILE → SYNC BOTH</button>
+        </div>
+        <div class="iframe-container">
+            <iframe id="leftIframe" srcdoc="<html style='background:#f8f9ff; display:flex; align-items:center; justify-content:center; font-family:sans-serif;'><div style='text-align:center;'><h3>⬅️ Left Viewer</h3><p>Click 'LOAD FILE' to load any HTML.<br>Both sides will show the same content instantly.</p></div></html>"></iframe>
+        </div>
+        <div class="status" id="leftStatus">⚡ Waiting for file</div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="view-panel">
+        <div class="panel-header">
+            <span class="panel-title">📂 RIGHT VIEWER</span>
+            <button id="loadRightBtn">📁 LOAD FILE → SYNC BOTH</button>
+        </div>
+        <div class="iframe-container">
+            <iframe id="rightIframe" srcdoc="<html style='background:#f8f9ff; display:flex; align-items:center; justify-content:center; font-family:sans-serif;'><div style='text-align:center;'><h3>➡️ Right Viewer</h3><p>Click 'LOAD FILE' to load any HTML.<br>Both sides will show the same content instantly.</p></div></html>"></iframe>
+        </div>
+        <div class="status" id="rightStatus">⚡ Waiting for file</div>
+    </div>
+</div>
+
+<script>
+    // Get elements
+    const leftIframe = document.getElementById('leftIframe');
+    const rightIframe = document.getElementById('rightIframe');
+    const loadLeftBtn = document.getElementById('loadLeftBtn');
+    const loadRightBtn = document.getElementById('loadRightBtn');
+    const leftStatus = document.getElementById('leftStatus');
+    const rightStatus = document.getElementById('rightStatus');
+
+    // Shared current blob URL to avoid duplication
+    let currentBlobUrl = null;
+    let currentFileName = "";
+
+    // Function to load an HTML file into BOTH iframes (sync)
+    async function loadAndSync(file) {
+        if (!file) return;
+        if (!file.name.match(/\.html?$/i) && file.type !== 'text/html') {
+            alert('Please select an HTML file (.html or .htm)');
+            return;
+        }
+        // Update status
+        leftStatus.innerText = `📄 Loading "${file.name}"...`;
+        rightStatus.innerText = `📄 Syncing "${file.name}"...`;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const htmlContent = e.target.result;
+            // Revoke old blob URL if exists
+            if (currentBlobUrl) {
+                URL.revokeObjectURL(currentBlobUrl);
+            }
+            // Create new blob URL
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const blobUrl = URL.createObjectURL(blob);
+            currentBlobUrl = blobUrl;
+            currentFileName = file.name;
+            // Set both iframes to the same blob URL (instant sync)
+            leftIframe.src = blobUrl;
+            rightIframe.src = blobUrl;
+            // Cleanup on load (optional, but we keep blob alive as long as needed)
+            leftIframe.onload = () => {
+                leftStatus.innerText = `✅ Loaded: ${file.name} (${Math.round(htmlContent.length/1024)} KB)`;
+                rightStatus.innerText = `✅ Synced: ${file.name}`;
+                setTimeout(() => {
+                    if (leftStatus.innerText.includes(file.name)) leftStatus.innerText = "⚡ Ready";
+                    if (rightStatus.innerText.includes(file.name)) rightStatus.innerText = "⚡ Ready";
+                }, 2000);
+            };
+            rightIframe.onload = () => {
+                // already handled, but ensure consistency
+            };
+        };
+        reader.onerror = () => {
+            leftStatus.innerText = "❌ Error reading file";
+            rightStatus.innerText = "❌ Sync failed";
+        };
+        reader.readAsText(file);
+    }
+
+    // Trigger file picker from left button
+    function triggerLeftLoad() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,text/html';
+        input.onchange = (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadAndSync(e.target.files[0]);
+            }
+        };
+        input.click();
+    }
+
+    // Trigger file picker from right button (same behavior)
+    function triggerRightLoad() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,text/html';
+        input.onchange = (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadAndSync(e.target.files[0]);
+            }
+        };
+        input.click();
+    }
+
+    // Attach events
+    loadLeftBtn.addEventListener('click', triggerLeftLoad);
+    loadRightBtn.addEventListener('click', triggerRightLoad);
+
+    // Optional: drag & drop support on either panel (load same file)
+    const panels = document.querySelectorAll('.view-panel');
+    panels.forEach(panel => {
+        panel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            panel.style.opacity = '0.9';
+        });
+        panel.addEventListener('dragleave', () => {
+            panel.style.opacity = '1';
+        });
+        panel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            panel.style.opacity = '1';
+            const file = e.dataTransfer.files[0];
+            if (file && (file.name.endsWith('.html') || file.name.endsWith('.htm') || file.type === 'text/html')) {
+                loadAndSync(file);
+            } else {
+                alert('Drop an HTML file only');
+            }
+        });
+    });
+
+    console.log("Dual sync viewers ready. Load any HTML file from either button → both sides update instantly.");
+</script>
+</body>
+</html>

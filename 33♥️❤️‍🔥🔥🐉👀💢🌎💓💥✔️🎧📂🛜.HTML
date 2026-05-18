@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌀 RECURSIVE DRAGON MIND · Self‑Learning HTML · Inside & Outside</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 8px cyan;
+        }
+
+        .flex-split {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel {
+            flex: 1;
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 24px;
+            padding: 16px;
+            overflow: auto;
+        }
+
+        .panel h3 {
+            font-size: 0.9rem;
+            border-left: 3px solid #f0f;
+            padding-left: 10px;
+            margin-bottom: 12px;
+        }
+
+        .thought-stream {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 280px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+
+        .thought-entry {
+            border-left: 2px solid #0ff;
+            padding-left: 8px;
+            margin-bottom: 6px;
+        }
+
+        .recursive-frame {
+            background: #010a1a;
+            border-radius: 20px;
+            border: 1px solid #0ff;
+            overflow: hidden;
+            margin-top: 12px;
+            resize: vertical;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            background: white;
+        }
+
+        .file-list {
+            background: #010110;
+            border-radius: 16px;
+            padding: 8px;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+        }
+
+        .file-item {
+            padding: 4px;
+            border-bottom: 1px solid #2a4a7a;
+            cursor: pointer;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            margin-top: 8px;
+            color: #aaf;
+        }
+
+        input {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 20px;
+            padding: 6px 12px;
+            color: #bbddff;
+            width: 100%;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="header">
+        <div class="logo">🌀 RECURSIVE DRAGON MIND · Inside & Outside Learning</div>
+        <div class="controls">
+            <button id="mountFolderBtn">📁 MOUNT FOLDER (learn outside)</button>
+            <button id="spawnInnerBtn">🔁 SPAWN INNER SELF (recursive)</button>
+            <button id="learnFromInnerBtn">📖 LEARN FROM INNER FRAME</button>
+            <button id="resetNestBtn">🗑️ RESET ALL</button>
+        </div>
+    </div>
+
+    <div class="flex-split">
+        <div class="panel">
+            <h3>💭 OUTER MIND · Thought Stream</h3>
+            <div class="thought-stream" id="outerThoughts">
+                <div class="thought-entry">🐉 Outer Dragon Mind ready. I can learn from mounted files and from my inner self.</div>
+                <div class="thought-entry">📁 Click "Mount Folder" to ingest knowledge from your files.</div>
+            </div>
+            <div class="status" id="outerStatus">⚡ Idle</div>
+        </div>
+        <div class="panel">
+            <h3>📚 EXTERNAL KNOWLEDGE · Mounted Files</h3>
+            <div class="file-list" id="fileList">No files mounted yet.</div>
+            <div class="status" id="mountStatus">📂 No folder mounted</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>🪆 RECURSIVE INNER SELF (same page inside itself)</h3>
+        <div class="recursive-frame" id="recursiveContainer">
+            <iframe id="innerIframe" srcdoc="<html style='background:#f0f4ff; display:flex; align-items:center; justify-content:center; font-family:sans-serif;'><div style='text-align:center;'><h3>🌀 Inner Dragon Mind</h3><p>Click 'Spawn Inner Self' to load this page recursively.</p><p>Then 'Learn from Inner Frame' to absorb its knowledge.</p></div></html>"></iframe>
+        </div>
+        <div class="status" id="innerStatus">⏳ No inner instance yet.</div>
+        <input type="text" id="messageToInner" placeholder="Send message to inner mind...">
+        <button id="sendToInnerBtn">📤 SEND TO INNER</button>
+    </div>
+</div>
+
+<script>
+    // ==================== OUTER MIND STATE ====================
+    let mountedFiles = [];        // { name, content, path }
+    let outerThoughts = [];
+    let innerIframeLoaded = false;
+    let innerWindow = null;
+
+    const outerThoughtDiv = document.getElementById('outerThoughts');
+    const fileListDiv = document.getElementById('fileList');
+    const outerStatusSpan = document.getElementById('outerStatus');
+    const mountStatusSpan = document.getElementById('mountStatus');
+    const innerIframe = document.getElementById('innerIframe');
+    const spawnBtn = document.getElementById('spawnInnerBtn');
+    const learnFromInnerBtn = document.getElementById('learnFromInnerBtn');
+    const mountBtn = document.getElementById('mountFolderBtn');
+    const resetBtn = document.getElementById('resetNestBtn');
+    const sendToInnerBtn = document.getElementById('sendToInnerBtn');
+    const messageToInnerInput = document.getElementById('messageToInner');
+
+    function addOuterThought(text, type = "info") {
+        const entry = document.createElement('div');
+        entry.className = 'thought-entry';
+        entry.style.borderLeftColor = type === "error" ? "#f66" : "#0ff";
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${text}`;
+        outerThoughtDiv.appendChild(entry);
+        outerThoughtDiv.scrollTop = outerThoughtDiv.scrollHeight;
+        while (outerThoughtDiv.children.length > 150) outerThoughtDiv.removeChild(outerThoughtDiv.children[0]);
+        outerThoughts.unshift({ text, timestamp: Date.now() });
+    }
+
+    // ==================== MOUNT FOLDER (learn outside) ====================
+    async function mountFolder() {
+        if ('showDirectoryPicker' in window) {
+            try {
+                const folderHandle = await window.showDirectoryPicker();
+                addOuterThought(`📁 Mounted folder: ${folderHandle.name}`, "info");
+                await scanFolder(folderHandle);
+            } catch(e) {
+                addOuterThought(`❌ Mount cancelled: ${e.message}`, "error");
+            }
+        } else {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.webkitdirectory = true;
+            input.multiple = true;
+            input.onchange = async (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length) await processFileList(files);
+            };
+            input.click();
+        }
+    }
+
+    async function scanFolder(dirHandle, path = "") {
+        mountedFiles = [];
+        for await (const entry of dirHandle.values()) {
+            if (entry.kind === 'file') {
+                const file = await entry.getFile();
+                const ext = file.name.split('.').pop().toLowerCase();
+                const textExts = ['txt','js','html','htm','css','json','md','py','java','c','cpp','xml','csv'];
+                if (textExts.includes(ext) || file.type.startsWith('text/')) {
+                    const content = await file.text();
+                    mountedFiles.push({ name: file.name, path: path ? `${path}/${file.name}` : file.name, content, size: file.size });
+                }
+            } else if (entry.kind === 'directory') {
+                await scanFolder(entry, path ? `${path}/${entry.name}` : entry.name);
+            }
+        }
+        updateFileListUI();
+        addOuterThought(`📚 Ingested ${mountedFiles.length} files from folder.`, "success");
+        mountStatusSpan.innerText = `📁 Mounted: ${dirHandle.name} (${mountedFiles.length} files)`;
+    }
+
+    async function processFileList(files) {
+        mountedFiles = [];
+        for (const file of files) {
+            const content = await readFileAsText(file);
+            if (content) {
+                mountedFiles.push({ name: file.name, path: file.webkitRelativePath || file.name, content, size: file.size });
+            }
+        }
+        updateFileListUI();
+        addOuterThought(`📄 Ingested ${mountedFiles.length} files.`, "success");
+        mountStatusSpan.innerText = `📁 Mounted folder with ${mountedFiles.length} files`;
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    function updateFileListUI() {
+        if (mountedFiles.length === 0) {
+            fileListDiv.innerHTML = '<div>No files mounted.</div>';
+            return;
+        }
+        let html = '';
+        mountedFiles.slice(0, 40).forEach(f => {
+            html += `<div class="file-item" title="${f.path}">📄 ${f.name} (${Math.round(f.size/1024)} KB)</div>`;
+        });
+        if (mountedFiles.length > 40) html += `<div>... and ${mountedFiles.length-40} more</div>`;
+        fileListDiv.innerHTML = html;
+    }
+
+    // ==================== RECURSIVE SELF (spawn inner) ====================
+    function spawnInnerSelf() {
+        // Get current page's HTML (recursive clone)
+        const currentHTML = document.documentElement.outerHTML;
+        const blob = new Blob([currentHTML], { type: 'text/html' });
+        const blobUrl = URL.createObjectURL(blob);
+        innerIframe.src = blobUrl;
+        innerIframe.onload = () => {
+            URL.revokeObjectURL(blobUrl);
+            innerIframeLoaded = true;
+            try {
+                innerWindow = innerIframe.contentWindow;
+                addOuterThought("🌀 Spawned inner recursive self. It can now learn from me and I from it.", "success");
+                document.getElementById('innerStatus').innerHTML = "✅ Inner mind active. Use 'Learn from Inner Frame' to sync knowledge.";
+                // Send initial knowledge to inner
+                sendKnowledgeToInner();
+            } catch(e) {
+                addOuterThought("⚠️ Cannot access inner iframe (cross-origin). But it's the same origin – should work.", "error");
+            }
+        };
+    }
+
+    function sendKnowledgeToInner() {
+        if (!innerWindow) return;
+        // Send mounted files knowledge to inner mind
+        const knowledge = {
+            type: "outer_knowledge",
+            files: mountedFiles.map(f => ({ name: f.name, preview: f.content.substring(0, 500) })),
+            thoughts: outerThoughts.slice(0, 20)
+        };
+        innerWindow.postMessage(knowledge, '*');
+        addOuterThought("📤 Sent my knowledge to inner mind.", "info");
+    }
+
+    async function learnFromInner() {
+        if (!innerWindow) {
+            addOuterThought("❌ No inner mind active. Spawn one first.", "error");
+            return;
+        }
+        // Request inner's knowledge via postMessage
+        innerWindow.postMessage({ type: "request_knowledge" }, '*');
+        addOuterThought("⏳ Requesting knowledge from inner mind...", "info");
+        // Wait for response (handled in message listener)
+    }
+
+    // Listen for messages from inner iframe
+    window.addEventListener('message', async (event) => {
+        if (event.source !== innerWindow) return;
+        const data = event.data;
+        if (data.type === "inner_knowledge") {
+            // Inner sent its knowledge
+            const innerFiles = data.files || [];
+            const innerThoughts = data.thoughts || [];
+            addOuterThought(`📥 Received knowledge from inner: ${innerFiles.length} files, ${innerThoughts.length} thoughts.`, "success");
+            // Merge: learn new Unicode symbols from inner's files
+            for (let file of innerFiles) {
+                const unicodeMatches = file.preview.match(/[\u{1F000}-\u{1FFFF}]|[\u{2000}-\u{2FFFF}]|[\p{Emoji_Presentation}]/gu) || [];
+                if (unicodeMatches.length) {
+                    addOuterThought(`🔤 Inner taught me Unicode: ${unicodeMatches.slice(0,3).join(', ')} from ${file.name}`, "info");
+                }
+            }
+            outerStatusSpan.innerText = "Learned from inner mind";
+        } else if (data.type === "request_knowledge") {
+            // Inner requests our knowledge
+            const response = {
+                type: "outer_knowledge",
+                files: mountedFiles.map(f => ({ name: f.name, preview: f.content.substring(0, 500) })),
+                thoughts: outerThoughts.slice(0, 20)
+            };
+            event.source.postMessage(response, '*');
+            addOuterThought("📤 Responded to inner's knowledge request.", "info");
+        }
+    });
+
+    // Send custom message to inner
+    function sendMessageToInner() {
+        const msg = messageToInnerInput.value.trim();
+        if (!msg) return;
+        if (innerWindow) {
+            innerWindow.postMessage({ type: "user_message", text: msg }, '*');
+            addOuterThought(`💬 Sent to inner: "${msg}"`, "info");
+            messageToInnerInput.value = '';
+        } else {
+            addOuterThought("❌ No inner mind to send to.", "error");
+        }
+    }
+
+    // ==================== RESET ====================
+    function resetAll() {
+        mountedFiles = [];
+        outerThoughts = [];
+        updateFileListUI();
+        outerThoughtDiv.innerHTML = '<div class="thought-entry">🐉 Outer Dragon Mind reset.</div><div class="thought-entry">📁 Click "Mount Folder" to start learning.</div>';
+        mountStatusSpan.innerText = "📂 No folder mounted";
+        outerStatusSpan.innerText = "⚡ Reset";
+        if (innerIframe) {
+            innerIframe.src = "about:blank";
+            innerIframeLoaded = false;
+            innerWindow = null;
+            document.getElementById('innerStatus').innerHTML = "⏳ No inner instance yet.";
+        }
+        addOuterThought("🧹 All knowledge reset. You can mount a new folder and spawn inner again.", "info");
+    }
+
+    // ==================== INIT ====================
+    function init() {
+        addOuterThought("🐉 RECURSIVE DRAGON MIND online. I can learn from mounted files (outside) and from my inner self.", "success");
+        addOuterThought("📁 Click 'Mount Folder' to ingest external files. Then 'Spawn Inner Self' to create a recursive copy inside.", "info");
+    }
+
+    // Event listeners
+    mountBtn.addEventListener('click', mountFolder);
+    spawnBtn.addEventListener('click', spawnInnerSelf);
+    learnFromInnerBtn.addEventListener('click', learnFromInner);
+    resetBtn.addEventListener('click', resetAll);
+    sendToInnerBtn.addEventListener('click', sendMessageToInner);
+    messageToInnerInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessageToInner(); });
+
+    init();
+</script>
+</body>
+</html>

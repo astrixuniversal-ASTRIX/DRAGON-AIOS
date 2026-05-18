@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧠 DUAL AI MINDS · Watch Each Other Live · Load & Render</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #010515;
+            padding: 12px 24px;
+            border-bottom: 2px solid #f0f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .info {
+            font-size: 0.7rem;
+            color: #aaf;
+        }
+
+        .dual-mind {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .mind-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #010a1a;
+            border-radius: 28px;
+            border: 1px solid #2a4a7a;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,255,255,0.1);
+            transition: 0.2s;
+        }
+
+        .mind-panel:hover {
+            border-color: #f0f;
+            box-shadow: 0 0 25px rgba(255,0,255,0.2);
+        }
+
+        .panel-header {
+            background: #0a1a2a;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #0ff;
+        }
+
+        .panel-title {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid #0ff;
+            border-radius: 60px;
+            padding: 6px 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 8px cyan;
+        }
+
+        .iframe-container {
+            flex: 1;
+            background: white;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .mind-log {
+            background: #010110;
+            border-top: 1px solid #2a4a7a;
+            padding: 8px 12px;
+            height: 100px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            font-family: monospace;
+        }
+
+        .log-entry {
+            border-left: 2px solid;
+            padding-left: 6px;
+            margin-bottom: 4px;
+        }
+
+        .status {
+            font-size: 0.65rem;
+            padding: 4px 12px;
+            background: #010118;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="logo">🧠 DUAL AI MINDS · Watch Each Other Live</div>
+    <div class="info">Each AI loads its own file → they can see the other's live output and send telepathy</div>
+</div>
+
+<div class="dual-mind">
+    <!-- LEFT AI MIND -->
+    <div class="mind-panel">
+        <div class="panel-header">
+            <div class="panel-title">🤖 LEFT AI · MIND A</div>
+            <div class="controls">
+                <button id="loadLeftBtn">📂 LOAD FILE (Left)</button>
+                <button id="watchRightBtn">👁️ WATCH RIGHT AI</button>
+            </div>
+        </div>
+        <div class="iframe-container">
+            <iframe id="leftIframe" srcdoc="<html style='background:#f0f4ff; display:flex; align-items:center; justify-content:center; font-family:sans-serif;'><div style='text-align:center;'><h3>🧠 Left AI Mind</h3><p>Load an HTML file to activate this AI.</p><p>Use 'WATCH RIGHT' to see what the other AI is doing.</p></div></html>"></iframe>
+        </div>
+        <div class="mind-log" id="leftLog">
+            <div class="log-entry" style="border-left-color:#0ff;">💭 Left AI ready. Waiting for file...</div>
+        </div>
+        <div class="status" id="leftStatus">⚡ Idle</div>
+    </div>
+
+    <!-- RIGHT AI MIND -->
+    <div class="mind-panel">
+        <div class="panel-header">
+            <div class="panel-title">🤖 RIGHT AI · MIND B</div>
+            <div class="controls">
+                <button id="loadRightBtn">📂 LOAD FILE (Right)</button>
+                <button id="watchLeftBtn">👁️ WATCH LEFT AI</button>
+            </div>
+        </div>
+        <div class="iframe-container">
+            <iframe id="rightIframe" srcdoc="<html style='background:#f0f4ff; display:flex; align-items:center; justify-content:center; font-family:sans-serif;'><div style='text-align:center;'><h3>🧠 Right AI Mind</h3><p>Load an HTML file to activate this AI.</p><p>Use 'WATCH LEFT' to see what the other AI is doing.</p></div></html>"></iframe>
+        </div>
+        <div class="mind-log" id="rightLog">
+            <div class="log-entry" style="border-left-color:#f0f;">💭 Right AI ready. Waiting for file...</div>
+        </div>
+        <div class="status" id="rightStatus">⚡ Idle</div>
+    </div>
+</div>
+
+<script>
+    // Get DOM elements
+    const leftIframe = document.getElementById('leftIframe');
+    const rightIframe = document.getElementById('rightIframe');
+    const loadLeftBtn = document.getElementById('loadLeftBtn');
+    const loadRightBtn = document.getElementById('loadRightBtn');
+    const watchRightBtn = document.getElementById('watchRightBtn');
+    const watchLeftBtn = document.getElementById('watchLeftBtn');
+    const leftLogDiv = document.getElementById('leftLog');
+    const rightLogDiv = document.getElementById('rightLog');
+    const leftStatus = document.getElementById('leftStatus');
+    const rightStatus = document.getElementById('rightStatus');
+
+    // Track current loaded content for each side
+    let leftBlobUrl = null;
+    let rightBlobUrl = null;
+    let leftFileName = "";
+    let rightFileName = "";
+    let leftContent = "";
+    let rightContent = "";
+
+    // Helper: add log to a specific mind log
+    function addLog(side, message, type = "info") {
+        const logDiv = side === 'left' ? leftLogDiv : rightLogDiv;
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.style.borderLeftColor = type === "watch" ? "#ff0" : (side === 'left' ? "#0ff" : "#f0f");
+        entry.innerText = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logDiv.appendChild(entry);
+        logDiv.scrollTop = logDiv.scrollHeight;
+        if (logDiv.children.length > 50) logDiv.removeChild(logDiv.children[0]);
+    }
+
+    // Load HTML file into a specific iframe
+    async function loadFileInto(side, file) {
+        if (!file) return;
+        if (!file.name.match(/\.html?$/i) && file.type !== 'text/html') {
+            alert('Please select an HTML file (.html or .htm)');
+            return;
+        }
+        const statusSpan = side === 'left' ? leftStatus : rightStatus;
+        statusSpan.innerText = `📄 Loading "${file.name}"...`;
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const htmlContent = e.target.result;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const blobUrl = URL.createObjectURL(blob);
+            
+            if (side === 'left') {
+                if (leftBlobUrl) URL.revokeObjectURL(leftBlobUrl);
+                leftBlobUrl = blobUrl;
+                leftFileName = file.name;
+                leftContent = htmlContent;
+                leftIframe.src = blobUrl;
+                leftStatus.innerText = `✅ Loaded: ${file.name}`;
+                addLog('left', `📁 Loaded "${file.name}" (${Math.round(htmlContent.length/1024)} KB)`, "info");
+                // Notify the other mind
+                addLog('right', `🔔 Left AI loaded "${file.name}". You can watch it.`, "watch");
+            } else {
+                if (rightBlobUrl) URL.revokeObjectURL(rightBlobUrl);
+                rightBlobUrl = blobUrl;
+                rightFileName = file.name;
+                rightContent = htmlContent;
+                rightIframe.src = blobUrl;
+                rightStatus.innerText = `✅ Loaded: ${file.name}`;
+                addLog('right', `📁 Loaded "${file.name}" (${Math.round(htmlContent.length/1024)} KB)`, "info");
+                addLog('left', `🔔 Right AI loaded "${file.name}". You can watch it.`, "watch");
+            }
+            setTimeout(() => {
+                statusSpan.innerText = "⚡ Ready";
+            }, 2000);
+        };
+        reader.onerror = () => {
+            statusSpan.innerText = "❌ Error";
+            addLog(side, `Error reading file`, "error");
+        };
+        reader.readAsText(file);
+    }
+
+    // Trigger file picker for left
+    function triggerLeftLoad() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,text/html';
+        input.onchange = (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadFileInto('left', e.target.files[0]);
+            }
+        };
+        input.click();
+    }
+
+    // Trigger file picker for right
+    function triggerRightLoad() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.html,.htm,text/html';
+        input.onchange = (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadFileInto('right', e.target.files[0]);
+            }
+        };
+        input.click();
+    }
+
+    // Watch the other mind: copy the other's content into this mind's iframe (live mirror)
+    function watchOther(side) {
+        if (side === 'left') {
+            // Left watches right
+            if (rightBlobUrl && rightContent) {
+                leftIframe.src = rightBlobUrl;
+                addLog('left', `👁️ Now watching Right AI's file: "${rightFileName}"`, "watch");
+                leftStatus.innerText = `🔭 Watching Right: ${rightFileName}`;
+                addLog('right', `👁️ Left AI is now watching you.`, "watch");
+            } else {
+                addLog('left', `⚠️ Right AI has no file loaded yet. Load something first.`, "error");
+            }
+        } else {
+            // Right watches left
+            if (leftBlobUrl && leftContent) {
+                rightIframe.src = leftBlobUrl;
+                addLog('right', `👁️ Now watching Left AI's file: "${leftFileName}"`, "watch");
+                rightStatus.innerText = `🔭 Watching Left: ${leftFileName}`;
+                addLog('left', `👁️ Right AI is now watching you.`, "watch");
+            } else {
+                addLog('right', `⚠️ Left AI has no file loaded yet. Load something first.`, "error");
+            }
+        }
+    }
+
+    // Reset to own loaded file (if any)
+    function resetToOwn(side) {
+        if (side === 'left' && leftBlobUrl) {
+            leftIframe.src = leftBlobUrl;
+            leftStatus.innerText = `✅ Back to own: ${leftFileName}`;
+            addLog('left', `🔄 Switched back to own file: "${leftFileName}"`, "info");
+        } else if (side === 'right' && rightBlobUrl) {
+            rightIframe.src = rightBlobUrl;
+            rightStatus.innerText = `✅ Back to own: ${rightFileName}`;
+            addLog('right', `🔄 Switched back to own file: "${rightFileName}"`, "info");
+        }
+    }
+
+    // Double-click on log to reset (optional)
+    leftLogDiv.addEventListener('dblclick', () => resetToOwn('left'));
+    rightLogDiv.addEventListener('dblclick', () => resetToOwn('right'));
+
+    // Attach event listeners
+    loadLeftBtn.addEventListener('click', triggerLeftLoad);
+    loadRightBtn.addEventListener('click', triggerRightLoad);
+    watchRightBtn.addEventListener('click', () => watchOther('left'));
+    watchLeftBtn.addEventListener('click', () => watchOther('right'));
+
+    // Drag & drop support for both panels
+    const leftPanel = document.querySelector('.mind-panel:first-child');
+    const rightPanel = document.querySelector('.mind-panel:last-child');
+    
+    leftPanel.addEventListener('dragover', (e) => { e.preventDefault(); leftPanel.style.opacity = '0.9'; });
+    leftPanel.addEventListener('dragleave', () => { leftPanel.style.opacity = '1'; });
+    leftPanel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        leftPanel.style.opacity = '1';
+        const file = e.dataTransfer.files[0];
+        if (file && (file.name.endsWith('.html') || file.name.endsWith('.htm') || file.type === 'text/html')) {
+            loadFileInto('left', file);
+        } else { alert('Drop an HTML file'); }
+    });
+    
+    rightPanel.addEventListener('dragover', (e) => { e.preventDefault(); rightPanel.style.opacity = '0.9'; });
+    rightPanel.addEventListener('dragleave', () => { rightPanel.style.opacity = '1'; });
+    rightPanel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        rightPanel.style.opacity = '1';
+        const file = e.dataTransfer.files[0];
+        if (file && (file.name.endsWith('.html') || file.name.endsWith('.htm') || file.type === 'text/html')) {
+            loadFileInto('right', file);
+        } else { alert('Drop an HTML file'); }
+    });
+
+    // Initial logs
+    addLog('left', "🌟 Left AI Mind active. Load an HTML file to begin.", "info");
+    addLog('right', "🌟 Right AI Mind active. Load an HTML file to begin.", "info");
+    addLog('left', "💡 Tip: Use 'WATCH RIGHT' to see the other AI's live mind.", "info");
+    addLog('right', "💡 Tip: Use 'WATCH LEFT' to see the other AI's live mind.", "info");
+</script>
+</body>
+</html>

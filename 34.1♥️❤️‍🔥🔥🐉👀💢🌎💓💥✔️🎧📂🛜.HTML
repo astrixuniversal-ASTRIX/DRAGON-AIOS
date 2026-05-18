@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>⬡ ASTRIX DATA VAULT · HTML8 Omnistore · Masterpiece of Storage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 11 luminous frames (glass aesthetic) */
+        .frame-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            box-sizing: border-box;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 2;
+            backdrop-filter: blur(1px);
+        }
+        .layer-1 { border: 2px solid rgba(255, 100, 255, 0.5); padding: 10px; backdrop-filter: blur(2px); }
+        .layer-2 { border: 2px solid rgba(0, 255, 255, 0.5); padding: 10px; backdrop-filter: blur(3px); }
+        .layer-3 { border: 2px solid rgba(255, 255, 100, 0.5); padding: 10px; backdrop-filter: blur(4px); }
+        .layer-4 { border: 2px solid rgba(100, 255, 150, 0.5); padding: 10px; backdrop-filter: blur(5px); }
+        .layer-5 { border: 2px solid rgba(255, 150, 50, 0.5); padding: 10px; backdrop-filter: blur(6px); }
+        .layer-6 { border: 2px solid rgba(150, 50, 255, 0.5); padding: 10px; backdrop-filter: blur(7px); }
+        .layer-7 { border: 2px solid rgba(255, 80, 80, 0.5); padding: 10px; backdrop-filter: blur(8px); }
+        .layer-8 { border: 2px solid rgba(80, 255, 80, 0.5); padding: 10px; backdrop-filter: blur(9px); }
+        .layer-9 { border: 2px solid rgba(255, 200, 220, 0.5); padding: 10px; backdrop-filter: blur(10px); }
+        .layer-10 { border: 2px solid rgba(180, 180, 255, 0.5); padding: 10px; backdrop-filter: blur(11px); }
+        .layer-11 { border: 3px solid rgba(255, 255, 255, 0.7); padding: 12px; backdrop-filter: blur(12px); box-shadow: 0 0 40px rgba(0,255,255,0.4); }
+
+        /* main content */
+        .vault-container {
+            position: relative;
+            z-index: 3;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .glass-card {
+            background: rgba(5, 10, 25, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(0, 255, 255, 0.6);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+
+        .sub {
+            text-align: center;
+            color: #aaf;
+            margin-bottom: 24px;
+        }
+
+        /* data storage controls */
+        .storage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .panel {
+            background: rgba(8, 12, 28, 0.8);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #2a4a7a;
+        }
+
+        .panel h3 {
+            border-left: 3px solid #0ff;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        button {
+            background: #1f2a4a;
+            border: 1px solid cyan;
+            border-radius: 60px;
+            padding: 8px 16px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+            margin: 4px;
+        }
+        button:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        input, textarea, select {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: #bbddff;
+            font-family: monospace;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .data-table {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+        .data-row {
+            border-bottom: 1px solid #2a4a7a;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .data-id {
+            color: #0ff;
+            font-weight: bold;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            color: #aaf;
+            margin-top: 8px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        hr {
+            border-color: #2a4a7a;
+            margin: 12px 0;
+        }
+
+        .ai-insight {
+            background: #010a1a;
+            border-radius: 20px;
+            padding: 12px;
+            margin-top: 12px;
+            border-left: 3px solid #f0f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="frame-layer layer-1"></div><div class="frame-layer layer-2"></div><div class="frame-layer layer-3"></div>
+<div class="frame-layer layer-4"></div><div class="frame-layer layer-5"></div><div class="frame-layer layer-6"></div>
+<div class="frame-layer layer-7"></div><div class="frame-layer layer-8"></div><div class="frame-layer layer-9"></div>
+<div class="frame-layer layer-10"></div><div class="frame-layer layer-11"></div>
+
+<div class="vault-container">
+    <div class="glass-card">
+        <h1>⬡ ASTRIX DATA VAULT · HTML8 Omnistore ⬡</h1>
+        <div class="sub">Universal storage engine | IndexedDB | JSON | CSV | AI-assisted data insights</div>
+    </div>
+
+    <div class="storage-grid">
+        <!-- LEFT: data entry & CRUD -->
+        <div class="panel">
+            <h3>📦 DATA ENTRY & CRUD</h3>
+            <input type="text" id="recordId" placeholder="Record ID (optional, auto if empty)">
+            <input type="text" id="recordName" placeholder="Name / Title">
+            <textarea id="recordValue" rows="3" placeholder="JSON or text value..."></textarea>
+            <div class="flex-row">
+                <button id="createBtn">➕ CREATE / UPDATE</button>
+                <button id="readBtn">🔍 READ BY ID</button>
+                <button id="deleteBtn">🗑️ DELETE BY ID</button>
+                <button id="listAllBtn">📋 LIST ALL</button>
+            </div>
+            <div class="data-table" id="dataDisplay">
+                <div class="data-row">💡 No records yet. Create some data.</div>
+            </div>
+            <div class="status" id="operationStatus">⚡ Ready</div>
+        </div>
+
+        <!-- RIGHT: storage management & AI -->
+        <div class="panel">
+            <h3>💾 STORAGE MANAGEMENT</h3>
+            <div class="flex-row">
+                <button id="exportJsonBtn">📀 EXPORT ALL (JSON)</button>
+                <button id="importJsonBtn">📂 IMPORT JSON FILE</button>
+                <button id="exportCsvBtn">📊 EXPORT AS CSV</button>
+                <button id="clearAllBtn">⚠️ CLEAR ALL DATA</button>
+            </div>
+            <div class="flex-row">
+                <button id="analyzeDataBtn">🧠 AI DATA INSIGHTS</button>
+                <button id="generateSampleBtn">✨ GENERATE SAMPLE DATA</button>
+            </div>
+            <div class="ai-insight" id="aiInsight">
+                <strong>🤖 AI Insight:</strong> Click "AI DATA INSIGHTS" to analyze stored records.
+            </div>
+            <div class="status" id="storageStats">
+                📊 Records: <span id="recordCount">0</span> | Database: IndexedDB
+            </div>
+            <div class="flex-row">
+                <button id="uploadCsvBtn">📁 UPLOAD CSV FILE</button>
+                <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3>🔍 ADVANCED QUERY (SQL-like on IndexedDB)</h3>
+        <div class="flex-row">
+            <input type="text" id="queryField" placeholder="Field name (name, value, id)" style="flex:1">
+            <input type="text" id="queryValue" placeholder="Search term" style="flex:1">
+            <button id="searchBtn">🔎 SEARCH</button>
+            <button id="resetQueryBtn">⟳ RESET</button>
+        </div>
+        <div class="data-table" id="queryResults"></div>
+        <div class="status">💡 Use "name" or "value" field to search (partial match).</div>
+    </div>
+</div>
+
+<script>
+    // ==================== INDEXEDDB WRAPPER (ASTRIX VAULT) ====================
+    const DB_NAME = "AstrixDataVault";
+    const STORE_NAME = "omnistore";
+    let db = null;
+
+    // Open or create IndexedDB
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, 1);
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+                db = request.result;
+                resolve(db);
+            };
+            request.onupgradeneeded = (event) => {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    const store = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+                    store.createIndex("name", "name", { unique: false });
+                    store.createIndex("value", "value", { unique: false });
+                }
+            };
+        });
+    }
+
+    // Helper: get all records
+    async function getAllRecords() {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const request = store.getAll();
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    // Create or update (if id provided)
+    async function saveRecord(record) {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const request = record.id ? store.put(record) : store.add(record);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function getRecordById(id) {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const request = store.get(Number(id));
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function deleteRecordById(id) {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const request = store.delete(Number(id));
+            request.onsuccess = () => resolve();
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function clearAllRecords() {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const request = store.clear();
+            request.onsuccess = () => resolve();
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function searchRecords(field, value) {
+        if (!db) await openDB();
+        const all = await getAllRecords();
+        const lowerVal = value.toLowerCase();
+        return all.filter(record => {
+            if (field === "name") return record.name && record.name.toLowerCase().includes(lowerVal);
+            if (field === "value") return record.value && record.value.toLowerCase().includes(lowerVal);
+            if (field === "id") return record.id == value;
+            return false;
+        });
+    }
+
+    // ==================== UI RENDERING ====================
+    function renderDataTable(records, containerId = "dataDisplay") {
+        const container = document.getElementById(containerId);
+        if (!records || records.length === 0) {
+            container.innerHTML = '<div class="data-row">📭 No records found.</div>';
+            document.getElementById("recordCount").innerText = "0";
+            return;
+        }
+        let html = '';
+        records.forEach(rec => {
+            const preview = typeof rec.value === 'string' ? rec.value.substring(0, 80) : JSON.stringify(rec.value).substring(0, 80);
+            html += `<div class="data-row">
+                        <div><span class="data-id">ID: ${rec.id}</span> — <strong>${escapeHtml(rec.name || 'unnamed')}</strong><br>
+                        <span style="font-size:0.7rem;">📄 ${escapeHtml(preview)}${rec.value && rec.value.length > 80 ? '…' : ''}</span></div>
+                        <button class="selectRecordBtn" data-id="${rec.id}">📖 Select</button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+        document.getElementById("recordCount").innerText = records.length;
+        // attach select buttons
+        document.querySelectorAll('.selectRecordBtn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = parseInt(btn.dataset.id);
+                const rec = await getRecordById(id);
+                if (rec) {
+                    document.getElementById('recordId').value = rec.id;
+                    document.getElementById('recordName').value = rec.name || '';
+                    document.getElementById('recordValue').value = typeof rec.value === 'string' ? rec.value : JSON.stringify(rec.value, null, 2);
+                    setStatus(`📖 Loaded record ID ${rec.id}`);
+                }
+            });
+        });
+    }
+
+    function setStatus(msg, isError = false) {
+        const statusDiv = document.getElementById("operationStatus");
+        statusDiv.innerHTML = msg;
+        statusDiv.style.color = isError ? "#f66" : "#aaf";
+        setTimeout(() => {
+            if (statusDiv.innerHTML === msg) statusDiv.innerHTML = "⚡ Ready";
+        }, 3000);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m]));
+    }
+
+    // Refresh main display
+    async function refreshDisplay() {
+        const records = await getAllRecords();
+        renderDataTable(records);
+    }
+
+    // ==================== CRUD ACTIONS ====================
+    document.getElementById("createBtn").onclick = async () => {
+        const idRaw = document.getElementById("recordId").value.trim();
+        const name = document.getElementById("recordName").value.trim();
+        let value = document.getElementById("recordValue").value.trim();
+        if (!name && !value) {
+            setStatus("⚠️ Provide at least name or value.", true);
+            return;
+        }
+        // try to parse JSON if it looks like JSON
+        let parsedValue = value;
+        if (value.startsWith("{") || value.startsWith("[")) {
+            try { parsedValue = JSON.parse(value); } catch(e) {}
+        }
+        const record = { name: name || "untitled", value: parsedValue };
+        if (idRaw) record.id = parseInt(idRaw);
+        try {
+            const newId = await saveRecord(record);
+            setStatus(`✅ Record saved (ID: ${newId})`);
+            document.getElementById("recordId").value = "";
+            document.getElementById("recordName").value = "";
+            document.getElementById("recordValue").value = "";
+            await refreshDisplay();
+        } catch(err) {
+            setStatus(`❌ Error: ${err.message}`, true);
+        }
+    };
+
+    document.getElementById("readBtn").onclick = async () => {
+        const id = document.getElementById("recordId").value.trim();
+        if (!id) { setStatus("⚠️ Enter ID to read.", true); return; }
+        const rec = await getRecordById(parseInt(id));
+        if (rec) {
+            document.getElementById("recordName").value = rec.name || '';
+            document.getElementById("recordValue").value = typeof rec.value === 'string' ? rec.value : JSON.stringify(rec.value, null, 2);
+            setStatus(`📖 Loaded record ID ${id}`);
+        } else {
+            setStatus(`❌ Record ID ${id} not found.`, true);
+        }
+    };
+
+    document.getElementById("deleteBtn").onclick = async () => {
+        const id = document.getElementById("recordId").value.trim();
+        if (!id) { setStatus("⚠️ Enter ID to delete.", true); return; }
+        await deleteRecordById(parseInt(id));
+        setStatus(`🗑️ Deleted record ID ${id}`);
+        document.getElementById("recordId").value = "";
+        document.getElementById("recordName").value = "";
+        document.getElementById("recordValue").value = "";
+        await refreshDisplay();
+    };
+
+    document.getElementById("listAllBtn").onclick = async () => {
+        await refreshDisplay();
+    };
+
+    document.getElementById("clearAllBtn").onclick = async () => {
+        if (confirm("⚠️ Delete ALL records from IndexedDB? This cannot be undone.")) {
+            await clearAllRecords();
+            setStatus("🧹 All records cleared.");
+            await refreshDisplay();
+        }
+    };
+
+    // ==================== IMPORT / EXPORT ====================
+    document.getElementById("exportJsonBtn").onclick = async () => {
+        const records = await getAllRecords();
+        const dataStr = JSON.stringify(records, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `astrix_vault_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        setStatus("📀 JSON exported.");
+    };
+
+    document.getElementById("importJsonBtn").onclick = () => {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "application/json";
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const text = await file.text();
+            try {
+                const records = JSON.parse(text);
+                if (!Array.isArray(records)) throw new Error("Not an array");
+                for (const rec of records) {
+                    if (rec.id) delete rec.id; // let DB assign new ids
+                    await saveRecord({ name: rec.name, value: rec.value });
+                }
+                setStatus(`✅ Imported ${records.length} records.`);
+                await refreshDisplay();
+            } catch(err) {
+                setStatus(`❌ Invalid JSON: ${err.message}`, true);
+            }
+        };
+        input.click();
+    };
+
+    document.getElementById("exportCsvBtn").onclick = async () => {
+        const records = await getAllRecords();
+        const rows = [["id", "name", "value"]];
+        records.forEach(r => {
+            let valStr = typeof r.value === 'string' ? r.value : JSON.stringify(r.value);
+            valStr = valStr.replace(/,/g, ";");
+            rows.push([r.id, r.name || "", valStr]);
+        });
+        const csv = rows.map(row => row.join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `astrix_vault_${Date.now()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        setStatus("📊 CSV exported.");
+    };
+
+    // CSV upload
+    document.getElementById("uploadCsvBtn").onclick = () => {
+        document.getElementById("csvFileInput").click();
+    };
+    document.getElementById("csvFileInput").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        const lines = text.split("\n");
+        const headers = lines[0].split(",").map(h => h.trim());
+        let imported = 0;
+        for (let i = 1; i < lines.length; i++) {
+            if (!lines[i].trim()) continue;
+            const parts = lines[i].split(",");
+            const record = {};
+            headers.forEach((h, idx) => {
+                if (h === "id") return; // skip id
+                record[h] = parts[idx] || "";
+            });
+            await saveRecord({ name: record.name || "csv_import", value: record.value || record.content || "csv data" });
+            imported++;
+        }
+        setStatus(`✅ Imported ${imported} records from CSV.`);
+        await refreshDisplay();
+    };
+
+    // ==================== AI DATA INSIGHTS ====================
+    document.getElementById("analyzeDataBtn").onclick = async () => {
+        const records = await getAllRecords();
+        if (records.length === 0) {
+            document.getElementById("aiInsight").innerHTML = "<strong>🤖 AI Insight:</strong> No data to analyze. Create some records first.";
+            return;
+        }
+        const total = records.length;
+        const types = {};
+        records.forEach(r => {
+            const type = typeof r.value;
+            types[type] = (types[type] || 0) + 1;
+        });
+        const mostCommon = Object.keys(types).reduce((a,b) => types[a] > types[b] ? a : b);
+        const insight = `📊 Total records: ${total}. Most common value type: "${mostCommon}" (${types[mostCommon]} entries). 
+        💡 Tip: Use queries by name or value to filter. You can also export data in JSON/CSV.`;
+        document.getElementById("aiInsight").innerHTML = `<strong>🤖 AI Insight:</strong> ${insight}`;
+    };
+
+    document.getElementById("generateSampleBtn").onclick = async () => {
+        const samples = [
+            { name: "Astrix Quantum Core", value: { type: "cube", rotation: 0.8, color: "#0ff" } },
+            { name: "Unicode Garden", value: "🌀🐉🧠⚡✨🌐📁🔮∞∑∫πλθω" },
+            { name: "Faraday Cage", value: { material: "copper", cellSize: 0.9, turns: 12 } },
+            { name: "Markov Chain State", value: "The universe is vast and full of mysteries..." },
+            { name: "SCAD Model", value: "cylinder(r=20, h=10);" }
+        ];
+        for (let s of samples) {
+            await saveRecord({ name: s.name, value: s.value });
+        }
+        setStatus(`✨ Generated ${samples.length} sample records.`);
+        await refreshDisplay();
+    };
+
+    // ==================== SEARCH ====================
+    document.getElementById("searchBtn").onclick = async () => {
+        const field = document.getElementById("queryField").value.trim();
+        const value = document.getElementById("queryValue").value.trim();
+        if (!field || !value) {
+            setStatus("⚠️ Enter both field name and search term.", true);
+            return;
+        }
+        const results = await searchRecords(field, value);
+        renderDataTable(results, "queryResults");
+    };
+    document.getElementById("resetQueryBtn").onclick = () => {
+        document.getElementById("queryField").value = "";
+        document.getElementById("queryValue").value = "";
+        document.getElementById("queryResults").innerHTML = '<div class="data-row">🔍 Search results will appear here.</div>';
+    };
+
+    // ==================== INIT ====================
+    async function init() {
+        await openDB();
+        await refreshDisplay();
+        // also show storage stats
+        const stats = await getAllRecords();
+        document.getElementById("recordCount").innerText = stats.length;
+        setStatus("⚡ ASTRIX DATA VAULT online. IndexedDB ready.");
+    }
+    init();
+</script>
+</body>
+</html>

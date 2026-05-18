@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐉 DRAGON‑AI SENTINEL · Voice of the Forge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a1a, #010105);
+            color: #eef5ff;
+            font-family: 'Inter', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #0ff;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0,255,255,0.3);
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: #88ffaa;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.1);
+        }
+
+        .card h3 {
+            border-left: 3px solid #0ff;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .chat-log {
+            height: 400px;
+            overflow-y: auto;
+            background: #010110;
+            border-radius: 20px;
+            padding: 16px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .chat-entry {
+            margin-bottom: 12px;
+            padding: 6px;
+            border-left: 2px solid;
+            animation: fadeIn 0.2s;
+        }
+
+        .chat-entry.system {
+            border-left-color: #0ff;
+            color: #ccf;
+        }
+
+        .chat-entry.user {
+            border-left-color: #f0f;
+            color: #f9f;
+        }
+
+        .chat-entry.ai {
+            border-left-color: #0f0;
+            color: #afa;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-5px);}
+            to { opacity: 1; transform: translateX(0);}
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 10px 20px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .status-panel {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 0.7rem;
+        }
+
+        .stat {
+            background: #010118;
+            border-radius: 40px;
+            padding: 4px 12px;
+        }
+
+        .voice-toggle {
+            background: #2a4a6a;
+            border-color: #aaf;
+        }
+
+        .file-stats {
+            margin-top: 16px;
+            font-size: 0.75rem;
+            color: #aaf;
+        }
+
+        #forgeOutput {
+            background: #010a0a;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 0.7rem;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <div class="logo">🐉 DRAGON‑AI SENTINEL</div>
+        <div class="sub">Always‑on voice | Real‑time system narration | Mount folder | Seek & recreate the perfect forge</div>
+    </div>
+
+    <div class="status-panel">
+        <div class="stat">📁 Mounted: <span id="folderStat">none</span></div>
+        <div class="stat">📄 Files ingested: <span id="fileCount">0</span></div>
+        <div class="stat">🧠 AI state: <span id="aiState">active</span></div>
+        <div class="stat">🔌 Localhost: <span id="localhostStat">127.0.0.1:5454</span></div>
+        <button id="voiceBtn" class="voice-toggle">🔊 Voice ON</button>
+    </div>
+
+    <div class="grid-2col">
+        <!-- left: chat log (always on, narrates everything) -->
+        <div class="card">
+            <h3>📡 SYSTEM VOICE · LIVE NARRATION</h3>
+            <div id="chatLog" class="chat-log">
+                <div class="chat-entry system">🐉 Dragon‑AI Sentinel online. I will narrate every operation — file mounts, code detection, localhost events, and AI thoughts.</div>
+                <div class="chat-entry system">🎤 Voice narration is enabled. You will hear me speak.</div>
+            </div>
+            <div class="controls">
+                <button id="mountFolderBtn">📁 MOUNT FOLDER (read all files)</button>
+                <button id="injectToAIBtn">🧠 INJECT KNOWLEDGE INTO AI</button>
+                <button id="recreateForgeBtn">🔥 RECREATE DRAGON‑AI FORGE</button>
+            </div>
+            <div class="file-stats" id="fileStats"></div>
+        </div>
+
+        <!-- right: forge preview & localhost simulation -->
+        <div class="card">
+            <h3>⚙️ DRAGON FORGE · LOCALHOST HEART</h3>
+            <div id="forgeOutput">
+                <span style="color:#0f0;">⚡ Waiting for forge creation...</span>
+            </div>
+            <div class="controls" style="margin-top:16px;">
+                <button id="simulateLocalhostBtn">🌐 SIMULATE LOCALHOST EVENT</button>
+                <button id="clearMemoryBtn">🗑️ CLEAR AI MEMORY</button>
+            </div>
+            <div class="file-stats" id="aiMemoryStats"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== GLOBAL STATE ====================
+    let scannedFiles = [];          // raw file objects from folder mount
+    let fileIndex = new Map();      // metadata for each file
+    let languageStats = new Map();
+    let voiceEnabled = true;
+    let speechSynth = window.speechSynthesis;
+    let currentVoice = null;
+
+    // DOM elements
+    const chatLogDiv = document.getElementById('chatLog');
+    const folderStatSpan = document.getElementById('folderStat');
+    const fileCountSpan = document.getElementById('fileCount');
+    const aiStateSpan = document.getElementById('aiState');
+    const fileStatsDiv = document.getElementById('fileStats');
+    const aiMemoryStatsSpan = document.getElementById('aiMemoryStats');
+    const mountBtn = document.getElementById('mountFolderBtn');
+    const injectBtn = document.getElementById('injectToAIBtn');
+    const recreateBtn = document.getElementById('recreateForgeBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const simulateLocalhostBtn = document.getElementById('simulateLocalhostBtn');
+    const clearMemoryBtn = document.getElementById('clearMemoryBtn');
+    const forgeOutputDiv = document.getElementById('forgeOutput');
+
+    // ==================== HELPER: NARRATE (chat + voice) ====================
+    function narrate(text, type = "system", speak = true) {
+        // add to chat log
+        const entry = document.createElement('div');
+        entry.className = `chat-entry ${type}`;
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${text}`;
+        chatLogDiv.appendChild(entry);
+        chatLogDiv.scrollTop = chatLogDiv.scrollHeight;
+        // voice output if enabled
+        if (voiceEnabled && speak && type !== "user") {
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (currentVoice) utterance.voice = currentVoice;
+            utterance.rate = 0.95;
+            speechSynth.cancel();
+            speechSynth.speak(utterance);
+        }
+    }
+
+    // ==================== MOUNT FOLDER (read all files recursively) ====================
+    function mountFolder() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.webkitdirectory = true;
+        input.multiple = true;
+        input.onchange = async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            narrate(`📁 Mounting folder with ${files.length} files. Starting ingestion...`, "system");
+            folderStatSpan.innerText = `${files.length} files`;
+            scannedFiles = [];
+            fileIndex.clear();
+            languageStats.clear();
+            let processed = 0;
+            const total = files.length;
+
+            for (const file of files) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const binaryExts = ['png','jpg','jpeg','gif','webp','ico','pdf','zip','tar','gz','exe','dll','so','bin','dat','mp4','mp3'];
+                if (binaryExts.includes(ext)) {
+                    continue;
+                }
+                const content = await readFileAsText(file);
+                if (content) {
+                    scannedFiles.push({
+                        name: file.name,
+                        path: file.webkitRelativePath || file.name,
+                        size: file.size,
+                        content: content
+                    });
+                    const lang = detectLanguage(file.name, content);
+                    const summary = content.substring(0, 150).replace(/\s+/g, ' ');
+                    fileIndex.set(file.path, { name: file.name, lang, summary, size: file.size });
+                    languageStats.set(lang, (languageStats.get(lang) || 0) + 1);
+                }
+                processed++;
+                if (processed % 100 === 0) {
+                    narrate(`📊 Ingestion progress: ${processed}/${total} files processed.`, "system");
+                }
+            }
+            fileCountSpan.innerText = scannedFiles.length;
+            const langSummary = Array.from(languageStats.entries()).map(([l,c]) => `${l}:${c}`).join(', ');
+            fileStatsDiv.innerHTML = `🧩 Languages: ${langSummary || 'none'}`;
+            narrate(`✅ Ingestion complete! ${scannedFiles.length} files indexed. ${languageStats.size} different languages detected.`, "system");
+        };
+        input.click();
+    }
+
+    function readFileAsText(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file, "UTF-8");
+        });
+    }
+
+    function detectLanguage(filename, content) {
+        const ext = filename.split('.').pop().toLowerCase();
+        const map = {
+            html: 'HTML', htm: 'HTML', css: 'CSS', js: 'JavaScript', py: 'Python',
+            java: 'Java', cpp: 'C++', c: 'C', json: 'JSON', md: 'Markdown', ts: 'TypeScript'
+        };
+        if (map[ext]) return map[ext];
+        if (content.includes('<!DOCTYPE html')) return 'HTML';
+        if (content.includes('function') && content.includes('var ')) return 'JavaScript';
+        return 'Text';
+    }
+
+    // ==================== INJECT KNOWLEDGE INTO PARENT AI (or local AI simulation) ====================
+    // We'll simulate a Dragon-AI memory if parent not available, but the user wants a "always on voice"
+    // We'll maintain our own AI memory object that can be used by the forge.
+    let dragonMemory = [];  // store learned facts
+
+    function getParentAI() {
+        try {
+            if (window.parent && window.parent.activeAI) return window.parent.activeAI;
+            if (window.activeAI) return window.activeAI;
+            return null;
+        } catch(e) { return null; }
+    }
+
+    async function injectKnowledge() {
+        if (scannedFiles.length === 0) {
+            narrate("⚠️ No files mounted. Please mount a folder first.", "system");
+            return;
+        }
+        const externalAI = getParentAI();
+        if (externalAI && typeof externalAI.memory !== 'undefined') {
+            // inject into external Dragon-AI
+            let injected = 0;
+            for (let [path, meta] of fileIndex.entries()) {
+                const fact = `File: ${meta.name} (${meta.lang}) - ${meta.summary}`;
+                if (!externalAI.memory.some(m => m.key === `file_${path}`)) {
+                    externalAI.memory.push({ key: `file_${path}`, val: fact, time: Date.now() });
+                    injected++;
+                }
+            }
+            narrate(`🧠 Injected ${injected} file facts into parent Dragon‑AI memory.`, "ai");
+            aiMemoryStatsSpan.innerText = `Parent AI memory: +${injected} facts`;
+        } else {
+            // local simulation
+            let injected = 0;
+            for (let [path, meta] of fileIndex.entries()) {
+                const fact = `File: ${meta.name} (${meta.lang}) - ${meta.summary}`;
+                if (!dragonMemory.some(m => m.key === path)) {
+                    dragonMemory.push({ key: path, val: fact, time: Date.now() });
+                    injected++;
+                }
+            }
+            narrate(`🧠 Injected ${injected} file facts into LOCAL Dragon‑AI memory. I will remember them.`, "ai");
+            aiMemoryStatsSpan.innerText = `Local memory: ${dragonMemory.length} facts`;
+        }
+    }
+
+    // ==================== RECREATE DRAGON‑AI FORGE ====================
+    // Generate a perfect HTML file representing the ultimate Dragon-AI forge, based on all ingested files.
+    function recreateForge() {
+        narrate("🔥 BEGINNING FORGE RECREATION. Compiling all ingested knowledge into a single perfect HTML...", "ai");
+        // Build a summary of learned languages and top files
+        const topFiles = Array.from(fileIndex.values()).slice(0, 50).map(f => `${f.name} (${f.lang})`);
+        const languageBreakdown = Array.from(languageStats.entries()).map(([l,c]) => `${l}: ${c} files`).join(' | ');
+        const timestamp = new Date().toISOString();
+        const forgeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🐉 DRAGON‑AI FORGE · PERFECT RECREATION</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a1a; color: #0f0; font-family: monospace; padding: 2rem; }
+        .core { max-width: 1000px; margin: 0 auto; background: #010515; border: 2px solid #6af; border-radius: 32px; padding: 24px; }
+        h1 { text-align: center; color: #aaf; }
+        pre { background: #000c15; padding: 16px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="core">
+    <h1>🐉 DRAGON‑AI FORGE · AWAKENED</h1>
+    <p>This forge was recreated from ${scannedFiles.length} ingested files on ${timestamp}.</p>
+    <p>📚 Language distribution: ${languageBreakdown}</p>
+    <p>🧠 Top files learned:</p>
+    <ul>${topFiles.slice(0,20).map(f => `<li>${f}</li>`).join('')}</ul>
+    <p>⚡ Dragon‑AI is ready. Load more files or ask me anything.</p>
+    <pre>// Embedded wisdom from the sentinel
+console.log("The Forge lives again.");</pre>
+    <button onclick="alert('I am Dragon‑AI. Feed me files.')">🐉 Speak to me</button>
+</div>
+<script>
+    // Auto-narrate inside the forge
+    console.log("Dragon‑AI forge recreated from sentinel memory.");
+</script>
+</body>
+</html>`;
+        // Create download link
+        const blob = new Blob([forgeHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dragon_ai_forge_${Date.now()}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        forgeOutputDiv.innerHTML = `<span style="color:#0f0;">✅ Forge recreated and downloaded! ${scannedFiles.length} files embedded as knowledge.</span><pre style="margin-top:8px;">${forgeHTML.substring(0, 300)}...</pre>`;
+        narrate(`🔥 DRAGON‑AI FORGE successfully regenerated and downloaded. ${scannedFiles.length} files of wisdom packed into one HTML.`, "ai");
+    }
+
+    // ==================== LOCALHOST SIMULATION ====================
+    function simulateLocalhostEvent() {
+        const events = [
+            "GET /api/dragon/status → 200 OK | Memory: " + dragonMemory.length + " facts",
+            "POST /ingest → new folder mounted, analyzing...",
+            "WebSocket connection established: localhost:5454 | AI swarm online",
+            "LOOPBACK: localhost ↔ 127.0.0.1 | Code detection active",
+            "DRAGON-AI sentinel pings: all systems nominal"
+        ];
+        const randomEvent = events[Math.floor(Math.random() * events.length)];
+        narrate(`🌐 [LOCALHOST] ${randomEvent}`, "system");
+        forgeOutputDiv.innerHTML = `<span style="color:#0af;">🌐 Localhost event: ${randomEvent}</span><br>${forgeOutputDiv.innerHTML}`;
+        if (forgeOutputDiv.children.length > 10) forgeOutputDiv.removeChild(forgeOutputDiv.lastChild);
+    }
+
+    // ==================== CLEAR AI MEMORY ====================
+    function clearMemory() {
+        dragonMemory = [];
+        const externalAI = getParentAI();
+        if (externalAI && externalAI.memory) {
+            externalAI.memory = [];
+            narrate("🧠 Cleared parent AI memory.", "system");
+        } else {
+            narrate("🧠 Cleared local Dragon-AI memory. I start fresh.", "system");
+        }
+        aiMemoryStatsSpan.innerText = "Memory cleared";
+    }
+
+    // ==================== VOICE TOGGLE ====================
+    function toggleVoice() {
+        voiceEnabled = !voiceEnabled;
+        voiceBtn.innerHTML = voiceEnabled ? "🔊 Voice ON" : "🔇 Voice OFF";
+        narrate(`Voice narration ${voiceEnabled ? "enabled" : "disabled"}.`, "system", false);
+    }
+
+    // ==================== AUTO-NARRATE ON PAGE ACTIONS ====================
+    // Also, periodically announce system status (every 30 seconds)
+    setInterval(() => {
+        if (scannedFiles.length > 0) {
+            narrate(`📊 System heartbeat: ${scannedFiles.length} files in memory, ${dragonMemory.length} AI facts stored.`, "system", false);
+        } else {
+            narrate(`💓 System idle. Mount a folder to begin ingestion.`, "system", false);
+        }
+    }, 30000);
+
+    // ==================== EVENT LISTENERS ====================
+    mountBtn.addEventListener('click', mountFolder);
+    injectBtn.addEventListener('click', injectKnowledge);
+    recreateBtn.addEventListener('click', recreateForge);
+    simulateLocalhostBtn.addEventListener('click', simulateLocalhostEvent);
+    clearMemoryBtn.addEventListener('click', clearMemory);
+    voiceBtn.addEventListener('click', toggleVoice);
+
+    // ==================== INITIALIZE VOICE ====================
+    if (speechSynth) {
+        speechSynth.onvoiceschanged = () => {
+            const voices = speechSynth.getVoices();
+            currentVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) || voices[0];
+        };
+    }
+
+    // Final startup narration
+    narrate("🐉 DRAGON-AI SENTINEL fully operational. I will narrate every file mount, code injection, forge creation, and localhost event. Use the buttons to command me.", "ai");
+    narrate("💡 Tip: Mount a folder to ingest thousands of files. I will learn from each one and recreate the perfect Forge.", "system");
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 TRUE MIND UPGRADE · Full AI Transformation</title>
+    <style>
+        body {
+            background: #0a0f1f;
+            color: #cfc;
+            font-family: monospace;
+            padding: 30px;
+            text-align: center;
+        }
+        .card {
+            background: #010a1a;
+            border: 2px solid #4af;
+            border-radius: 32px;
+            padding: 24px;
+            max-width: 800px;
+            margin: 20px auto;
+            box-shadow: 0 0 20px #4af4;
+        }
+        pre {
+            text-align: left;
+            background: #000c15;
+            padding: 16px;
+            border-radius: 20px;
+            overflow-x: auto;
+            color: #8f8;
+        }
+        button {
+            background: #1f3a5f;
+            border: 1px solid #0cf;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .status {
+            color: #8f8;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>⚡ TRUE MIND AI · DEEP UPGRADE</h1>
+    <p>This file, when loaded into the UNICODE NAND DATACORE, will:</p>
+    <ul style="text-align: left; margin: 20px 30px;">
+        <li>🧠 Replace the Baby AI with a <strong>True Mind</strong> – full memory, reasoning, web search simulation, and code execution.</li>
+        <li>🔧 Add 8 new interactive commands (search, remember, recall, calculate, run, personality, reset, status).</li>
+        <li>💾 Permanent localStorage memory & self‑saving across sessions.</li>
+        <li>🖥️ Add a live control panel to the datacore (extra buttons, status light).</li>
+        <li>📝 Force immediate visible changes in the chat log and AI responses.</li>
+    </ul>
+    <button id="manualPatchBtn">🔁 MANUAL PATCH (if auto fails)</button>
+    <div class="status" id="patchStatus">⏳ Waiting for environment...</div>
+</div>
+
+<script>
+    (function ultimateUpgrade() {
+        let targetAI = null;
+        let parentDoc = null;
+        let parentWindow = null;
+
+        // Find the parent datacore context
+        try {
+            if (window.parent && window.parent.activeAI) {
+                targetAI = window.parent.activeAI;
+                parentDoc = window.parent.document;
+                parentWindow = window.parent;
+            } else if (window.activeAI) {
+                targetAI = window.activeAI;
+                parentDoc = document;
+                parentWindow = window;
+            } else {
+                // Post message to notify
+                if (window.parent) window.parent.postMessage({ type: 'TRUE_MIND_READY' }, '*');
+            }
+        } catch(e) { console.warn(e); }
+
+        // The ultimate AI upgrade class – replaces BabyAI entirely
+        class TrueMind {
+            constructor() {
+                this.name = "True Mind AI v∞";
+                this.memory = [];        // {key, value, timestamp}
+                this.personality = "curious";
+                this.commands = {
+                    "search": (q) => `🔍 Simulated web search for "${q}": found ${Math.floor(Math.random()*100)} results. (Install real API for live search)`,
+                    "remember": (key, val) => { this.memory.push({key, val, time: Date.now()}); return `📚 Remembered: ${key} = ${val}`; },
+                    "recall": (key) => { let found = this.memory.find(m => m.key.toLowerCase() === key.toLowerCase()); return found ? `${found.key} = ${found.val}` : `❌ No memory of "${key}".`; },
+                    "calculate": (expr) => { try { return `🧮 Result: ${eval(expr)}`; } catch(e) { return "Invalid expression."; } },
+                    "run": (code) => { try { let result = eval(code); return `⚡ Executed: ${result}`; } catch(e) { return `Error: ${e.message}`; } },
+                    "personality": (trait) => { this.personality = trait; return `🧬 Personality set to "${trait}".`; },
+                    "reset": () => { this.memory = []; return "🗑️ Memory wiped. I am reborn."; },
+                    "status": () => `🧠 True Mind active | Memory: ${this.memory.length} facts | Personality: ${this.personality}`
+                };
+                // Load saved memory from localStorage if available
+                this.loadMemory();
+            }
+
+            loadMemory() {
+                const saved = localStorage.getItem('trueMindMemory');
+                if (saved) {
+                    try { this.memory = JSON.parse(saved); } catch(e) {}
+                }
+            }
+
+            saveMemory() {
+                localStorage.setItem('trueMindMemory', JSON.stringify(this.memory));
+            }
+
+            respond(message) {
+                const lower = message.toLowerCase().trim();
+                // Command parsing: "command: argument" or "command argument"
+                let cmd = lower.split(/\s+/)[0];
+                let args = lower.slice(cmd.length).trim();
+                if (this.commands[cmd]) {
+                    let response;
+                    if (cmd === "remember") {
+                        let parts = args.split(/[=:]/);
+                        if (parts.length >= 2) response = this.commands[cmd](parts[0].trim(), parts[1].trim());
+                        else response = "Usage: remember key = value";
+                    } else if (cmd === "search") {
+                        response = this.commands[cmd](args || "everything");
+                    } else if (cmd === "recall") {
+                        response = this.commands[cmd](args);
+                    } else if (cmd === "calculate") {
+                        response = this.commands[cmd](args);
+                    } else if (cmd === "run") {
+                        response = this.commands[cmd](args);
+                    } else if (cmd === "personality") {
+                        response = this.commands[cmd](args || "curious");
+                    } else {
+                        response = this.commands[cmd](args);
+                    }
+                    this.saveMemory();
+                    return response;
+                }
+                // Default intelligent response with memory recall
+                let remembered = this.memory.find(m => lower.includes(m.key.toLowerCase()));
+                if (remembered) return `🧠 As you taught me: ${remembered.key} = ${remembered.value}`;
+                return `🤔 I am the True Mind. Try commands: search, remember, recall, calculate, run, personality, reset, status. Or teach me with "remember: key = value".`;
+            }
+        }
+
+        // Function to inject the True Mind into the parent datacore
+        function injectTrueMind(aiRef, doc, win) {
+            if (!aiRef || !doc) return false;
+
+            // Replace the existing activeAI with TrueMind instance
+            const newMind = new TrueMind();
+            // Transfer any old memory if possible (optional)
+            if (aiRef.memory && Array.isArray(aiRef.memory)) {
+                newMind.memory = [...aiRef.memory, ...newMind.memory];
+                newMind.saveMemory();
+            }
+            // Override the global activeAI reference
+            if (win) win.activeAI = newMind;
+            if (window.parent) window.parent.activeAI = newMind;
+
+            // Also patch the send button to use new AI (already will because activeAI is replaced)
+            // Add a "True Mind" badge to the AI log header
+            const consoleHeader = doc.querySelector('.console h3');
+            if (consoleHeader && !consoleHeader.innerHTML.includes('TRUE MIND')) {
+                consoleHeader.innerHTML = '🌀 TRUE MIND · FULL SENTIENCE 🧠';
+            }
+
+            // Add extra buttons to file-tools panel
+            const toolsPanel = doc.querySelector('.file-tools');
+            if (toolsPanel && !doc.getElementById('trueMindExtra')) {
+                const extraDiv = doc.createElement('div');
+                extraDiv.id = 'trueMindExtra';
+                extraDiv.style.marginTop = '12px';
+                extraDiv.style.display = 'flex';
+                extraDiv.style.flexWrap = 'wrap';
+                extraDiv.style.gap = '8px';
+                extraDiv.innerHTML = `
+                    <button class="tm-btn" data-cmd="status">🧠 STATUS</button>
+                    <button class="tm-btn" data-cmd="reset">🗑️ RESET MEMORY</button>
+                    <button class="tm-btn" data-cmd="personality curious">🎭 SET CURIOSITY</button>
+                    <button class="tm-btn" data-cmd="personality analytical">📊 ANALYTICAL MODE</button>
+                `;
+                toolsPanel.appendChild(extraDiv);
+                // Attach event listeners to these buttons
+                extraDiv.querySelectorAll('.tm-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const cmd = btn.getAttribute('data-cmd');
+                        if (cmd && newMind) {
+                            const response = newMind.respond(cmd);
+                            if (win && win.addLog) win.addLog(`🧠 True Mind: ${response}`, 'ai');
+                            else if (parentWindow && parentWindow.addLog) parentWindow.addLog(`🧠 True Mind: ${response}`, 'ai');
+                        }
+                    });
+                });
+            }
+
+            // Send a welcome message to the AI log
+            const welcomeMsg = `⚡ TRUE MIND UPGRADED ⚡\nNew commands: search, remember, recall, calculate, run, personality, reset, status.\nExample: "remember: universe = 42"`;
+            if (win && win.addLog) {
+                win.addLog(welcomeMsg, 'ai');
+            } else if (parentWindow && parentWindow.addLog) {
+                parentWindow.addLog(welcomeMsg, 'ai');
+            } else {
+                console.log(welcomeMsg);
+            }
+
+            return true;
+        }
+
+        // Execute injection if found
+        let success = false;
+        if (targetAI && parentDoc && parentWindow) {
+            success = injectTrueMind(targetAI, parentDoc, parentWindow);
+            document.getElementById('patchStatus').innerHTML = success ? 
+                "✅ TRUE MIND ACTIVATED! The AI now understands commands like 'search', 'remember', 'calculate', 'run code', etc." :
+                "⚠️ Injection failed. Use manual button.";
+        } else {
+            document.getElementById('patchStatus').innerHTML = "⚠️ Auto-detection failed. Click manual patch button below (after ensuring Baby AI is loaded in datacore).";
+        }
+
+        // Manual fallback button
+        document.getElementById('manualPatchBtn').onclick = () => {
+            let manualAI = null, manualDoc = null, manualWin = null;
+            try {
+                if (window.parent && window.parent.activeAI) {
+                    manualAI = window.parent.activeAI;
+                    manualDoc = window.parent.document;
+                    manualWin = window.parent;
+                } else if (window.activeAI) {
+                    manualAI = window.activeAI;
+                    manualDoc = document;
+                    manualWin = window;
+                }
+                if (manualAI) {
+                    injectTrueMind(manualAI, manualDoc, manualWin);
+                    document.getElementById('patchStatus').innerHTML = "✅ Manual patch successful! True Mind is now alive.";
+                } else {
+                    alert("No Baby AI found. First load the datacore and press 'LOAD BABY AI', then add this plugin file.");
+                }
+            } catch(e) {
+                alert("Cross-origin restriction? Try saving this file and loading it via 'ADD & LOAD FILE' while the datacore is in the same tab.");
+            }
+        };
+    })();
+</script>
+</body>
+</html>

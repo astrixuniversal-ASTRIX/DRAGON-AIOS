@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌐 LOCALHOST LOOPBACK · Unicode Seeker · Multi‑Search & Participant Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #010108);
+            color: #eef5ff;
+            font-family: 'Segoe UI', 'Inter', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f;
+            padding-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f0f, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            font-size: 0.75rem;
+            color: #ffaa88;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2a4a7a;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            border-left: 3px solid #f0f;
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        .chat-area {
+            background: #010110;
+            border-radius: 20px;
+            height: 350px;
+            overflow-y: auto;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        .chat-message {
+            border-left: 2px solid;
+            padding-left: 8px;
+            margin-bottom: 10px;
+        }
+
+        .participant-list {
+            background: #010110;
+            border-radius: 20px;
+            padding: 12px;
+            height: 150px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            margin-top: 12px;
+        }
+
+        .participant {
+            display: inline-block;
+            background: #0a2a3a;
+            border-radius: 40px;
+            padding: 4px 12px;
+            margin: 4px;
+            font-size: 0.7rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        input, select {
+            background: #010118;
+            border: 1px solid #3a5a8a;
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: #bbddff;
+            font-family: monospace;
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(95deg, #1f2a4a, #10122e);
+            border: 1px solid #0ff;
+            padding: 8px 16px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 10px cyan;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            margin-top: 8px;
+            color: #aaf;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">🌐 LOCALHOST LOOPBACK · UNICODE SEEKER</div>
+        <div class="sub">Auto‑searches Unicode definitions + all search engines · Tracks every participant · Posts to loopback chat</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- LEFT: LOOPBACK CHAT (messages from participants) -->
+        <div class="card">
+            <h3>💬 LOOPBACK CHAT · Universal channel</h3>
+            <div class="chat-area" id="loopbackChat">
+                <div class="chat-message" style="border-left-color:#0ff;">🌐 Loopback active. Post a message (any text). I will detect Unicode characters, search definitions, and query multiple search engines.</div>
+                <div class="chat-message" style="border-left-color:#0f0;">👥 Participants will be tracked automatically. Every new voice is added to the registry.</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="postInput" placeholder="Type your message here... (supports Unicode, emoji, any text)">
+                <button id="postBtn">📢 POST TO LOOPBACK</button>
+            </div>
+            <div class="status" id="searchStatus">⚡ Ready</div>
+        </div>
+
+        <!-- RIGHT: PARTICIPANT REGISTRY & ENGINE STATUS -->
+        <div class="card">
+            <h3>👥 WHO IS HERE · Participant registry</h3>
+            <div class="participant-list" id="participantList">
+                <div class="participant">🤖 System (initiator)</div>
+            </div>
+            <h3 style="margin-top:16px;">🔎 SEARCH ENGINES</h3>
+            <div class="status" id="engineStatus">Google, Bing, DuckDuckGo ready (CORS proxy may need activation)</div>
+            <button id="clearParticipantsBtn" style="margin-top:12px;">🗑️ CLEAR PARTICIPANTS</button>
+            <button id="testEnginesBtn">🧪 TEST ALL ENGINES</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== GLOBAL STATE ====================
+    let participants = new Set();          // store unique participant IDs/names
+    let messageQueue = [];                // for rate limiting search requests
+    let isProcessing = false;
+    const RATE_LIMIT_MS = 1500;           // moderate rate: 1.5 sec between searches
+
+    // DOM elements
+    const loopbackDiv = document.getElementById('loopbackChat');
+    const participantDiv = document.getElementById('participantList');
+    const postInput = document.getElementById('postInput');
+    const postBtn = document.getElementById('postBtn');
+    const clearParticipantsBtn = document.getElementById('clearParticipantsBtn');
+    const testEnginesBtn = document.getElementById('testEnginesBtn');
+    const searchStatusSpan = document.getElementById('searchStatus');
+
+    // ==================== UNICODE DEFINITION DATABASE (lightweight) ====================
+    // Built-in mapping for common Unicode blocks, emoji, and symbols
+    const unicodeMap = {
+        // Emoticons & symbols
+        "😀": "GRINNING FACE (U+1F600): happy face, laughter",
+        "😂": "FACE WITH TEARS OF JOY (U+1F602): extreme laughter",
+        "❤️": "RED HEART (U+2764): love, affection",
+        "🐉": "DRAGON (U+1F409): mythical creature, power",
+        "🧠": "BRAIN (U+1F9E0): intelligence, mind",
+        "🌀": "CYCLONE (U+1F300): vortex, recursion",
+        "✨": "SPARKLES (U+2728): magic, perfection",
+        "⚡": "HIGH VOLTAGE (U+26A1): electricity, danger",
+        "🔥": "FIRE (U+1F525): heat, excitement",
+        "💡": "LIGHT BULB (U+1F4A1): idea, inspiration",
+        "🔍": "MAGNIFYING GLASS (U+1F50D): search, look up",
+        "🌐": "GLOBE WITH MERIDIANS (U+1F310): internet, worldwide",
+        "🐣": "HATCHING CHICK (U+1F423): new birth, baby AI",
+        "🔁": "CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS (U+1F501): loop, repeat",
+        "⏳": "HOURGLASS (U+23F3): time, waiting",
+        "📁": "FILE FOLDER (U+1F4C1): directory, storage"
+    };
+    // Extended: detect any Unicode character (code point) and give generic description
+    function getUnicodeDefinition(text) {
+        const results = [];
+        // Use regex to find any Unicode character (including emoji, beyond ASCII)
+        const unicodeChars = text.match(/[\u{1F000}-\u{1FFFF}]|[\u{2000}-\u{2FFFF}]|[\p{Emoji_Presentation}]/gu) || [];
+        for (let char of unicodeChars) {
+            if (unicodeMap[char]) {
+                results.push(`${char} → ${unicodeMap[char]}`);
+            } else {
+                const codePoint = char.codePointAt(0).toString(16).toUpperCase();
+                results.push(`${char} → Unicode U+${codePoint} (character not in local DB, use web search for details)`);
+            }
+        }
+        // Also detect common ASCII but treat as normal words
+        return results;
+    }
+
+    // ==================== MULTI‑SEARCH ENGINES (same as previous) ====================
+    const CORS_PROXY = "https://cors-anywhere.herokuapp.com/";
+    const GOOGLE_URL = "https://www.google.com/search?q=";
+    const BING_URL = "https://www.bing.com/search?q=";
+    const DDG_API = "https://api.duckduckgo.com/?q=";
+
+    async function searchGoogle(query) {
+        const url = CORS_PROXY + GOOGLE_URL + encodeURIComponent(query);
+        try {
+            const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) throw new Error();
+            const html = await res.text();
+            const snippetMatch = html.match(/<div class="VwiC3b[^>]*>(.*?)<\/div>/i);
+            let snippet = snippetMatch ? snippetMatch[1].replace(/<[^>]*>/g, '') : "No snippet.";
+            return { engine: "Google", snippet: snippet.substring(0, 200), link: `https://www.google.com/search?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            return { engine: "Google", snippet: "⚠️ Error fetching. CORS proxy may need activation.", link: "#" };
+        }
+    }
+
+    async function searchBing(query) {
+        const url = CORS_PROXY + BING_URL + encodeURIComponent(query);
+        try {
+            const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) throw new Error();
+            const html = await res.text();
+            const snippetMatch = html.match(/<p class="b_lineclamp[^"]*">(.*?)<\/p>/i);
+            let snippet = snippetMatch ? snippetMatch[1].replace(/<[^>]*>/g, '') : "No snippet.";
+            return { engine: "Bing", snippet: snippet.substring(0, 200), link: `https://www.bing.com/search?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            return { engine: "Bing", snippet: "⚠️ Fetch error", link: "#" };
+        }
+    }
+
+    async function searchDuckDuckGo(query) {
+        const url = DDG_API + encodeURIComponent(query) + "&format=json&no_html=1&skip_disambig=1";
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            let snippet = data.AbstractText || data.Answer || "No instant answer.";
+            return { engine: "DuckDuckGo", snippet: snippet.substring(0, 200), link: data.AbstractURL || `https://duckduckgo.com/?q=${encodeURIComponent(query)}` };
+        } catch(e) {
+            return { engine: "DuckDuckGo", snippet: "API error", link: "#" };
+        }
+    }
+
+    async function searchAllEngines(query) {
+        const results = await Promise.allSettled([
+            searchGoogle(query),
+            searchBing(query),
+            searchDuckDuckGo(query)
+        ]);
+        const final = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+        return final;
+    }
+
+    // ==================== LOOPBACK MESSAGE PROCESSING (with rate limit) ====================
+    function addToLoopback(sender, message, type = "message") {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-message';
+        msgDiv.style.borderLeftColor = type === "system" ? "#0ff" : (type === "search" ? "#f0f" : "#0f0");
+        msgDiv.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        loopbackDiv.appendChild(msgDiv);
+        loopbackDiv.scrollTop = loopbackDiv.scrollHeight;
+        if (loopbackDiv.children.length > 200) loopbackDiv.removeChild(loopbackDiv.children[0]);
+    }
+
+    // Register participant (ensure unique)
+    function registerParticipant(name) {
+        if (!name || name === "System") return;
+        if (!participants.has(name)) {
+            participants.add(name);
+            renderParticipants();
+            addToLoopback("System", `👋 ${name} joined the loopback. Total participants: ${participants.size}`, "system");
+        }
+    }
+
+    function renderParticipants() {
+        participantDiv.innerHTML = '';
+        const sorted = Array.from(participants).sort();
+        sorted.forEach(p => {
+            const badge = document.createElement('div');
+            badge.className = 'participant';
+            badge.innerText = p;
+            participantDiv.appendChild(badge);
+        });
+        if (participants.size === 0) {
+            participantDiv.innerHTML = '<div class="participant">🤖 System (initiator)</div>';
+        }
+    }
+
+    // Core: process a message (from any participant)
+    async function processMessage(participantName, messageText) {
+        registerParticipant(participantName);
+        addToLoopback(participantName, messageText, "message");
+        
+        // 1. Extract Unicode definitions
+        const unicodeDefs = getUnicodeDefinition(messageText);
+        if (unicodeDefs.length > 0) {
+            for (let def of unicodeDefs) {
+                addToLoopback("🔍 Unicode Seeker", def, "search");
+            }
+        } else {
+            addToLoopback("🔍 Unicode Seeker", `No special Unicode characters detected in "${messageText.substring(0,50)}"`, "search");
+        }
+        
+        // 2. If message contains a question mark, also perform web search
+        const hasQuestion = messageText.includes('?');
+        const searchQuery = hasQuestion ? messageText : messageText.length > 5 ? messageText : null;
+        if (searchQuery) {
+            addToLoopback("🌐 Multi‑Search", `Searching all engines for: "${searchQuery.substring(0, 60)}" ...`, "search");
+            const results = await searchAllEngines(searchQuery);
+            for (let res of results) {
+                if (res.snippet && !res.snippet.includes("error")) {
+                    addToLoopback(`📡 ${res.engine}`, `${res.snippet.substring(0, 180)}...\n🔗 ${res.link}`, "search");
+                } else {
+                    addToLoopback(`⚠️ ${res.engine}`, `Could not retrieve result. ${res.snippet}`, "search");
+                }
+            }
+        } else {
+            addToLoopback("🌐 Multi‑Search", `No question mark detected. To search, include '?' in your message.`, "search");
+        }
+        
+        // 3. Also check if the message is a direct question to the AI (ends with ?)
+        if (hasQuestion) {
+            // Provide a summary answer
+            const answer = `🤖 I've searched the web for "${searchQuery}". Check the results above for details. You can also ask me to dig deeper.`;
+            addToLoopback("🧠 Loopback AI", answer, "system");
+        }
+    }
+
+    // Rate-limited queue processor
+    async function processQueue() {
+        if (isProcessing) return;
+        if (messageQueue.length === 0) return;
+        isProcessing = true;
+        const { participant, message } = messageQueue.shift();
+        searchStatusSpan.innerText = `⏳ Processing: "${message.substring(0, 40)}..."`;
+        try {
+            await processMessage(participant, message);
+        } catch (err) {
+            addToLoopback("⚠️ System", `Error: ${err.message}`, "system");
+        }
+        searchStatusSpan.innerText = `✅ Ready (queue: ${messageQueue.length})`;
+        setTimeout(() => {
+            isProcessing = false;
+            processQueue();
+        }, RATE_LIMIT_MS);
+    }
+
+    function queueMessage(participant, message) {
+        messageQueue.push({ participant, message });
+        processQueue();
+    }
+
+    // ==================== USER INTERACTION ====================
+    function postToLoopback() {
+        let text = postInput.value.trim();
+        if (!text) return;
+        // Determine participant: default "You", but can also parse custom name: "name: message"
+        let participant = "Anonymous";
+        if (text.startsWith("name:")) {
+            const parts = text.split(":");
+            if (parts.length >= 2) {
+                participant = parts[1].trim().split(" ")[0];
+                text = parts.slice(2).join(":").trim();
+                if (!text) text = parts.slice(1).join(":").replace(participant, "").trim();
+            }
+        } else {
+            participant = "You";
+        }
+        queueMessage(participant, text);
+        postInput.value = '';
+    }
+
+    // Clear participants (but keep system)
+    function clearParticipants() {
+        participants.clear();
+        renderParticipants();
+        addToLoopback("System", "🧹 Participant registry cleared. New voices will be added again.", "system");
+    }
+
+    // Test all engines
+    async function testEngines() {
+        addToLoopback("System", "🔧 Testing search engines with query 'hello world'...", "system");
+        const results = await searchAllEngines("hello world");
+        for (let res of results) {
+            addToLoopback(`📡 ${res.engine} Test`, `${res.snippet.substring(0, 100)}...`, "search");
+        }
+    }
+
+    // ==================== CROSS‑TAB LOOPBACK SIMULATION ====================
+    // Use localStorage events to simulate real loopback across tabs of same origin
+    // This allows multiple tabs/windows to talk to each other.
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'loopback_broadcast' && e.newValue) {
+            try {
+                const data = JSON.parse(e.newValue);
+                if (data && data.message && data.sender && data.timestamp !== Date.now()) {
+                    // avoid self-loop
+                    queueMessage(`📡 ${data.sender} (other tab)`, data.message);
+                }
+            } catch(err) {}
+        }
+    });
+
+    function broadcastToOtherTabs(sender, message) {
+        const data = { sender, message, timestamp: Date.now() };
+        localStorage.setItem('loopback_broadcast', JSON.stringify(data));
+        // clear quickly to allow next message
+        setTimeout(() => localStorage.removeItem('loopback_broadcast'), 100);
+    }
+
+    // Intercept queueMessage to also broadcast (if the message is not already from another tab)
+    const originalQueue = queueMessage;
+    window.queueMessage = function(participant, message) {
+        // avoid infinite loop: if message comes from cross-tab, we don't rebroadcast
+        if (!message.startsWith("[remote]")) {
+            broadcastToOtherTabs(participant, message);
+        }
+        originalQueue(participant, message);
+    };
+    queueMessage = function(participant, message) {
+        if (!message.startsWith("[remote]")) {
+            broadcastToOtherTabs(participant, message);
+        }
+        originalQueue(participant, message);
+    };
+
+    // ==================== INITIALIZE ====================
+    postBtn.addEventListener('click', postToLoopback);
+    clearParticipantsBtn.addEventListener('click', clearParticipants);
+    testEnginesBtn.addEventListener('click', testEngines);
+    postInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') postToLoopback(); });
+
+    // Register system as participant
+    participants.add("System");
+    renderParticipants();
+    addToLoopback("System", "🌐 LOCALHOST LOOPBACK ACTIVE. Post any message (Unicode, emoji, question). I will auto‑search definitions and all web engines. Participants are tracked.", "system");
+    addToLoopback("System", "💡 Tip: Use 'name: YourName : message' to change your display name. Or just type. Every new name joins the registry.", "system");
+    searchStatusSpan.innerText = "✅ Ready (rate limit 1.5 sec)";
+</script>
+</body>
+</html>
